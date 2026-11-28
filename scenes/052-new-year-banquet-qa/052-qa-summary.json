@@ -1,0 +1,1063 @@
+{
+  "asset": "051-new-year-banquet",
+  "blend": "scenes/051-new-year-banquet/051-new-year-banquet.blend",
+  "parts": 40,
+  "families": {
+    "PearlSweater": 48,
+    "WineCoat": 60,
+    "GoldStar": 50,
+    "WinePleat": 80,
+    "WineSleeve": 120,
+    "PearlCuff": 20,
+    "GoldBelt": 16,
+    "GoldBeltBuckle": 6,
+    "NavyPleatedSkirt": 32,
+    "PearlSock": 20,
+    "WineEveningShoe": 12,
+    "WineEveningShoeShaft": 20,
+    "GoldShoeBuckle": 12,
+    "NavyCatEar": 10,
+    "HairStreak": 32,
+    "GoldEarring": 36,
+    "PearlGlove": 24,
+    "ChampagneBowl": 10,
+    "ChampagneLiquid": 30,
+    "ChampagneStem": 6,
+    "ChampagneBase": 30
+  },
+  "total_faces": 674,
+  "total_verts": 799,
+  "tris": 190,
+  "quads": 484,
+  "ngons": 0,
+  "ngons_expected": 0,
+  "ngons_ok": true,
+  "faces_expected": 674,
+  "faces_match": true,
+  "tris_expected": 190,
+  "tris_match": true,
+  "quads_expected": 484,
+  "quads_match": true,
+  "face_limit": 1500,
+  "faces_ok": true,
+  "duplicate_verts": 0,
+  "loose_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "boundary_edges_total": 336,
+  "boundary_edges_closed_solids": 0,
+  "inverted_normals": 0,
+  "inverted_normals_solids": 0,
+  "inverted_normals_flat_patches": 0,
+  "topo_ok": true,
+  "uv_parts_with_layer": 7,
+  "uv_parts": [
+    "GoldBeltBuckle",
+    "GoldEarring",
+    "GoldEarring.001",
+    "GoldShoeBuckle",
+    "GoldShoeBuckle.001",
+    "HairStreak",
+    "PearlGlove"
+  ],
+  "uv_out_of_bounds": 0,
+  "empty_material_slots": 0,
+  "mannequin_faces": 442,
+  "gaps": {
+    "sweater_vs_torso": {
+      "min": 0.0095,
+      "median": 0.1604,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "coat_vs_sweater": {
+      "min": 0.0111,
+      "median": 0.0603,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveL_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveR_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffL_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffR_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "belt_vs_coat": {
+      "min": 0.0086,
+      "median": 0.0098,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "skirt_vs_legL": {
+      "min": 0.0495,
+      "median": 0.2943,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "skirt_vs_legR": {
+      "min": 0.0495,
+      "median": 0.2943,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sockL_vs_leg": {
+      "min": 0.0055,
+      "median": 0.0176,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sockR_vs_leg": {
+      "min": 0.0055,
+      "median": 0.0176,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shaftL_vs_sock": {
+      "min": 0.0086,
+      "median": 0.031,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shaftR_vs_sock": {
+      "min": 0.0086,
+      "median": 0.031,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "soleL_vs_foot": {
+      "min": 0.0071,
+      "median": 0.0087,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "soleR_vs_foot": {
+      "min": 0.0071,
+      "median": 0.0087,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "skirt_vs_coat": {
+      "min": 0.0073,
+      "median": 0.0438,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "gaps_ok": true,
+  "skirt_coat_parametric": {
+    "z0.62": {
+      "z": 0.62,
+      "design_rx_gap": 0.015,
+      "design_ry_gap": 0.008,
+      "mesh_min": 0.0055,
+      "mesh_median": 0.0114,
+      "ideal_min": 0.009,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "z0.55": {
+      "z": 0.55,
+      "design_rx_gap": 0.0123,
+      "design_ry_gap": 0.0075,
+      "mesh_min": 0.0049,
+      "mesh_median": 0.0102,
+      "ideal_min": 0.0085,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "z0.50": {
+      "z": 0.5,
+      "design_rx_gap": 0.0103,
+      "design_ry_gap": 0.0071,
+      "mesh_min": 0.0045,
+      "mesh_median": 0.0097,
+      "ideal_min": 0.0074,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "z0.45": {
+      "z": 0.45,
+      "design_rx_gap": 0.0083,
+      "design_ry_gap": 0.0067,
+      "mesh_min": 0.004,
+      "mesh_median": 0.0086,
+      "ideal_min": 0.0067,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": false
+    }
+  },
+  "skirt_coat_parametric_ok": false,
+  "cat_ears": {
+    "ears": {
+      "NavyCatEar": {
+        "base_corners": [
+          {
+            "pos": [
+              -0.05,
+              -0.02,
+              1.68
+            ],
+            "hair_q": 0.4579,
+            "buried": true
+          },
+          {
+            "pos": [
+              -0.15,
+              -0.02,
+              1.68
+            ],
+            "hair_q": 0.8529,
+            "buried": true
+          },
+          {
+            "pos": [
+              -0.15,
+              0.08,
+              1.68
+            ],
+            "hair_q": 0.8967,
+            "buried": true
+          },
+          {
+            "pos": [
+              -0.05,
+              0.08,
+              1.68
+            ],
+            "hair_q": 0.5016,
+            "buried": true
+          }
+        ],
+        "base_corners_buried": "4/4",
+        "apex": [
+          -0.12,
+          0.03,
+          1.84
+        ],
+        "apex_z": 1.84,
+        "apex_above_hair_top": 0.09,
+        "apex_hair_q": 2.5366,
+        "ear_vs_hair_min": 0.002,
+        "ok": true
+      },
+      "NavyCatEar.001": {
+        "base_corners": [
+          {
+            "pos": [
+              0.05,
+              -0.02,
+              1.68
+            ],
+            "hair_q": 0.4579,
+            "buried": true
+          },
+          {
+            "pos": [
+              0.15,
+              -0.02,
+              1.68
+            ],
+            "hair_q": 0.8529,
+            "buried": true
+          },
+          {
+            "pos": [
+              0.15,
+              0.08,
+              1.68
+            ],
+            "hair_q": 0.8967,
+            "buried": true
+          },
+          {
+            "pos": [
+              0.05,
+              0.08,
+              1.68
+            ],
+            "hair_q": 0.5016,
+            "buried": true
+          }
+        ],
+        "base_corners_buried": "4/4",
+        "apex": [
+          0.12,
+          0.03,
+          1.84
+        ],
+        "apex_z": 1.84,
+        "apex_above_hair_top": 0.09,
+        "apex_hair_q": 2.5366,
+        "ear_vs_hair_min": 0.002,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "eyes": {
+    "eye_z": [
+      1.495,
+      1.555
+    ],
+    "eye_to_nearest_garment": 0.0242,
+    "eye_nearest_part": "PearlSweater",
+    "sweater_top_ring_front_head_q": 0.653,
+    "coat_top_ring_front_head_q": 0.7199,
+    "sweater_front_exits_head_z": 1.349,
+    "ok": true
+  },
+  "attachments": {
+    "star_GoldStar_vs_host": {
+      "min": 0.0052,
+      "median": 0.0075,
+      "samples": 11,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "star_GoldStar_001_vs_host": {
+      "min": 0.0073,
+      "median": 0.0085,
+      "samples": 11,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "star_GoldStar_002_vs_host": {
+      "min": 0.0073,
+      "median": 0.0085,
+      "samples": 11,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "star_GoldStar_003_vs_host": {
+      "min": 0.0071,
+      "median": 0.0083,
+      "samples": 11,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "star_GoldStar_004_vs_host": {
+      "min": 0.0058,
+      "median": 0.0079,
+      "samples": 11,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "buckle_vs_belt": {
+      "min": 0.0013,
+      "median": 0.0132,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shoebuckle_vs_shaft": {
+      "min": 0.0037,
+      "median": 0.0151,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "earring_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ear_vs_hair": {
+      "min": 0.002,
+      "median": 0.0512,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shoebuckle.001_vs_shaft": {
+      "min": 0.0037,
+      "median": 0.0151,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "earring.001_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ear.001_vs_hair": {
+      "min": 0.002,
+      "median": 0.0512,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "streak_vs_hair": {
+      "min": 0.0269,
+      "median": 0.0646,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat_vs_coat": {
+      "min": 0.0086,
+      "median": 0.0305,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.001_vs_coat": {
+      "min": 0.0048,
+      "median": 0.0262,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "pleat.002_vs_coat": {
+      "min": 0.0069,
+      "median": 0.0289,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.003_vs_coat": {
+      "min": 0.0045,
+      "median": 0.0262,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "pleat.004_vs_coat": {
+      "min": 0.0086,
+      "median": 0.0305,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.005_vs_coat": {
+      "min": 0.0048,
+      "median": 0.0262,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "pleat.006_vs_coat": {
+      "min": 0.0069,
+      "median": 0.0289,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.007_vs_coat": {
+      "min": 0.0066,
+      "median": 0.0285,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "glove_vs_handL": {
+      "min": 0.0006,
+      "median": 0.0211,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "sleeveL_vs_coat": {
+      "min": 0.0017,
+      "median": 0.0894,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "sleeveR_vs_coat": {
+      "min": 0.0017,
+      "median": 0.0894,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "bowl_vs_handR": {
+      "min": 0.0011,
+      "median": 0.0949,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "stem_vs_handR": {
+      "min": 0.0002,
+      "median": 0.04,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "bowl_vs_sleeveR": {
+      "min": 0.02,
+      "median": 0.0765,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "base_vs_sleeveR": {
+      "min": 0.0196,
+      "median": 0.0509,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "liquid_vs_bowl": {
+      "min": 0.0045,
+      "median": 0.0054,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "stem_vs_bowl": {
+      "min": 0.0216,
+      "median": 0.1318,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "base_vs_stem": {
+      "min": 0.0061,
+      "median": 0.0258,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sweater_vs_skirt": {
+      "min": 0.0059,
+      "median": 0.4903,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sockL_vs_skirt": {
+      "min": 0.054,
+      "median": 0.2957,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sockR_vs_skirt": {
+      "min": 0.054,
+      "median": 0.2957,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sweater_vs_head": {
+      "min": 0.0143,
+      "median": 0.1987,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "coat_vs_head": {
+      "min": 0.0115,
+      "median": 0.4243,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "protrusions": {
+    "GoldStar": {
+      "lift": 0.0089,
+      "ok": true,
+      "host": "PearlSweater",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldStar.001": {
+      "lift": 0.0098,
+      "ok": true,
+      "host": "PearlSweater",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldStar.002": {
+      "lift": 0.0098,
+      "ok": true,
+      "host": "PearlSweater",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldStar.003": {
+      "lift": 0.0102,
+      "ok": true,
+      "host": "WineCoat",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldStar.004": {
+      "lift": 0.0113,
+      "ok": true,
+      "host": "WineCoat",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldBeltBuckle": {
+      "lift": 0.0139,
+      "ok": true,
+      "host": "GoldBelt",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldShoeBuckle": {
+      "lift": 0.0154,
+      "ok": true,
+      "host": "WineEveningShoeShaft",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldEarring": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "GoldShoeBuckle.001": {
+      "lift": 0.0154,
+      "ok": true,
+      "host": "WineEveningShoeShaft.001",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldEarring.001": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "HairStreak": {
+      "lift": 0.0397,
+      "raw_lift": 0.0952,
+      "visible_verts": 22,
+      "total_verts": 26,
+      "ok": true,
+      "host": "Mannequin_Hair/Mannequin_Head (visible part only)",
+      "lo": 0.005,
+      "hi": 0.045
+    },
+    "WinePleat": {
+      "lift": 0.0308,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.001": {
+      "lift": 0.0263,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.002": {
+      "lift": 0.0291,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.003": {
+      "lift": 0.0263,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.004": {
+      "lift": 0.0308,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.005": {
+      "lift": 0.0263,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.006": {
+      "lift": 0.0291,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "WinePleat.007": {
+      "lift": 0.0287,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "WineCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    }
+  },
+  "protrusions_ok": true,
+  "earring_ideal_relief": 0.0161,
+  "earring_analytic_relief": 0.0189,
+  "glove": {
+    "hand_verts_total": 20,
+    "inside_glove": 13,
+    "covered_by_sleeve": 7,
+    "uncovered": 0,
+    "uncovered_points": [],
+    "glove_vs_hand_min": 0.0006,
+    "ok": true
+  },
+  "flute": {
+    "wrist_measured": [
+      0.4063,
+      0.0,
+      0.6753
+    ],
+    "wrist_design": [
+      0.4063,
+      0.0,
+      0.6753
+    ],
+    "wrist_error": 0.0,
+    "stem_ring_lo_centre": [
+      0.4063,
+      -0.03,
+      0.6253
+    ],
+    "stem_ring_hi_centre": [
+      0.4063,
+      0.1,
+      0.6253
+    ],
+    "stem_q_min": 0.5407,
+    "stem_q_min_design": 0.5407,
+    "stem_inside_length": 0.0818,
+    "stem_inside_length_design": 0.0818,
+    "stem_samples_inside": "18/30",
+    "stem_deepest_embed": 0.013,
+    "stem_vs_hand_mesh_min": 0.0002,
+    "bowl_vs_hand_mesh_min": 0.0011,
+    "bowl_vs_sleeve_min": 0.02,
+    "bowl_min_past_cap_plane": 0.0082,
+    "bowl_min_past_cap_plane_design": 0.0075,
+    "base_min_past_cap_plane": 0.018,
+    "base_min_past_cap_plane_design": 0.0175,
+    "base_perp_to_sleeve_axis_min": 0.1,
+    "base_sleeve_clearance": 0.004,
+    "base_vs_sleeve_min": 0.0196,
+    "liquid_front_behind_rim": 0.003,
+    "liquid_front_behind_rim_design": 0.003,
+    "bowl_rim_r": 0.042,
+    "liquid_r": 0.036,
+    "liquid_visible_through_rim": true,
+    "liquid_vs_bowl_min": 0.0045,
+    "stem_vs_bowl_min": 0.0216,
+    "base_vs_stem_min": 0.0061,
+    "ok": true
+  },
+  "joints": {
+    "sweater_hem_z": 0.95,
+    "skirt_top_z": 0.95,
+    "skirt_top_verts_outside_sweater_hem": 0,
+    "skirt_top_min_tuck": 0.006,
+    "skirt_hem_z": 0.35,
+    "sock_top_z": 0.35,
+    "sock_bottom_z": 0.06,
+    "shaft_top_z": 0.16,
+    "shaft_bottom_z": 0.03,
+    "sock_shaft_overlap": 0.1,
+    "leg_band_verts": 12,
+    "leg_verts_outside_all_at_band": 0,
+    "leg_covered": true,
+    "sweater_vs_skirt_min": 0.0059,
+    "sockL_vs_skirt_min": 0.054,
+    "sockR_vs_skirt_min": 0.054,
+    "ok": true
+  },
+  "star_positions": {
+    "GoldStar": {
+      "centre": [
+        -0.0,
+        -0.1552,
+        1.32
+      ],
+      "angle_deg": 270.0,
+      "design_angle_deg": 270,
+      "design_z": 1.32,
+      "in_open_wedge_240_300": true,
+      "ok": true
+    },
+    "GoldStar.001": {
+      "centre": [
+        -0.0377,
+        -0.1465,
+        1.02
+      ],
+      "angle_deg": 262.2,
+      "design_angle_deg": 262,
+      "design_z": 1.02,
+      "in_open_wedge_240_300": true,
+      "ok": true
+    },
+    "GoldStar.002": {
+      "centre": [
+        0.0377,
+        -0.1465,
+        1.02
+      ],
+      "angle_deg": 277.8,
+      "design_angle_deg": 278,
+      "design_z": 1.02,
+      "in_open_wedge_240_300": true,
+      "ok": true
+    },
+    "GoldStar.003": {
+      "centre": [
+        -0.2215,
+        -0.1194,
+        1.1
+      ],
+      "angle_deg": 225.9,
+      "design_angle_deg": 225,
+      "design_z": 1.1,
+      "in_open_wedge_240_300": false,
+      "ok": true
+    },
+    "GoldStar.004": {
+      "centre": [
+        0.2401,
+        -0.1088,
+        1.1
+      ],
+      "angle_deg": 319.0,
+      "design_angle_deg": 320,
+      "design_z": 1.1,
+      "in_open_wedge_240_300": false,
+      "ok": true
+    }
+  },
+  "star_positions_ok": true,
+  "floating_bad": [],
+  "floating_ok": true,
+  "garment_bbox": {
+    "x": [
+      -0.507,
+      0.507
+    ],
+    "y": [
+      -0.197,
+      0.188
+    ],
+    "z": [
+      0.0,
+      1.84
+    ],
+    "height": 1.84,
+    "width": 1.013
+  },
+  "sole_min_z": 0.0,
+  "ground_ok": true,
+  "foot_min_z": 0.0,
+  "fail_items": [
+    "裙 vs 外套下摆（见第 4.1 节参数化档位）"
+  ],
+  "top_z": 1.84,
+  "top_object": "NavyCatEar",
+  "frame_fraction": 0.641,
+  "frame_ok": true,
+  "materials": {
+    "rows": [
+      {
+        "name": "BurgundyWine",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.168,
+          0.028,
+          0.038
+        ],
+        "ok": true
+      },
+      {
+        "name": "PearlWhite",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.65,
+        "base_color": [
+          0.913,
+          0.871,
+          0.791
+        ],
+        "ok": true
+      },
+      {
+        "name": "Navy",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.011,
+          0.023,
+          0.068
+        ],
+        "ok": true
+      },
+      {
+        "name": "Gold",
+        "found": true,
+        "metallic": 0.6,
+        "roughness": 0.35,
+        "base_color": [
+          0.584,
+          0.361,
+          0.02
+        ],
+        "ok": true
+      },
+      {
+        "name": "Champagne",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.3,
+        "base_color": [
+          0.93,
+          0.799,
+          0.617
+        ],
+        "ok": true
+      },
+      {
+        "name": "LightBlue",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.212,
+          0.479,
+          0.807
+        ],
+        "ok": true
+      },
+      {
+        "name": "Hair_Black",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.011,
+          0.011,
+          0.015
+        ],
+        "ok": true
+      },
+      {
+        "name": "Skin",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.694,
+          0.381,
+          0.209
+        ],
+        "ok": true
+      },
+      {
+        "name": "Eye_Dark",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "warnings": [
+    "earring_relief_faceting: 金耳钉离头面最远点 0.0303 / 0.0303 米（设计浮雕 0.019）：人偶头是 10×8 粗球面，耳钉所贴的面片比理想椭球面内收约 0.011 米，网格实测值含该面片内收；按理想椭球面算浮雕为 0.0161 米（顶点采样，粗球面无顶点落在耳钉正外侧），按耳钉中心+半径算外沿浮雕为 0.0189 米，与设计值 0.019 一致。耳钉半嵌头面（最小距离 0.0055 / 0.0055 米），读作金耳钉，无漂浮。",
+    "cat_ears_on_hair: 藏青猫耳直接戴在发上（无帽，本轮首核）：左耳底角发椭球值 [0.4579, 0.8529, 0.8967, 0.5016]、右耳 [0.4579, 0.8529, 0.8967, 0.5016]（要求均 < 1，即底角埋进发顶）；耳尖 z 1.840 / 1.840 米，发顶 z 1.75 米，耳尖高出 0.090 / 0.090 米；耳尖发椭球值 2.5366 / 2.5366（> 1，即耳尖在发外）。猫耳 vs 发顶最小距离左 0.002 /右 0.002 米是底角埋进发顶的接触距离，不是漂浮。",
+    "turtleneck_under_chin: 珍珠白毛衣与酒红外套的顶环（z 1.50）在眼睛高度，但前沿头椭球值毛衣 0.6530 / 外套 0.7199（< 1，即顶环前沿埋进下颌内）：高领毛衣按构造戴在下颌之下，顶环在 z 1.349 米处穿出头面（眼底 z 1.495 米之下），不是横过眼睛的布带；双眼离最近服装 0.0242 米（PearlSweater），正面可辨。毛衣 vs 头最小 0.0143 / 外套 vs 头最小 0.0115 米是顶环埋进下颌的接触距离，不是穿帮。",
+    "skirt_inside_coat: 藏青百褶裙在酒红外套内张开（外套下摆环已放宽到 rx 0.330 / ry 0.172，不拿 048 的 0.322/0.166 当对照）：裙面与外套面的实测间隙 z 0.45 档 0.0040 米（设计环差 rx 0.0083 / ry 0.0067，理想锥面最小 0.0067 米）、z 0.50 档 0.0045 米、z 0.55 档 0.0049 米、z 0.62 档 0.0055 米——刻面裙面按弦采样量（理想环采样会把裙面自身的刻面矢高算成间隙缩水，见第 4.1 节注）；裙 vs 外套顶点间隙 0.0073 米是裙环顶点离外套面的距离（裙只有 z 0.95/0.65/0.35 三环顶点）。",
+    "frame_reference: 构图人物占画面 0.641（标准 0.60–0.80）：本单按实际最高点 z 1.840（NavyCatEar）量；design.md 记 0.700 是 build_051 按 z 2.00 参考高度算的（相机同一位置），两者差 0.059 是参考高度不同、不是构图变了。人物居中、占画面约 64%，符合标准。",
+    "star_patch_relief: 金色新年星纹×5 是扁平五角星贴片（单面扇形三角 10 面/片，法线靠构造绕序保证朝外，不适用质心法向检查）：实测凸起 0.0089–0.0113 米（要求 0.005–0.02；上限含 16 段椭圆筒的刻面矢高约 0.0052 与曲面曲率约 0.0023）。毛衣上三颗在开襟楔内（270°/262°/278°），外套上两颗在楔外（225°/320°），位置见第 4.9 节。",
+    "sleeve_through_coat_shoulder: 酒红长袖从外套肩部穿出（032 的做法：袖筒起点沿臂轴上抬 0.12）：袖面与外套面在肩部相交（袖顶点离外套面最小 0.0017 / 0.0017 米），属缝合构造、不是穿帮；袖筒 caps=True，筒口不透手臂顶盖。袖口 vs 长袖最小 0.0064 / 0.0064 米（袖口 r 0.105 在袖筒 s 0.60 处半径 0.0986 之外 0.0064，036 教训：核 s 0.60 处半径、不只核袖端）。",
+    "sweater_skirt_joint: 珍珠白毛衣下摆 z 0.950 米与藏青百褶裙顶 z 0.950 米在同一高度对接（设计值均为 0.95）：裙顶环 rx 0.258 藏进毛衣下摆 rx 0.264，搭接 0.006——裙顶环顶点 0 个在毛衣下摆椭圆之外，最小搭接 0.0060 米，属搭接缝、不是层间隙；毛衣顶点离裙面最小 0.0059 米。过膝袜顶 z 0.350 米与裙摆底沿 z 0.350 米对接，搭接带 z 0.30–0.40 的腿顶点 0 个在裙椭圆与过膝袜之外（共 12 个）。礼鞋筒顶 z 0.160 米盖住过膝袜底 z 0.060 米，重叠 0.100 米。",
+    "pleat_relief_sagitta: 酒红外套褶裥片×8 外沿设计浮雕 0.026 米，是按光滑外套锥（环插值）算的；外套面是 16 段刻面筒，网格实测凸起含刻面矢高（rx 0.330 处最大 0.0064）：判定按理想锥面解析值（要求 0.020–0.032，网格值与解析值之差 ≤ 0.007），八片全过；褶裥几何与设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 枫叶帽针、046 樱花褶裥同款量法修正）。",
+    "flute_grip: 香槟杯握持嵌入（第九种手持物）：茎顶点/边中点采样 18/30 个在手掌椭球内，最深嵌入 0.0130 米；茎轴线 q 最小 0.5407（设计 0.5407，q<1 即穿过掌心），掌内段 0.0818 米（设计 0.0818，要求 > 0.05）；茎顶点离手掌网格最近 0.0002 米。杯身离袖筒端盖平面最近 0.0082 米（设计 +0.0075，要求 > 0），底座离端盖平面最近 0.0180 米（设计 +0.0175），底座离袖筒轴线最近 0.1000 米、净空 0.0040 米（袖筒端半径 0.096，要求净空 > 0）。酒液金塞前盖在杯口沿后 0.0030 米（设计 0.003），塞半径 0.0360 米小于杯口半径 0.0420 米、透过开口可见。049/050 的教训：握持按真实手掌椭球（r 0.085 缩放 (1.0, 0.9, 0.8)）核，球面近似会把假嵌入算成通过。",
+    "normals_fixed_by_build: 051 全件实体倒置法线 0——build_051 对全部非星形贴片对象跑 fix_normals（045/047 的教训：开襟弧面管 WineCoat与楔形 WineEveningShoe 的构造绕序朝内，须跑 fix_normals；扁平金星贴片仍跳过）。本单 recalc 全件 0 倒置，与几何一致，无 046 贝雷帽带式误判（051 无开口锥台帽带类几何）。",
+    "[硬检查不通过] gap_skirt_vs_coat_z0.55: 百褶裙 vs 外套在 z 0.55 档裙面弦采样最小间隙 0.0049 米（0.005 构造线之下 0.0001 米，理想锥面最小 0.0085 米）：裙面与外套面的真实距离，不是量法误差——最接近点在背面 90° 方向（裙顶点顶到理想环 rx/ry 处，外套弦面在该角内收约 0.0026 米：外套是 300° 开襟弧管，20° 参数步距在背面映射成约 37° 几何角，弦面矢高大）。修复法：把 build_051 的 COAT_RINGS 下摆环（z 0.45）从 (0.330, 0.172) 放宽到 (0.332, 0.175)，重跑 build_051 生成新 blend，再重跑本单；z 0.45/0.50/0.55/0.62 四档裙面弦采样最小间隙须全部 ≥0.005。褶裥片按 COAT_RINGS 插值建，随外套环一起外移，解析浮雕不变；腰封在 z 0.88–0.94，不受影响。",
+    "[硬检查不通过] gap_skirt_vs_coat_z0.50: 百褶裙 vs 外套在 z 0.5 档裙面弦采样最小间隙 0.0045 米（0.005 构造线之下 0.0005 米，理想锥面最小 0.0074 米）：裙面与外套面的真实距离，不是量法误差——最接近点在背面 90° 方向（裙顶点顶到理想环 rx/ry 处，外套弦面在该角内收约 0.0026 米：外套是 300° 开襟弧管，20° 参数步距在背面映射成约 37° 几何角，弦面矢高大）。修复法：把 build_051 的 COAT_RINGS 下摆环（z 0.45）从 (0.330, 0.172) 放宽到 (0.332, 0.175)，重跑 build_051 生成新 blend，再重跑本单；z 0.45/0.50/0.55/0.62 四档裙面弦采样最小间隙须全部 ≥0.005。褶裥片按 COAT_RINGS 插值建，随外套环一起外移，解析浮雕不变；腰封在 z 0.88–0.94，不受影响。",
+    "[硬检查不通过] gap_skirt_vs_coat_z0.45: 百褶裙 vs 外套在 z 0.45 档裙面弦采样最小间隙 0.0040 米（0.005 构造线之下 0.0010 米，理想锥面最小 0.0067 米）：裙面与外套面的真实距离，不是量法误差——最接近点在背面 90° 方向（裙顶点顶到理想环 rx/ry 处，外套弦面在该角内收约 0.0026 米：外套是 300° 开襟弧管，20° 参数步距在背面映射成约 37° 几何角，弦面矢高大）。修复法：把 build_051 的 COAT_RINGS 下摆环（z 0.45）从 (0.330, 0.172) 放宽到 (0.332, 0.175)，重跑 build_051 生成新 blend，再重跑本单；z 0.45/0.50/0.55/0.62 四档裙面弦采样最小间隙须全部 ≥0.005。褶裥片按 COAT_RINGS 插值建，随外套环一起外移，解析浮雕不变；腰封在 z 0.88–0.94，不受影响。"
+  ],
+  "overall_pass": false
+}
