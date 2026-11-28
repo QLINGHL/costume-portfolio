@@ -66,11 +66,15 @@ def draw_findings(s, out_img):
             "No floating parts / frame %.3f / soles z=0.0"
             % s["frame_fraction"],
         ]),
-        ("Two FAILs (see checklist ss.4.7-4.8)", [
-            "Gift box floats 0.0194 off the palm, 0/8 verts inside",
-            "the hand ellipsoid (L2 spherical approx hid it).",
-            "Boot cuff top ring 6/10 verts pierce the trouser wall,",
-            "max 0.0436 (round cuff vs elliptical trouser tube).",
+        ("Gift box & boot cuff (v3 repair, ss.4.7-4.8)", [
+            "Gift box %s verts in hand ellipsoid, mesh min %.4f"
+            % (s["giftbox"]["box_verts_inside_hand_ellipsoid"],
+               s["giftbox"]["box_vs_hand_mesh_min"]),
+            "Centre wrist + (0, -0.085, -0.05); L2 now ellipsoid-based.",
+            "Boot cuff z 0.34-0.30, top ring flush with trouser hem:",
+            "L/R pierce %d/%d verts (was 6/10 each, max 0.0436)."
+            % (s["trouser_boot"]["cuff_poke"]["L"]["outside_trouser"],
+               s["trouser_boot"]["cuff_poke"]["R"]["outside_trouser"]),
         ]),
         ("Stars & pleats", [
             "Stars x5: 0.0089-0.0113 relief (req 0.005-0.02)",
@@ -137,10 +141,13 @@ def main():
     n_pass = sum(1 for v in s["gaps"].values() if v["ok"])
     footer = ("Faces: %d   |   Ngons: %d   |   Dup verts: %d   |   "
               "Inv normals: %d (solids)   |   Gaps: %d/%d pass   |   "
-              "Gift box floats 0.0194 / cuff pierces 0.0436   |   "
+              "Gift box %s verts in palm / cuff pierce %d+%d   |   "
               "Mats 9/9   |   Ground: z=0.0   |   Frame: %.3f" % (
                   s["total_faces"], s["ngons"], s["duplicate_verts"],
                   s["inverted_normals_solids"], n_pass, len(s["gaps"]),
+                  s["giftbox"]["box_verts_inside_hand_ellipsoid"],
+                  s["trouser_boot"]["cuff_poke"]["L"]["outside_trouser"],
+                  s["trouser_boot"]["cuff_poke"]["R"]["outside_trouser"],
                   s["frame_fraction"]))
     d.text((36, fy + 12), footer, fill=(60, 60, 60), font=font(30))
     sheet.save(SHEET)

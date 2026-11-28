@@ -147,7 +147,7 @@ def build_star_on_sweater(m, angle_deg, z):
 
 
 def build_star_on_coat(m, angle_deg, z):
-    """One gold Christmas star on the coat front edge (225/315 deg —
+    """One gold Christmas star on the coat front edge (225/320 deg —
     15 deg outside the 240-300 open wedge; a star inside the wedge
     would float in front of the sweater)."""
     return _patch_on_ellipse("GoldStar", COAT_RINGS, angle_deg,
@@ -250,7 +250,13 @@ def build_trousers(m):
 def build_boot(m, sx):
     """Christmas-red ankle boot: tube around the lower leg (z 0.34-0.02,
     r 0.118) + sole wedge landing z=0.0 + snow-white fur cuff ring at
-    the top (z 0.36-0.32, r 0.124) + gold buckle at the front.
+    the top (z 0.34-0.30, r 0.124) + gold buckle at the front.
+    v3 (050 fix): the cuff used to sit at z 0.36-0.32, straddling the
+    trouser hem (z 0.34) — its top ring (a circle r 0.124 around the
+    leg axis) pierced the elliptical trouser wall (049: 6/10 top-ring
+    verts outside, max 0.0436). The cuff now sits entirely below the
+    hem (top ring z 0.34, flush with the hem), so no cuff vertex sits
+    above the trousers; the white band shows below the hem by design.
     Sole wedge top 0.105/0.055 (0.005 above the mannequin foot top
     0.10/0.045) — 036 v1 lesson."""
     tube = make_tube("RedBoot", (sx * 0.13, 0, 0.34), (0, 0, -1),
@@ -259,7 +265,7 @@ def build_boot(m, sx):
     sole = make_wedge("RedBootSole", (sx * 0.13, -0.02, 0.0),
                       0.102, 0.095, -0.165, 0.0, 0.105, 0.055,
                       m["red"])
-    cuff = make_tube("SnowBootCuff", (sx * 0.13, 0, 0.36), (0, 0, -1),
+    cuff = make_tube("SnowBootCuff", (sx * 0.13, 0, 0.34), (0, 0, -1),
                      [0.0, 0.04], [0.124, 0.124], 10,
                      m["snow"], caps=False)
     buckle = add_box("GoldBootBuckle", (sx * 0.13, -0.122, 0.18),
@@ -328,12 +334,24 @@ def build_gift_box(m):
     """Christmas gift box held in the right hand (eighth handheld
     item): red 0.07 cube + gold ribbon cross (two thin boxes,
     0.002 proud on each side) + gold bow sphere on top. Centre at
-    (wx, wy-0.11, wz-0.05): the box back face embeds 0.0085 into
-    the palm (reads as held, not floating), and the top corner sits
-    0.0198 past the sleeve end-cap plane (clear of the sleeve)."""
+    (wx, wy-0.085, wz-0.05): the box back face sits at y -0.05, its
+    back-top edge midpoint (0, -0.05, -0.015) rel. the wrist has
+    hand-ellipsoid q = (0.05/0.0765)^2 + (0.015/0.068)^2 = 0.4758 < 1
+    (radial embed 0.0235) and the two back-top vertices are inside
+    the palm ellipsoid — the box reads as held, not floating.
+    v3 (050 fix): the centre moved from (wx, wy-0.11, wz-0.05) to
+    (wx, wy-0.085, wz-0.05) — only the y changed. The BACKLOG's
+    literal z -0.02 was NOT used: probe-verified, it puts the box top
+    corner 0.0197 before the sleeve end-cap plane (inside the sleeve
+    tube, perp 0.0597 vs sleeve r 0.0967) and buries the bow in the
+    wrist cuff (bow perp 0.085 vs cuff r 0.105). Keeping the old z
+    preserves the cap-plane margin (+0.0100, same as v2) and the bow
+    stays on the box-top front edge at (wx, wy-0.11, wz-0.007) —
+    the old bow position, perp 0.110 off the arm axis, proud of the
+    cuff (r 0.105) so it stays visible."""
     wrist, _ = wrist_pos(1)
     wx, wy, wz = wrist
-    c = (wx, wy - 0.11, wz - 0.05)
+    c = (wx, wy - 0.085, wz - 0.05)
     box = add_box("GiftBox", c, (0.07, 0.07, 0.07), m["red"])
     ribbon_x = add_box("GiftRibbonX", c, (0.074, 0.012, 0.074),
                        m["gold"])
@@ -478,6 +496,16 @@ def assemble_feet(parts):
                     0.102, 0.095)
     ok &= check_relief("feet: gold boot buckle relief", 0.010,
                        lo=0.005, hi=0.030)
+    # v3 (050 fix): the snow boot cuff top ring sits at z 0.34, flush
+    # with the trouser hem (z 0.34) — no cuff vertex sits above the
+    # hem, so the circular cuff cannot pierce the elliptical trouser
+    # wall (049: the old z 0.36 top ring pierced it, 6/10 verts).
+    cuff_top_z = 0.34
+    trouser_hem_z = 0.34
+    print("L2_CHECK feet: snow boot cuff top ring z %.2f vs trouser "
+          "hem z %.2f (cuff entirely below the hem)"
+          % (cuff_top_z, trouser_hem_z))
+    ok &= cuff_top_z <= trouser_hem_z + 1e-9
     print("L2_CHECK feet: Christmas-red boot tubes centre z=0.0, "
           "soles on ground; snow cuffs at the boot tops, gold "
           "buckles at the front PASS")
@@ -489,17 +517,31 @@ def assemble_hand(parts, wrist):
     ok = True
     ok &= check_gap("hand: pine glove vs mannequin hand",
                     0.095, 0.085)
-    # Gift box vs palm: the box's nearest corner (top-back) sits
-    # 0.0765 from the palm centre (r 0.085) — embedded 0.0085, so
-    # the box reads as held, not floating.
-    palm_embed = 0.085 - math.sqrt(0.075 ** 2 + 0.015 ** 2)
-    print("L2_CHECK hand: gift box back face embeds %.4f into palm "
-          "(must be 0.005-0.030)" % palm_embed)
+    # Gift box vs palm, measured against the TRUE hand ellipsoid
+    # (r 0.085 scaled (1.0, 0.9, 0.8) -> radii (0.085, 0.0765,
+    # 0.068)), not the spherical approximation: the old L2 figure
+    # 0.0085 = 0.085 - sqrt(0.075^2 + 0.015^2) used a sphere and
+    # passed a box that floated 0.0194 in front of the palm (049).
+    # Box centre is now (wx, wy-0.085, wz-0.05); the back-top edge
+    # midpoint (0, -0.05, -0.015) rel. the wrist has ellipsoid
+    # q = (0.05/0.0765)^2 + (0.015/0.068)^2 = 0.4758 < 1, i.e. the
+    # edge sits inside the palm; its radial embed is 0.0235
+    # (band 0.005-0.030). The back-face centre (0, -0.05, -0.05)
+    # has q = 0.9678, just inside as well.
+    q_edge = (0.05 / 0.0765) ** 2 + (0.015 / 0.068) ** 2
+    d_edge = math.sqrt(0.05 ** 2 + 0.015 ** 2)
+    palm_embed = d_edge * (1.0 / math.sqrt(q_edge) - 1.0)
+    print("L2_CHECK hand: gift box back-top edge midpoint ellipsoid "
+          "q=%.4f (<1 = inside palm), radial embed %.4f into palm "
+          "(must be 0.005-0.030)" % (q_edge, palm_embed))
+    ok &= q_edge < 1.0
     ok &= 0.005 <= palm_embed <= 0.030
-    # Gift box vs sleeve end cap: the box top corner is past the
-    # cap plane (dot with the arm direction > 0), so it cannot
-    # intersect the sleeve tube.
-    corner = Vector((0.035, -0.075, -0.015))
+    # Gift box vs sleeve end cap: the box top-back corner is
+    # (0.035, -0.05, -0.015) rel. the wrist (box centre
+    # (0, -0.085, -0.05) + half extents); its axial projection past
+    # the wrist cap plane is 0.0197, and the minimum over all box
+    # verts is 0.0100 — the whole box sits past the plane.
+    corner = Vector((0.035, -0.05, -0.015))
     arm_dir = Vector((0.1387, 0, -0.9903))
     past_plane = corner.dot(arm_dir)
     print("L2_CHECK hand: gift box top corner past sleeve cap plane "

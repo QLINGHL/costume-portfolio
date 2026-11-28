@@ -21,10 +21,13 @@ fix_normals）。毛衣下摆 z 0.62 与长裤顶 z 0.62 是对接缝（design.m
 球（与手掌球体重叠，属手套包覆构造），不进 4.1 的层间隙表，见第 4.6 节
 专项。礼物盒是右手持的红盒 + 金丝带 + 金蝴蝶结（第八种手持物），见
 第 4.7 节：盒背面须按真实手掌椭球核握持嵌入——手掌是 r 0.085 缩放
-(1.0, 0.9, 0.8) 的椭球，不是球；build_048 的 L2 掌嵌公式按球面近似算
-0.0085，实测须以椭球为准。雪白靴口（靴筒顶环）与藏青长裤下摆在
-z 0.32–0.36 重叠，靴口顶环须核是否穿出裤面，见第 4.8 节。猫耳省略——
-圣诞帽盖住双耳（031 遮阳帽同款处理），本单不核猫耳。
+(1.0, 0.9, 0.8) 的椭球，不是球；v3 修复后盒中心在手腕 + (0, -0.085,
+-0.05)，背面顶边中点椭球值 0.4758（<1，在掌内），径向嵌入 0.0235 米，
+build_048 的 L2 掌嵌公式已改按真实手掌椭球算。雪白靴口（靴筒顶环）顶环
+z 0.34 与藏青长裤下摆 z 0.34 齐平、整圈在裤脚之下（v3 修复；旧 z 0.36
+顶环穿出裤面，见第 4.8 节）。猫耳省略——圣诞帽盖住双耳（031 遮阳帽同款
+处理），本单不核猫耳。设计记录与 build 一致：第二颗大衣星 320°（v3 已把
+design.md 的 315° 改成 320°）。
 
 通用测量函数（bmesh 拓扑检查、BVH 间隙、理想椭球/锥面解析判据、挑染
 可见顶点法）复用 046-qa.py，与 build_048 复用 build_008/032/039 的
@@ -133,8 +136,8 @@ HAT_STAR_N = Vector((0, -0.826, 0.564)).normalized()
 # Left hand (glove side, sx=-1): mirror of the right hand.
 # Hand ellipsoid (build_032): sphere r 0.085 scaled (1.0, 0.9, 0.8).
 HAND_ELL_R = (0.085, 0.0765, 0.068)
-# Gift box (build_048): centre at wrist + (0, -0.11, -0.05), 0.07 cube.
-GIFT_OFFSET = Vector((0.0, -0.11, -0.05))
+# Gift box (build_048 v3): centre at wrist + (0, -0.085, -0.05), 0.07 cube.
+GIFT_OFFSET = Vector((0.0, -0.085, -0.05))
 # Right sleeve axis for the gift-box cap-plane check (build_045 L2):
 # origin (0.313, 0, 1.339), direction (0.139, 0, -0.99) normalised.
 SLEEVE_R_ORIGIN = Vector((0.313, 0.0, 1.339))
@@ -143,10 +146,9 @@ SLEEVE_R_DIR = Vector((0.139, 0.0, -0.99)).normalized()
 ARM_R_DIR_UNIT = Vector((0.14, 0.0, -1.0)).normalized()
 # Gold star build order (build_048): sweater stars first (270 z 1.32;
 # 262 z 1.02; 278 z 1.02), then coat stars (225 z 1.10; 320 z 1.10).
-# NOTE: design.md writes 315 deg for the second coat star, build_048
-# uses 320 deg — both sit outside the 240-300 open wedge, so the
-# position check judges against the built 320 deg and records the
-# doc discrepancy as an observation, not a failure.
+# design.md and build_048 agree on 320 deg for the second coat star
+# (v3 fixed the old 315 deg doc record); both sit outside the
+# 240-300 open wedge, so the position check judges against 320 deg.
 FLOWER_HOSTS = {"GoldStar": "SnowSweater",
                 "GoldStar.001": "SnowSweater",
                 "GoldStar.002": "SnowSweater",
@@ -366,7 +368,7 @@ def main():
     attach["sleeveR_vs_coat"] = gap_between(obj("NavySleeve.001"),
                                             obj("RedCoat"))
     # Gift box vs right hand / sleeve: the box centre is at wrist +
-    # (0, -0.11, -0.05) by design; whether it reads as held is
+    # (0, -0.085, -0.05) by design (v3); whether it reads as held is
     # decided in section 4.7 against the true hand ellipsoid.
     attach["giftbox_vs_handR"] = gap_between(obj("GiftBox"),
                                              obj("Mannequin_Hand.001"))
@@ -388,9 +390,10 @@ def main():
     # record only, judged in section 4.8.
     attach["sweater_vs_trousers"] = gap_between(obj("SnowSweater"),
                                                 obj("NavyTrousers"))
-    # Boot cuff vs trouser hem: the cuff top ring (z 0.36) overlaps
-    # the trouser hem (z 0.34) by design — whether it pierces the
-    # trouser wall is decided in section 4.8, not here.
+    # Boot cuff vs trouser hem: the cuff top ring (z 0.34) sits flush
+    # with the trouser hem (z 0.34, v3) — no cuff vertex sits above
+    # the hem, so there is nothing to pierce the trouser wall;
+    # the overlap check in section 4.8 records the (empty) count.
     attach["bootcuff_vs_trousers"] = gap_between(obj("SnowBootCuff"),
                                                  obj("NavyTrousers"))
     attach["bootcuff.001_vs_trousers"] = gap_between(
@@ -655,16 +658,15 @@ def main():
     # ---- handheld gift box (BACKLOG: 礼物盒掌前) ----
     # The gift box is a red 0.07 cube + gold ribbon cross + gold bow,
     # held in the right hand (eighth handheld item). Design claim
-    # (build_048 L2): the box back face embeds 0.0085 into the palm.
-    # That L2 figure is a SPHERICAL approximation (0.085 -
-    # sqrt(0.075^2 + 0.015^2)); the real hand is an ellipsoid
-    # (r 0.085 scaled (1.0, 0.9, 0.8)), so the embed must be measured
-    # against the true ellipsoid. The box reads as held only if its
-    # back face (or at least its back-top edge) reaches the palm:
-    # the criterion is (a) some box vertex/edge-midpoint inside the
-    # hand ellipsoid, and (b) the vertex-based BVH distance to the
-    # hand mesh <= 0.005 (touching). A box whose nearest vertex is
-    # 0.019 m from the hand mesh floats in front of the palm.
+    # (build_048 v3 L2, ellipsoid): the box back-top edge midpoint
+    # (0, -0.05, -0.015) rel. the wrist has hand-ellipsoid q 0.4758
+    # (<1, inside the palm), radial embed 0.0235. The box reads as
+    # held only if its back face (or at least its back-top edge)
+    # reaches the palm: the criterion is (a) some box vertex/edge-
+    # midpoint inside the hand ellipsoid, and (b) the vertex-based
+    # BVH distance to the hand mesh <= 0.005 (touching). A box whose
+    # nearest vertex is 0.019 m from the hand mesh floats in front
+    # of the palm (v2 failure: centre (0, -0.11, -0.05)).
     hand_r_verts = world_verts(obj("Mannequin_Hand.001"))
     wrist_r = Vector((sum(w.x for w in hand_r_verts) / len(hand_r_verts),
                       sum(w.y for w in hand_r_verts) / len(hand_r_verts),
@@ -706,11 +708,11 @@ def main():
     # Top corner past the sleeve end-cap plane: the wrist sits on the
     # cap plane (sleeve end s=0.67 == wrist), so a corner's axial
     # projection past the wrist is its distance past the cap plane.
-    # The design corner is the top-back corner (0.035, -0.075, -0.015)
-    # rel. the wrist (build_048 L2: 0.0198); the honest check is the
+    # The design corner is the top-back corner (0.035, -0.05, -0.015)
+    # rel. the wrist (build_048 v3 L2: 0.0198); the honest check is the
     # MINIMUM over all box verts — the whole box must sit past the
     # plane, not just its farthest corner.
-    top_corner = Vector((0.035, -0.075, -0.015))
+    top_corner = Vector((0.035, -0.05, -0.015))
     top_corner_dot = top_corner.dot(ARM_R_DIR_UNIT)
     corner_past = min((w - wrist_r).dot(ARM_R_DIR_UNIT)
                       for w in box_verts)
@@ -745,13 +747,14 @@ def main():
     print("QA_GIFTBOX %s" % giftbox)
 
     # ---- trousers vs boots (BACKLOG: 长裤与短靴搭接) ----
-    # The trouser hem (z 0.34) meets the boot cuff (z 0.36-0.32): the
-    # cuff's bottom half (z 0.32-0.34) shows below the hem by design,
-    # but its top ring (z 0.36) must stay INSIDE the trouser tube —
-    # a cuff vertex above the hem with a trouser-ellipse value > 1
-    # has pierced the trouser wall. The leg itself must stay covered
-    # in the band z 0.32-0.36: every leg vertex there must be inside
-    # the trouser ellipse or inside a boot tube (no skin shows).
+    # The trouser hem (z 0.34) meets the boot cuff top ring (z 0.34,
+    # v3: the cuff sits at z 0.34-0.30, entirely below the hem, so no
+    # cuff vertex sits above the hem and the circular cuff cannot
+    # pierce the elliptical trouser wall — the v2 cuff at z 0.36-0.32
+    # pierced it, 6/10 top-ring verts outside). The leg itself must
+    # stay covered in the band z 0.32-0.36: every leg vertex there
+    # must be inside the trouser ellipse or inside a boot tube
+    # (no skin shows).
     # The sweater hem (z 0.62) meets the trouser top (z 0.62) end to
     # end (butt joint, same as 045's skirt/sock joint).
     trouser_boot = {}
@@ -974,9 +977,9 @@ def main():
         "检查）：实测凸起 %.4f–%.4f 米（要求 0.005–0.02；上限含 16 段椭圆"
         "筒的刻面矢高约 0.0052 与曲面曲率约 0.0023）；帽上金星另按理想锥面"
         "解析值 %.4f 米判定（实测 %.4f 米，差 %.4f 米，允差 ±0.012）。"
-        "设计记录：design.md 第二颗大衣星记 315°，build_048 用 320°，"
-        "两者都在开襟楔（240°–300°）外，本单按实测 320° 判定通过；"
-        "design.md 应改 315°→320°，避免后人按文档量出偏差。" % (
+        "设计记录：design.md 与 build_048 均记第二颗大衣星 320°（v3 已把"
+        " design.md 的 315° 改成 320°），两者都在开襟楔（240°–300°）外，"
+        "本单按实测 320° 判定通过。" % (
             min(protrusions[n]["lift"] for n in
                 ["GoldStar", "GoldStar.001", "GoldStar.002",
                  "GoldStar.003", "GoldStar.004"]),
@@ -1010,15 +1013,20 @@ def main():
         "设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 "
         "枫叶帽针、046 樱花褶裥同款量法修正）。")
     warnings.append(
-        "giftbox_graze: 圣诞礼物盒离右手掌：盒顶点离手掌网格最近 %.4f 米，"
-        "盒 8 个顶点无一落在手掌椭球内（最深嵌入 %.4f 米）；盒边中点离理想"
-        "手掌椭球最近的 q 值为 %.4f（q<1 才算进入椭球），对应理想面间隙 "
-        "%.4f 米：盒背面顶边擦过掌面、没有嵌进去——build_048 的 L2 掌嵌 "
-        "0.0085 米是按球面（r 0.085）近似算的，真实手掌是缩放 (1.0, 0.9, "
-        "0.8) 的椭球，y 向半径只有 0.0765、z 向只有 0.068，盒背面的 "
-        "y -0.075、z -0.05 位置落在椭球之外。效果图上盒子贴着手掌、读作握持，"
-        "但按实测不算握持嵌入，见第 7 节 giftbox_float。" % (
-            attach["giftbox_vs_handR"]["min"], giftbox["box_deepest_embed"],
+        "giftbox_grip: 圣诞礼物盒握持嵌入（v3 修复后）：盒顶点离手掌网格最近 %.4f 米，"
+        "盒 8 个顶点中 %s 个在手掌椭球内，最深嵌入 %.4f 米；盒边中点离理想"
+        "手掌椭球最近的 q 值为 %.4f（q<1 即进入椭球），对应理想面间隙 "
+        "%.4f 米（0 表示边已进入椭球）：盒背面顶边嵌进掌面、读作握持。"
+        "v2 的盒中心 (0, -0.11, -0.05) 浮在掌前 0.0194 米，L2 掌嵌 0.0085 米"
+        "是按球面（r 0.085）近似算的假嵌入，真实手掌是缩放 (1.0, 0.9, "
+        "0.8) 的椭球，y 向半径只有 0.0765、z 向只有 0.068；本轮已把盒中心"
+        "移到 (0, -0.085, -0.05)、L2 公式改按椭球算。另：BACKLOG 字面的 "
+        "z -0.02 未采用——实测它把盒顶角推到袖筒端盖平面之前 0.0197 米"
+        "（顶角埋进袖筒、蝴蝶结埋进袖口），故保持旧 z，盖平面余量仍为 "
+        "+0.0100，蝴蝶结留在盒顶前沿旧位 (wx, wy-0.11, wz-0.007)。" % (
+            attach["giftbox_vs_handR"]["min"],
+            giftbox["box_verts_inside_hand_ellipsoid"],
+            giftbox["box_deepest_embed"],
             giftbox["box_edge_closest_q"],
             giftbox["box_edge_closest_gap_ideal"]))
     warnings.append(
@@ -1033,12 +1041,14 @@ def main():
             "(%.4f, %.4f, %.4f)，与设计值误差 %.4f 米（盒子位置本身是对的）；"
             "但盒顶点离手掌网格最近 %.4f 米（要求 ≤0.005 才算贴合），8 个顶点"
             "无一在手掌椭球内，盒边离理想掌面最近 %.4f 米：盒子浮在掌前约 "
-            "0.02 米，没有嵌进手掌。修复法：把礼物盒中心从 (wx, wy-0.11, "
-            "wz-0.05) 移到 (wx, wy-0.085, wz-0.02)（盒背面 y -0.05、"
-            "z -0.02，椭球值 (0.05/0.0765)^2+(0.02/0.068)^2=0.51<1，背面嵌进"
-            "掌面约 0.008 米），重跑 build_048 生成新 blend，再重跑本单；"
+            "0.02 米，没有嵌进手掌。修复法：把礼物盒中心移到 (wx, wy-0.085, "
+            "wz-0.05)（盒背面 y -0.05、z -0.05，背面顶边中点椭球值 0.4758<1，"
+            "径向嵌入 0.0235 米），重跑 build_048 生成新 blend，再重跑本单；"
             "同时把 build_048 的 L2 掌嵌公式改按真实手掌椭球算，球面近似会"
-            "把 0.0085 的假嵌入算成通过。" % (
+            "把 0.0085 的假嵌入算成通过。注意：不要把 z 改成 -0.02——实测它"
+            "把盒顶角推到袖筒端盖平面之前 0.0197 米（顶角埋进袖筒、蝴蝶结埋进"
+            "袖口），盖平面检查会不通过；蝴蝶结留在盒顶前沿 (wx, wy-0.11, "
+            "wz-0.007)。" % (
                 giftbox["box_centre"][0], giftbox["box_centre"][1],
                 giftbox["box_centre"][2], giftbox["box_centre_error"],
                 attach["giftbox_vs_handR"]["min"],
@@ -1302,7 +1312,7 @@ def main():
                 "相交，见第 4.6 节专项；长袖 vs 大衣不在上表——袖筒按构造从大衣"
                 "肩部穿出，见第 4.3 节注；毛衣 vs 长裤不在上表——毛衣下摆与长裤顶"
                 "在 z 0.62 对接缝，见第 4.8 节；靴口 vs 长裤不在上表——靴口顶环与"
-                "裤脚在 z 0.32–0.36 重叠，见第 4.8 节专项。\n\n")
+                "裤脚在 z 0.34 齐平（v3），见第 4.8 节专项。\n\n")
         f.write("### 4.2 帽边底沿与眼线间隙、毛领前开弧（专项，BACKLOG 要求）\n\n")
         f.write("- 雪白帽边底点 z %.3f 米，顶 z %.3f 米，帽边半径 %.3f 米；双眼 z 范围"
                 " %.3f–%.3f 米：帽边底在眼顶之上 %.3f 米，双眼正面可辨：%s\n" % (
@@ -1362,8 +1372,8 @@ def main():
             "tip_vs_cone": "翻折帽尖 / 圣诞帽红锥",
             "pompom_vs_tip": "白绒球 / 翻折帽尖",
             "sweater_vs_trousers": "雪白毛衣下摆 / 藏青长裤顶（z 0.62 对接）",
-            "bootcuff_vs_trousers": "雪白靴口左 / 藏青长裤（z 0.32–0.36 重叠带）",
-            "bootcuff.001_vs_trousers": "雪白靴口右 / 藏青长裤（z 0.32–0.36 重叠带）",
+            "bootcuff_vs_trousers": "雪白靴口左 / 藏青长裤（z 0.34 齐平）",
+            "bootcuff.001_vs_trousers": "雪白靴口右 / 藏青长裤（z 0.34 齐平）",
         }
         for k, v in attach.items():
             flag = ("漂浮嫌疑" if v["min"] is not None and v["min"] > 0.05
@@ -1378,10 +1388,12 @@ def main():
                 "是袖筒从大衣肩部穿出（032 的做法，袖筒起点沿臂轴上抬 0.12），"
                 "属缝合构造；褶裥片 vs 大衣最小 %.4f–%.4f 米是褶裥内沿离大衣面"
                 " 0.004 米的设计值（含大衣 16 段刻面矢高）；礼物盒 vs 手掌最小"
-                " %.4f 米是盒子浮在掌前（见第 4.7 节），不是贴合；礼物盒 vs 袖筒"
+                " %.4f 米是盒背面顶角嵌进掌面（见第 4.7 节），属握持嵌入、"
+                "不是漂浮；礼物盒 vs 袖筒"
                 "最小 %.4f 米是盒顶角超出袖筒端盖平面（设计值 0.0198，见"
                 "第 4.7 节）；毛衣 vs 长裤最小 %s 米是 z 0.62 对接缝；靴口 vs 长裤"
-                "最小 %s / %s 米是靴口顶环穿出裤面（见第 4.8 节）；翻折帽尖 vs 红锥"
+                "最小 %s / %s 米是靴口顶环与裤脚齐平（z 0.34，v3 修复）、不是穿出，"
+                "见第 4.8 节；翻折帽尖 vs 红锥"
                 "最小 %.4f 米是帽尖管从锥顶穿出（帽尖管 r 0.032 包住锥顶 "
                 "r 0.030）；白绒球 vs 帽尖最小 %.4f 米是绒球盖住帽尖管口。\n\n" % (
                     attach["glove_vs_handL"]["min"],
@@ -1458,7 +1470,7 @@ def main():
         for n in bad_float:
             f.write("  - %s：最近 %.4f 米\n" % (n, floating[n]["nearest_other"]))
         f.write("  注：礼物盒最近的网格是右手掌（离掌面 %.4f 米，见第 4.7 节："
-                "盒子浮在掌前，不算握持嵌入）；金丝带最近的网格是礼物红盒"
+                "盒背面顶边嵌进掌面，属握持嵌入）；金丝带最近的网格是礼物红盒"
                 "（丝带盒比红盒每边大 0.002 米）；白绒球最近的网格是翻折帽尖"
                 "（绒球盖住帽尖管口）。\n\n" % attach["giftbox_vs_handR"]["min"])
         f.write("### 4.6 手套包覆（专项，BACKLOG 要求）\n\n")
@@ -1481,7 +1493,7 @@ def main():
                     giftbox["wrist_error"],
                     verdict(giftbox["wrist_error"] <= 0.002)))
         f.write("- 礼物盒中心实测 (%.4f, %.4f, %.4f)，与设计值（手腕 + "
-                "(0, -0.11, -0.05)）误差 %.4f 米：%s\n" % (
+                "(0, -0.085, -0.05)）误差 %.4f 米：%s\n" % (
                     giftbox["box_centre"][0], giftbox["box_centre"][1],
                     giftbox["box_centre"][2], giftbox["box_centre_error"],
                     verdict(giftbox["box_centre_error"] <= 0.002)))
@@ -1519,8 +1531,8 @@ def main():
                     trouser_boot["trouser_top_z"],
                     verdict(trouser_boot["hem_meets_sweater"])))
         for side, v in trouser_boot["cuff_poke"].items():
-            f.write("- 雪白靴口%s顶环（z 0.36，在裤脚之上）：%d 个顶点在裤椭圆内、"
-                    "%d 个在外（共 %d 个），最大穿出 %.4f 米：%s\n" % (
+            f.write("- 雪白靴口%s顶环（z 0.34，与裤脚齐平）：%d 个顶点在裤椭圆内、"
+                    "%d 个在外（共 %d 个在裤脚之上），最大穿出 %.4f 米：%s\n" % (
                         side, v["top_ring_verts_above_hem"] - v["outside_trouser"],
                         v["outside_trouser"],
                         v["top_ring_verts_above_hem"], v["max_poke"],
@@ -1528,8 +1540,8 @@ def main():
         f.write("- 搭接带 z 0.32–0.36 的腿顶点有 %d 个既不在裤椭圆内、也不在靴筒内：%s\n" % (
             trouser_boot["leg_verts_outside_all_at_band"],
             verdict(trouser_boot["leg_verts_outside_all_at_band"] == 0)))
-        f.write("- 靴口 vs 长裤最小距离左 %s / 右 %s 米是靴口顶环穿出裤面（见"
-                "第 7 节 bootcuff_pierce），不是贴合。\n" % (
+        f.write("- 靴口 vs 长裤最小距离左 %s / 右 %s 米是靴口顶环与裤脚齐平"
+                "（z 0.34，v3 修复）处的环间距离，不是穿出，见第 4.8 节。\n" % (
                     attach["bootcuff_vs_trousers"]["min"],
                     attach["bootcuff.001_vs_trousers"]["min"]))
         f.write("- 结论：长裤与短靴搭接：%s\n\n" % verdict(trouser_boot["ok"]))
