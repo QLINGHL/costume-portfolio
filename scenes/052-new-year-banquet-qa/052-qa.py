@@ -117,7 +117,7 @@ SWEATER_RINGS = [(1.50, 0.300, 0.160), (1.44, 0.288, 0.152),
                  (1.10, 0.272, 0.144), (0.95, 0.264, 0.140)]
 COAT_RINGS = [(1.50, 0.312, 0.168), (1.20, 0.310, 0.162),
               (0.90, 0.308, 0.160), (0.62, 0.314, 0.162),
-              (0.45, 0.330, 0.172)]
+              (0.45, 0.332, 0.175)]  # v2: 053 repair, was (0.330, 0.172)
 SKIRT_RINGS = [(0.95, 0.258, 0.134), (0.65, 0.295, 0.152),
                (0.35, 0.335, 0.172)]
 BELT_RINGS = [(0.94, 0.318, 0.168), (0.88, 0.317, 0.167)]
@@ -256,8 +256,9 @@ def main():
 
     # ---- skirt vs coat wall at z 0.45 / 0.55 / 0.62 (parametric) ----
     # Design (build_051 L2, ring tables): at z 0.45 the skirt ring is
-    # rx 0.3217 / ry 0.1653 against the coat's 0.330 / 0.172 — gaps
-    # rx 0.0083 / ry 0.0067. The skirt mesh has no vertex at z 0.45,
+    # rx 0.3217 / ry 0.1653 against the coat's 0.332 / 0.175 — gaps
+    # rx 0.0103 / ry 0.0097 (v2, 053 repair; v1 was 0.330 / 0.172,
+    # gaps 0.0083 / 0.0067). The skirt mesh has no vertex at z 0.45,
     # so sample points ON the faceted skirt surface at that height:
     # for each of the 16 facets, interpolate the ring polygon to z and
     # sample 5 points along the facet chord, then take the min BVH
@@ -463,7 +464,7 @@ def main():
     # interpolation), but the coat mesh is a 16-segment faceted tube:
     # the mesh-based lift overstates the relief by the local facet
     # sagitta (0 at a facet vertex, up to 0.0064 at a facet midpoint
-    # for rx 0.330). Same class of correction as 049's hat star
+    # for rx 0.332). Same class of correction as 049's hat star
     # (043 pin, 046 beret flower): the criterion is the IDEAL-cone
     # lift (0.020-0.032) plus |mesh - analytic| <= 0.007.
     for t in [""] + [".%03d" % i for i in range(1, 8)]:
@@ -1002,8 +1003,8 @@ def main():
             attach["coat_vs_head"]["min"]))
     warnings.append(
         "skirt_inside_coat: 藏青百褶裙在酒红外套内张开（外套下摆环已放宽到"
-        " rx 0.330 / ry 0.172，不拿 048 的 0.322/0.166 当对照）：裙面与外套"
-        "面的实测间隙 z 0.45 档 %.4f 米（设计环差 rx 0.0083 / ry 0.0067，"
+        " rx 0.332 / ry 0.175，不拿 048 的 0.322/0.166 当对照）：裙面与外套"
+        "面的实测间隙 z 0.45 档 %.4f 米（设计环差 rx 0.0103 / ry 0.0097，"
         "理想锥面最小 %.4f 米）、z 0.50 档 %.4f 米、z 0.55 档 %.4f 米、"
         "z 0.62 档 %.4f 米——刻面裙面按弦采样量（理想环采样会把裙面自身的"
         "刻面矢高算成间隙缩水，见第 4.1 节注）；裙 vs 外套顶点间隙 %.4f 米"
@@ -1063,7 +1064,7 @@ def main():
     warnings.append(
         "pleat_relief_sagitta: 酒红外套褶裥片×8 外沿设计浮雕 0.026 米，"
         "是按光滑外套锥（环插值）算的；外套面是 16 段刻面筒，网格实测凸起含"
-        "刻面矢高（rx 0.330 处最大 0.0064）：判定按理想锥面解析值（要求 "
+        "刻面矢高（rx 0.332 处最大 0.0064）：判定按理想锥面解析值（要求 "
         "0.020–0.032，网格值与解析值之差 ≤ 0.007），八片全过；褶裥几何与"
         "设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 "
         "枫叶帽针、046 樱花褶裥同款量法修正）。")
@@ -1384,7 +1385,7 @@ def main():
                 "直接拿理想裙环（光滑椭圆）上的点去量会低估：理想环比刻面裙面"
                 "外凸最多 0.0062 米（rx 0.3217 处的刻面矢高），量出来的是"
                 "理想环点到外套面的距离、不是裙面到外套面的距离（褶裥片同款"
-                "量法修正，见第 7 节）。外套下摆环已放宽到 rx 0.330 / ry 0.172"
+                "量法修正，见第 7 节）。外套下摆环已放宽到 rx 0.332 / ry 0.175"
                 "（不拿 048 的 0.322/0.166 当对照，见 design.md）。"
                 "裙 vs 外套顶点间隙 %.4f 米是裙环顶点离外套面的距离（裙只有"
                 "三环顶点，z 0.65 环是最近档）。\n" % gaps["skirt_vs_coat"]["min"])

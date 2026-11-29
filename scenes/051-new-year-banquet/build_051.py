@@ -11,9 +11,11 @@ L1 小组件 -> L2 中组件 -> L3 大组件（整套穿到人体底座上试穿
 藏青百褶裙 + 珍珠白过膝袜 + 酒红平底礼鞋（金鞋扣）+ 猫耳 + 蓝挑染 +
 金耳钉 + 珍珠白长手套（左手）+ 香槟杯（右手持，第九种手持物）。
 廓形变量：长款晚礼服外套到膝 z 0.45（048 同款长度）+ 045 百褶裙
-（039/040 长裤、045 短款开衫的变量）。外套下摆环放宽到 rx 0.330 /
-ry 0.172——百褶裙在 z 0.45 处 rx 0.3217 / ry 0.1653，沿用 048 的
-0.322/0.166 只剩 0.0003 间隙，刻面会穿帮。
+（039/040 长裤、045 短款开衫的变量）。外套下摆环 v2 放宽到 rx 0.332 /
+ry 0.175（053 修复：052 质检单裙 vs 外套下摆三档弦采样 0.0040/0.0045/
+0.0049 < 0.005，根因是 16 段开襟弧管背面弦面内收约 0.0026；v1 的 0.330 /
+0.172 只留设计环差 rx 0.0083 / ry 0.0067）——百褶裙在 z 0.45 处 rx 0.3217 /
+ry 0.1653，沿用 048 的 0.322/0.166 只剩 0.0003 间隙，刻面会穿帮。
 Run: blender --background --python build_051.py
 """
 import os
@@ -79,11 +81,14 @@ MIN_GAP = 0.005  # 层间最小间隙（米）
 # 048's 5-ring sweater ends z 0.62 and would cross the flaring skirt).
 SWEATER_RINGS = [(1.50, 0.300, 0.160), (1.44, 0.288, 0.152),
                  (1.10, 0.272, 0.144), (0.95, 0.264, 0.140)]
-# 048 coat rings, bottom ring widened to (0.45, 0.330, 0.172) so the
-# pleated skirt (rx 0.3217 / ry 0.1653 @z=0.45) clears the coat wall.
+# 048 coat rings, bottom ring widened to (0.45, 0.332, 0.175) — v2
+# (053 repair): 052 QA found the skirt/coat chord-sampled gaps at
+# z 0.45/0.50/0.55 were 0.0040/0.0045/0.0049 (< 0.005); the 16-segment
+# open-front arc sags ~0.0026 at the back, so the v1 ring (0.330,
+# 0.172) left only rx 0.0083 / ry 0.0067 of design gap at z 0.45.
 COAT_RINGS = [(1.50, 0.312, 0.168), (1.20, 0.310, 0.162),
               (0.90, 0.308, 0.160), (0.62, 0.314, 0.162),
-              (0.45, 0.330, 0.172)]
+              (0.45, 0.332, 0.175)]
 SKIRT_RINGS = [(0.95, 0.258, 0.134), (0.65, 0.295, 0.152),
                (0.35, 0.335, 0.172)]
 BELT_RINGS = [(0.94, 0.318, 0.168), (0.88, 0.317, 0.167)]
@@ -130,8 +135,10 @@ def build_coat(m):
     shows. Knee-length: z 1.50-0.45, 5 rings — the silhouette
     variable is the New Year styling (wine + gold sash + pleated
     skirt) on 048's knee-length cut. Bottom ring widened to
-    rx 0.330 / ry 0.172 so the flaring skirt clears the coat wall
-    (gap rx 0.0083 / ry 0.0067 @z=0.45)."""
+    rx 0.332 / ry 0.175 (v2, 053 repair of the 052 QA FAIL) so the
+    flaring skirt clears the coat wall (gap rx 0.0103 / ry 0.0097
+    @z=0.45; the v1 ring 0.330 / 0.172 left only 0.0083 / 0.0067 and
+    the 16-segment arc sagged ~0.0026 at the back)."""
     return [make_elliptical_tube("WineCoat", COAT_RINGS, 16,
                                  m["wine"], arc=(300, 600),
                                  caps=False)]
@@ -435,7 +442,8 @@ def assemble_legs(parts):
     ok = True
     # Skirt vs coat wall: the skirt flares inside the coat down to
     # the hem — check rx and ry at four heights (the z=0.45档 is the
-    # tight one: skirt rx 0.3217 / ry 0.1653 vs coat 0.330 / 0.172).
+    # tight one: skirt rx 0.3217 / ry 0.1653 vs coat 0.332 / 0.175,
+    # v2 widened by 053 after the 052 QA FAIL).
     for z in (0.62, 0.55, 0.50, 0.45):
         ok &= check_gap("legs: wine coat vs navy skirt rx @z=%.2f" % z,
                         interp_rings(COAT_RINGS, z)[0],

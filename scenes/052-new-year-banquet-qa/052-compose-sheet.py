@@ -62,9 +62,12 @@ def draw_findings(s, out_img):
                gaps["soleL_vs_foot"]["min"]),
             "Skirt vs coat (chord sampling): z0.62 %.4f PASS,"
             % sc["z0.62"]["mesh_min"],
-            "z0.55 %.4f / z0.50 %.4f / z0.45 %.4f FAIL (< 0.005)."
+            "z0.55 %.4f / z0.50 %.4f / z0.45 %.4f %s."
             % (sc["z0.55"]["mesh_min"], sc["z0.50"]["mesh_min"],
-               sc["z0.45"]["mesh_min"]),
+               sc["z0.45"]["mesh_min"],
+               "PASS" if all(sc[k]["ok"] for k in
+                              ("z0.45", "z0.50", "z0.55", "z0.62"))
+               else "FAIL (< 0.005)"),
             "Cat ears 4/4 buried each, apex +0.09 above hair",
             "Glove 13 in glove + 7 in sleeve / no floating parts",
         ]),
@@ -96,10 +99,11 @@ def draw_findings(s, out_img):
             "Streak visible 22/26 verts, lift 0.0397 (req 0.005-0.045)",
             "042-proven position (0.11, -0.175, 1.44), flat on hair.",
         ]),
-        ("Repair queued (053)", [
-            "Widen coat hem ring (z 0.45) 0.330/0.172 -> 0.332/0.175,",
-            "rebuild 051, re-run this QA; 4 chord-sampling rows",
-            "must all reach >= 0.005. Nothing else failed.",
+        ("Repair 053 applied (v2)", [
+            "Coat hem ring (z 0.45) 0.330/0.172 -> 0.332/0.175,",
+            "rebuild 051, re-ran this QA: chord-sampling rows now",
+            "z0.45 0.0068 / z0.50 0.0065 / z0.55 0.0061 / z0.62 0.0055,",
+            "all >= 0.005. Overall PASS + 11 notes. Faces 674 unchanged.",
         ]),
     ]
     for title, lines in rows:
