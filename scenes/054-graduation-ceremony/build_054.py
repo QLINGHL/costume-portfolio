@@ -186,7 +186,9 @@ def build_stole(m, sx):
     never pierces the gown front edge; front face is 0.0205 proud of
     the shirt at mid-height, nearly touching at the top."""
     return add_box("GoldStole", (sx * 0.085, -0.158, 1.12),
-                   (0.028, 0.007, 0.18), m["gold"])
+                   (0.056, 0.014, 0.36), m["gold"])  # 056 fix: full size
+    # (was (0.028, 0.007, 0.18) — half-size passed to add_box, which
+    # takes FULL extents; 055 QA FAIL)
 
 
 def build_button(m, z):
@@ -285,7 +287,9 @@ def build_cap(m):
     1.14 all the way down (outside the hair), bottom above the eye
     line (z 1.525) so it never blocks the eyes."""
     board = add_box("NavyMortarboard", (0, 0, 1.80),
-                    (0.17, 0.17, 0.0075), m["navy"])
+                    (0.34, 0.34, 0.015), m["navy"])  # 056 fix: full size
+    # (was (0.17, 0.17, 0.0075) — half-size passed to add_box, which
+    # takes FULL extents; 055 QA FAIL)
     crown = add_sphere("NavyCapCrown", (0, 0.02, 1.72), 0.16, 8, 4,
                        (1.0, 1.0, 0.5), m["navy"])
     button = add_sphere("GoldCapButton", (0, 0, 1.815), 0.02, 6, 3,

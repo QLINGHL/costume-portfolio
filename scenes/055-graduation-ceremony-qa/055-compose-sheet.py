@@ -95,24 +95,29 @@ def draw_findings(s, out_img):
             "Streak visible 22/26 verts, lift 0.0397 (req 0.005-0.045)",
             "042-proven position (0.11, -0.175, 1.44), flat on hair.",
         ]),
-        ("FAIL: mortarboard half-size (s.4.2)", [
+        ("Mortarboard (fixed 056, s.4.2)", [
             "Board %.3f x %.3f x %.4f m (design 0.34 x 0.34 x 0.015):"
             % (cap["board_x_width"], cap["board_y_width"],
                cap["board_thickness"]),
-            "build_054 passed half-sizes to add_box, which",
-            "takes FULL extents. Crown pokes board only 0.0038",
-            "(design 0.0075); tassel floats 0.0784 from the",
-            "board edge (board too small to reach it). Fix: size",
-            "-> (0.34, 0.34, 0.015), rebuild, re-run QA (056).",
+            "056: build_054 now passes FULL sizes to add_box.",
+            "Crown pokes board %.4f (design 0.0075); tassel at"
+            % cap["crown_into_board"],
+            "board edge %.4f (req <= 0.01); board above hair"
+            % cap["tassel_vs_board_min"],
+            "%.4f (design 0.0425); button above board %.4f."
+            % (cap["board_above_hair"], cap["capbutton_above_board"]),
         ]),
-        ("FAIL: gold stole half-size (s.4.10)", [
+        ("Gold stole (fixed 056, s.4.10)", [
             "Stole %.3f x %.3f x %.3f m (design 0.056 x 0.014 x 0.36),"
             % (st["x_width"], st["y_thickness"], st["height"]),
-            "z %.2f-%.2f (design 1.30-0.94); bottom floats %.4f above"
-            % (st["z_bottom"], st["z_top"], st["vs_belt_min"]),
-            "the belt top ring (design: bottom meets the belt). Same",
-            "add_box half-size root cause. Fix: size -> (0.056, 0.014,",
-            "0.36), rebuild, re-run QA (056).",
+            "z %.2f-%.2f (design 1.30-0.94); bottom meets belt"
+            % (st["z_bottom"], st["z_top"]),
+            "(gap %.4f, contact). Front relief mid-height"
+            % st["vs_belt_min"],
+            "%.4f (design 0.0205, z 1.12); angles %.1f-%.1f deg"
+            % (st["front_relief"], st["param_angle_min"],
+               st["param_angle_max"]),
+            "in the open wedge 240-300 deg.",
         ]),
     ]
     for title, lines in rows:

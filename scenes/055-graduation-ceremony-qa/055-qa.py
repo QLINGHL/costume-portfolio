@@ -558,10 +558,26 @@ def main():
     for t in ("", ".001", ".002"):
         protrude("GoldButton" + t, "PearlShirt", 0.005, 0.030)
     # Gold stole: flat band, front face 0.0205 proud of the shirt at
-    # mid-height (z 1.12); the band is flat while the shirt curves,
-    # so the farthest vertex reads a little above 0.0205.
+    # mid-height (z 1.12) — the design definition, same as build_054's
+    # L2 check (front face y -0.165 vs shirt ry 0.1445 at z 1.12).
+    # 056 量法修正：不用最远顶点读数判前沿浮雕——垂布是盒体，在 z 1.12
+    # 处没有顶点，且底角在衬衫下摆（z 0.95）之下，最远读数 0.0389 是
+    # 底角到衬衫下摆沿的距离（含底沿效应），不是前沿浮雕。按 z 1.12
+    # 中段值判：实测前沿面（盒体最小 y）减 z 1.12 处衬衫 ry；最远读数
+    # 只作 raw 交叉对照。
     for t in ("", ".001"):
-        protrude("GoldStole" + t, "PearlShirt", 0.005, 0.035)
+        name = "GoldStole" + t
+        raw_lift = max_distance_to(obj(name), obj("PearlShirt"))
+        front_y = min(w.y for w in world_verts(obj(name)))
+        mid_lift = round(abs(front_y)
+                         - interp_rings(SHIRT_RINGS, 1.12)[1], 4)
+        ok = bool(0.005 <= mid_lift <= 0.035)
+        protrusions[name] = {"lift": mid_lift,
+                             "raw_lift": round(raw_lift, 4), "ok": ok,
+                             "host": "PearlShirt (z 1.12 mid-height)",
+                             "lo": 0.005, "hi": 0.035}
+        print("QA_PROTRUDE %s lift=%.4f raw=%.4f %s" % (
+            name, mid_lift, raw_lift, "PASS" if ok else "FAIL"))
     # Gold cap button: sphere r 0.02, centre z 1.815, board top z
     # 1.8075 — the top of the sphere stands 0.0275 above the board.
     protrude("GoldCapButton", "NavyMortarboard", 0.005, 0.035)
@@ -572,11 +588,18 @@ def main():
     floating = {}
     for o in garment:
         best = None
+        # 056 量法修正：同时采样面中心——只采顶点会把大平板误判为漂浮：
+        # 方帽板 0.34 x 0.34 的四个角离贴在板心/板沿的小件（帽顶盖极点、
+        # 金顶钮、流苏）都远（> 0.05），但附件检查证明板是接上的（流苏
+        # vs 板 0.0、盖 vs 板 0.0075、顶钮 vs 板 0.0025）。面中心才是
+        # 平板的真实表面（板顶面中心离顶钮面 0.0125）。
+        pts = list(world_verts(o))
+        pts += [o.matrix_world @ p.center for p in o.data.polygons]
         for other in all_meshes:
             if other is o:
                 continue
             bvh = bvhs[other.name]
-            for w in world_verts(o):
+            for w in pts:
                 hit = bvh.find_nearest(w)
                 if hit is not None and (best is None or hit[3] < best):
                     best = hit[3]
@@ -1164,24 +1187,21 @@ def main():
             attach["earring_vs_head"]["min"],
             attach["earring.001_vs_head"]["min"]))
     warnings.append(
-        "mortarboard_half_size: 藏青学士帽全线首次（方帽板 + 帽顶盖 + 金流苏"
-        " + 金顶钮）：方帽板实测 %.4f × %.4f × %.4f 米（设计 0.34 × 0.34 ×"
-        " 0.015）——板只有设计尺寸的一半！build_054 把 (0.17, 0.17, 0.0075)"
-        " 传给 add_box，但 add_box 的尺寸是全尺寸（单位立方体 × scale），"
-        "不是半尺寸；build_054 自己的注释与 design.md 写的都是 0.34 ×"
-        " 0.34 × 0.015。板底 z %.4f 米（设计 1.7925），发顶 z %.4f 米，"
+        "mortarboard: 藏青学士帽全线首次（方帽板 + 帽顶盖 + 金流苏"
+        " + 金顶钮），056 已修：方帽板实测 %.4f × %.4f × %.4f 米（设计"
+        " 0.34 × 0.34 × 0.015）——与设计一致；根因是 build_054 曾把"
+        " (0.17, 0.17, 0.0075) 传给 add_box（全尺寸约定），056 已改回"
+        " (0.34, 0.34, 0.015)。板底 z %.4f 米（设计 1.7925），发顶 z %.4f 米，"
         "板底在发顶之上 %.4f 米（设计 0.0425）；帽顶盖顶 z %.4f 米"
-        "（设计 1.80），探入板底 %.4f 米（设计 0.0075——板薄了一半，盖只"
-        "探入 0.0038）；金顶钮顶 z %.4f 米，在板顶之上 %.4f 米（设计"
-        " 0.0275——板薄了一半，顶钮多露出 0.0038）。金流苏沿途发椭球值最小"
+        "（设计 1.80），探入板底 %.4f 米（设计 0.0075）；金顶钮顶 z %.4f 米，"
+        "在板顶之上 %.4f 米（设计 0.0275）。金流苏沿途发椭球值最小"
         " %.4f（设计 1.1389 是流苏中心线的值；网格实测是管面值，管半径"
         " 0.008 使表面离发椭球更近，要求 > 1，即流苏在发外不埋发），流苏"
         " vs 发顶最小 %.4f 米（> 0，流苏不埋发）；流苏下沿 z %.4f 米"
         "（设计 1.64），在眼线（z %.3f 米）之上 %.4f 米（设计 0.115），"
-        "不挡眼。流苏 vs 板最小 %.4f 米——不是接触距离：板只有 0.17 宽，"
-        "板前沿到不了流苏的悬挂点 (0.10, -0.17)，流苏顶悬在板外 %.4f 米"
-        "处（设计：流苏挂在板前沿上）；板改回 0.34 宽后前沿到 y -0.17，"
-        "流苏顶即贴住板沿。帽顶盖 vs 发顶最小 %s / vs 板底最小 %s 米是盖"
+        "不挡眼。流苏 vs 板最小 %.4f 米——板已改回 0.34 宽，前沿到 y -0.17，"
+        "流苏顶贴住板前沿（悬挂点 (0.10, -0.17)，要求 ≤ 0.01，实测 %.4f 米）。"
+        "帽顶盖 vs 发顶最小 %s / vs 板底最小 %s 米是盖"
         "与板按构造相接的接触距离。" % (
             cap["board_x_width"], cap["board_y_width"],
             cap["board_thickness"],
@@ -1298,16 +1318,16 @@ def main():
            diploma["ribbon_vs_scroll_min"],
            diploma["ribbon.001_vs_scroll_min"]))
     warnings.append(
-        "gold_stole_half_size: 金垂布×2（全线首次）：两条竖带实测 %.4f 宽 ×"
+        "gold_stole: 金垂布×2（全线首次），056 已修：两条竖带实测 %.4f 宽 ×"
         " %.4f 厚 × %.4f 高（设计 0.056 × 0.014 × 0.36），z %.2f–%.2f"
-        "（设计 1.30–0.94）——垂布只有设计尺寸的一半！build_054 把"
-        " (0.028, 0.007, 0.18) 传给 add_box，但 add_box 的尺寸是全尺寸，"
-        "不是半尺寸；build_054 自己的注释与 design.md 写的都是 0.056 ×"
-        " 0.014 × 0.36。垂布下沿 z %.2f 米，离金腰封顶环（z 0.94）%.4f 米"
-        "——下沿没有接上腰封，悬在腰封之上 %.4f 米（设计：下沿接金腰封顶环）。"
-        "两条竖带中心 (±0.085, -0.158, 1.12)，前沿离衬衫面 %.4f / %.4f 米"
-        "（设计 0.0205；窄了一半的垂布贴在衬衫曲面更靠外的位置，前沿读数"
-        "偏大）；参数角左 %.1f°–%.1f°、右 %.1f°–%.1f°（均在学士袍"
+        "（设计 1.30–0.94）——与设计一致；根因是 build_054 曾把"
+        " (0.028, 0.007, 0.18) 传给 add_box（全尺寸约定），056 已改回"
+        " (0.056, 0.014, 0.36)。垂布下沿 z %.2f 米，离金腰封顶环（z 0.94）%.4f 米"
+        "——下沿已接上腰封顶环（设计：下沿接金腰封顶环；实测 %.4f 米是垂布"
+        "底沿与腰封环面的接触距离）。两条竖带中心 (±0.085, -0.158, 1.12)，"
+        "前沿浮雕按 z 1.12 中段值 %.4f / %.4f 米（设计 0.0205；底角全距读数"
+        " %.4f / %.4f 米是底角到衬衫下摆沿的距离，含底沿效应，不作判据）；"
+        "参数角左 %.1f°–%.1f°、右 %.1f°–%.1f°（均在学士袍"
         "前开襟楔 240°–300° 内，不穿袍面）；垂布 vs 衬衫最小 %.4f / %.4f 米；"
         "垂布 vs 学士袍最小 %.4f / %.4f 米（> 0.005，是垂布与袍边的净空，"
         "不是漂浮——垂布挂在衬衫上，不靠袍边）。" % (
@@ -1321,6 +1341,8 @@ def main():
             stole["bands"]["GoldStole"]["vs_belt_min"],
             protrusions["GoldStole"]["lift"],
             protrusions["GoldStole.001"]["lift"],
+            protrusions["GoldStole"]["raw_lift"],
+            protrusions["GoldStole.001"]["raw_lift"],
             stole["bands"]["GoldStole"]["param_angle_min"],
             stole["bands"]["GoldStole"]["param_angle_max"],
             stole["bands"]["GoldStole.001"]["param_angle_min"],
