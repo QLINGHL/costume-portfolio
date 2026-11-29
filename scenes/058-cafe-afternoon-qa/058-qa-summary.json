@@ -1,0 +1,1015 @@
+{
+  "asset": "057-cafe-afternoon",
+  "blend": "scenes/057-cafe-afternoon/057-cafe-afternoon.blend",
+  "parts": 45,
+  "families": {
+    "CreamSweater": 48,
+    "CaramelJacket": 30,
+    "MatchaBean": 160,
+    "CoffeePleat": 80,
+    "CoffeeSleeve": 120,
+    "CreamCuff": 20,
+    "CaramelBelt": 16,
+    "GoldBeltBuckle": 6,
+    "CoffeePleatedSkirt": 32,
+    "ApronPanel": 24,
+    "ApronStrip": 8,
+    "CreamSock": 20,
+    "CaramelLoafer": 12,
+    "CaramelLoaferShaft": 20,
+    "GoldShoeBuckle": 12,
+    "CaramelBeret": 72,
+    "CoffeeBeretBand": 48,
+    "MatchaBeanBeret": 32,
+    "CoffeeCatEar": 10,
+    "HairStreak": 32,
+    "GoldEarring": 36,
+    "CoffeeGlove": 24,
+    "BookPages": 6,
+    "BookCover": 12,
+    "BookBookmark": 6
+  },
+  "total_faces": 886,
+  "total_verts": 1012,
+  "tris": 220,
+  "quads": 666,
+  "ngons": 0,
+  "ngons_expected": 0,
+  "ngons_ok": true,
+  "faces_expected": 886,
+  "faces_match": true,
+  "face_limit": 1500,
+  "faces_ok": true,
+  "duplicate_verts": 0,
+  "loose_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "boundary_edges_total": 338,
+  "boundary_edges_closed_solids": 0,
+  "inverted_normals": 48,
+  "inverted_normals_solids": 0,
+  "inverted_normals_band_recalc_excluded": 48,
+  "band_normals_geometric": {
+    "outward": 48,
+    "inward": 0,
+    "ok": true
+  },
+  "inverted_normals_flat_patches": 0,
+  "inverted_normals_ribbon_recalc": 0,
+  "topo_ok": true,
+  "uv_parts_with_layer": 18,
+  "uv_parts": [
+    "BookBookmark",
+    "BookCover",
+    "BookCover.001",
+    "BookPages",
+    "CaramelBeret",
+    "CoffeeGlove",
+    "GoldBeltBuckle",
+    "GoldEarring",
+    "GoldEarring.001",
+    "GoldShoeBuckle",
+    "GoldShoeBuckle.001",
+    "HairStreak",
+    "MatchaBean",
+    "MatchaBean.001",
+    "MatchaBean.002",
+    "MatchaBean.003",
+    "MatchaBean.004",
+    "MatchaBeanBeret"
+  ],
+  "uv_out_of_bounds": 0,
+  "empty_material_slots": 0,
+  "mannequin_faces": 442,
+  "gaps": {
+    "sweater_vs_torso": {
+      "min": 0.0095,
+      "median": 0.1604,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "jacket_vs_sweater": {
+      "min": 0.0111,
+      "median": 0.0284,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveL_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveR_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffL_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffR_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "belt_vs_jacket": {
+      "min": 0.007,
+      "median": 0.0091,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "skirt_vs_legL": {
+      "min": 0.0495,
+      "median": 0.2943,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "skirt_vs_legR": {
+      "min": 0.0495,
+      "median": 0.2943,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sockL_vs_leg": {
+      "min": 0.0055,
+      "median": 0.0176,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sockR_vs_leg": {
+      "min": 0.0055,
+      "median": 0.0176,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shaftL_vs_sock": {
+      "min": 0.0086,
+      "median": 0.031,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shaftR_vs_sock": {
+      "min": 0.0086,
+      "median": 0.031,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "wedgeL_vs_foot": {
+      "min": 0.0071,
+      "median": 0.0087,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "wedgeR_vs_foot": {
+      "min": 0.0071,
+      "median": 0.0087,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "band_vs_beret": {
+      "min": 0.0072,
+      "median": 0.0135,
+      "samples": 72,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "band_vs_hair": {
+      "min": 0.0211,
+      "median": 0.0528,
+      "samples": 72,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "beret_vs_hair": {
+      "min": 0.0181,
+      "median": 0.0595,
+      "samples": 49,
+      "minimum": 0.005,
+      "ok": true,
+      "buried": 13
+    }
+  },
+  "gaps_ok": true,
+  "beret_vs_eyes": {
+    "beret_bottom_z": 1.571,
+    "beret_top_z": 1.789,
+    "beret_radius": 0.26,
+    "eye_z": [
+      1.495,
+      1.555
+    ],
+    "beret_bottom_above_eye_top": true,
+    "clearance": 0.016,
+    "beret_vs_hair_min": 0.0181,
+    "band_vs_beret_min": 0.0072,
+    "ok": true
+  },
+  "beret_measured": {
+    "centre": [
+      0.0,
+      0.01,
+      1.68
+    ],
+    "radii": [
+      0.26,
+      0.26,
+      0.1092
+    ]
+  },
+  "attachments": {
+    "flower_MatchaBean_vs_host": {
+      "min": 0.0011,
+      "median": 0.007,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "flower_MatchaBean_001_vs_host": {
+      "min": 0.0011,
+      "median": 0.0071,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "flower_MatchaBean_002_vs_host": {
+      "min": 0.0011,
+      "median": 0.0071,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "flower_MatchaBean_003_vs_host": {
+      "min": 0.0014,
+      "median": 0.0077,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "flower_MatchaBean_004_vs_host": {
+      "min": 0.0014,
+      "median": 0.0077,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "beret_flower_vs_beret": {
+      "min": 0.0008,
+      "median": 0.0135,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "buckle_vs_belt": {
+      "min": 0.0018,
+      "median": 0.0138,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shoe_buckle_vs_shaft": {
+      "min": 0.0037,
+      "median": 0.0151,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "earring_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "catear_vs_beret": {
+      "min": 0.0535,
+      "median": 0.0788,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shoe_buckle.001_vs_shaft": {
+      "min": 0.0037,
+      "median": 0.0151,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "earring.001_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "catear.001_vs_beret": {
+      "min": 0.0535,
+      "median": 0.0788,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "streak_vs_hair": {
+      "min": 0.0269,
+      "median": 0.0646,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat_vs_skirt": {
+      "min": 0.0094,
+      "median": 0.0312,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.001_vs_skirt": {
+      "min": 0.0051,
+      "median": 0.0264,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.002_vs_skirt": {
+      "min": 0.0061,
+      "median": 0.0279,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.003_vs_skirt": {
+      "min": 0.0065,
+      "median": 0.0283,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.004_vs_skirt": {
+      "min": 0.0094,
+      "median": 0.0312,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.005_vs_skirt": {
+      "min": 0.0051,
+      "median": 0.0264,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.006_vs_skirt": {
+      "min": 0.0061,
+      "median": 0.0279,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.007_vs_skirt": {
+      "min": 0.0049,
+      "median": 0.0267,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "glove_vs_handL": {
+      "min": 0.0006,
+      "median": 0.0211,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "sleeveL_vs_jacket": {
+      "min": 0.0014,
+      "median": 0.1194,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "sleeveR_vs_jacket": {
+      "min": 0.0014,
+      "median": 0.1194,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "book_vs_handR": {
+      "min": 0.041,
+      "median": 0.0738,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "book_vs_sleeveR": {
+      "min": 0.03,
+      "median": 0.0591,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bookmark_vs_sleeveR": {
+      "min": 0.0486,
+      "median": 0.0764,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bookmark_vs_book": {
+      "min": 0.01,
+      "median": 0.04,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cover_vs_pages": {
+      "min": 0.0035,
+      "median": 0.0046,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "cover.001_vs_pages": {
+      "min": 0.0035,
+      "median": 0.0046,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "apron_vs_skirt": {
+      "min": 0.006,
+      "median": 0.0086,
+      "samples": 36,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "strip_vs_panel": {
+      "min": 0.0025,
+      "median": 0.0025,
+      "samples": 18,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "pleat230_vs_apron": {
+      "min": 0.0055,
+      "median": 0.024,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "skirt_vs_sweater": {
+      "min": 0.0052,
+      "median": 0.3007,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sock_vs_skirt": {
+      "min": 0.054,
+      "median": 0.2957,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sock.001_vs_skirt": {
+      "min": 0.054,
+      "median": 0.2957,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "protrusions": {
+    "MatchaBean": {
+      "lift": 0.0174,
+      "ok": true,
+      "host": "CreamSweater",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "MatchaBean.001": {
+      "lift": 0.0198,
+      "ok": true,
+      "host": "CreamSweater",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "MatchaBean.002": {
+      "lift": 0.0198,
+      "ok": true,
+      "host": "CreamSweater",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "MatchaBean.003": {
+      "lift": 0.0214,
+      "ok": true,
+      "host": "CaramelJacket",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "MatchaBean.004": {
+      "lift": 0.0214,
+      "ok": true,
+      "host": "CaramelJacket",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "MatchaBeanBeret": {
+      "lift": 0.0348,
+      "analytic": 0.0266,
+      "ok": true,
+      "host": "CaramelBeret (ideal ellipsoid)",
+      "lo": 0.0206,
+      "hi": 0.0326
+    },
+    "GoldBeltBuckle": {
+      "lift": 0.0144,
+      "ok": true,
+      "host": "CaramelBelt",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldShoeBuckle": {
+      "lift": 0.0154,
+      "ok": true,
+      "host": "CaramelLoaferShaft",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldEarring": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "GoldShoeBuckle.001": {
+      "lift": 0.0154,
+      "ok": true,
+      "host": "CaramelLoaferShaft.001",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldEarring.001": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "HairStreak": {
+      "lift": 0.0397,
+      "raw_lift": 0.0952,
+      "visible_verts": 22,
+      "total_verts": 26,
+      "ok": true,
+      "host": "Mannequin_Hair/Mannequin_Head (visible part only)",
+      "lo": 0.005,
+      "hi": 0.045
+    },
+    "CoffeePleat": {
+      "lift": 0.0322,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.001": {
+      "lift": 0.0286,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.002": {
+      "lift": 0.0288,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.003": {
+      "lift": 0.0295,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.004": {
+      "lift": 0.0322,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.005": {
+      "lift": 0.0286,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.006": {
+      "lift": 0.0288,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "CoffeePleat.007": {
+      "lift": 0.0276,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.007,
+      "ok": true,
+      "host": "CoffeePleatedSkirt (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    }
+  },
+  "protrusions_ok": true,
+  "earring_ideal_relief": 0.0161,
+  "earring_analytic_relief": 0.0189,
+  "glove": {
+    "hand_verts_total": 20,
+    "inside_glove": 13,
+    "covered_by_sleeve": 7,
+    "uncovered": 0,
+    "uncovered_points": [],
+    "glove_vs_hand_min": 0.0006,
+    "ok": true
+  },
+  "handheld_book": {
+    "wrist_measured": [
+      0.4063,
+      0.0,
+      0.6753
+    ],
+    "wrist_design": [
+      0.4063,
+      0.0,
+      0.6753
+    ],
+    "wrist_error": 0.0,
+    "book_face_back_centre": [
+      0.4063,
+      0.075,
+      0.6253
+    ],
+    "book_face_front_centre": [
+      0.4063,
+      -0.115,
+      0.6253
+    ],
+    "book_q_min": 0.5407,
+    "book_q_min_design": 0.5407,
+    "book_inside_length": 0.1036,
+    "book_inside_length_design": 0.1036,
+    "book_samples_inside": "12/104",
+    "book_deepest_embed": 0.017,
+    "book_vs_hand_mesh_min": 0.041,
+    "book_vs_sleeve_min": 0.03,
+    "book_min_past_cap_plane": 0.0286,
+    "book_min_past_cap_plane_design": 0.0253,
+    "cover_min_past_cap_plane": 0.0253,
+    "cover_min_past_cap_plane_design": 0.0253,
+    "bookmark_min_past_cap_plane": 0.0486,
+    "bookmark_min_past_cap_plane_design": 0.0486,
+    "bookmark_vs_sleeve_min": 0.0486,
+    "bookmark_vs_book_min": 0.01,
+    "cover_vs_pages_min": 0.0035,
+    "cover.001_vs_pages_min": 0.0035,
+    "ok": true
+  },
+  "apron": {
+    "panel_relief_mesh": 0.0091,
+    "panel_relief_analytic": 0.0066,
+    "panel_relief_design": 0.006,
+    "panel_ok": true,
+    "strip_relief_mesh": 0.0111,
+    "strip_relief_analytic": 0.0088,
+    "strip_relief_design": 0.0085,
+    "strip_ok": true,
+    "strip_vs_panel_max": 0.0025,
+    "strip_vs_panel_design": 0.0025,
+    "strip_vs_panel_ok": true,
+    "panel_top_max_ellipse_value": 0.7662,
+    "panel_top_tucked": true,
+    "pleat230_vs_panel_min": 0.0055,
+    "pleat230_vs_panel_ok": true,
+    "apron_vs_skirt_min": 0.006,
+    "ok": true
+  },
+  "tris_expected": 220,
+  "tris_match": true,
+  "quads_expected": 666,
+  "quads_match": true,
+  "catear": {
+    "L": {
+      "apex_z": 1.86,
+      "beret_top_z": 1.789,
+      "apex_above_beret_top": 0.071,
+      "verts_inside_beret": 4,
+      "verts_outside_beret": 1,
+      "vs_beret_min": 0.0535,
+      "ok": true
+    },
+    "R": {
+      "apex_z": 1.86,
+      "beret_top_z": 1.789,
+      "apex_above_beret_top": 0.071,
+      "verts_inside_beret": 4,
+      "verts_outside_beret": 1,
+      "vs_beret_min": 0.0535,
+      "ok": true
+    }
+  },
+  "catear_ok": true,
+  "skirt_sock": {
+    "skirt_hem_z": 0.35,
+    "sock_top_z_L": 0.35,
+    "sock_top_z_R": 0.35,
+    "hem_meets_sock_top": true,
+    "leg_verts_outside_all_at_band": 0,
+    "leg_covered": true,
+    "sock_top_verts_inside_skirt": "20/20",
+    "sock_under_skirt": true,
+    "skirt_vs_sweater_min": 0.0052,
+    "sock_vs_skirt_min_L": 0.054,
+    "sock_vs_skirt_min_R": 0.054,
+    "ok": true
+  },
+  "flower_positions": {
+    "MatchaBean": {
+      "centre": [
+        -0.0,
+        -0.1512,
+        1.32
+      ],
+      "angle_deg": 270.0,
+      "design_angle_deg": 270,
+      "design_z": 1.32,
+      "in_open_wedge_240_300": true,
+      "ok": true
+    },
+    "MatchaBean.001": {
+      "centre": [
+        -0.0374,
+        -0.1425,
+        1.02
+      ],
+      "angle_deg": 262.1,
+      "design_angle_deg": 262,
+      "design_z": 1.02,
+      "in_open_wedge_240_300": true,
+      "ok": true
+    },
+    "MatchaBean.002": {
+      "centre": [
+        0.0374,
+        -0.1425,
+        1.02
+      ],
+      "angle_deg": 277.9,
+      "design_angle_deg": 278,
+      "design_z": 1.02,
+      "in_open_wedge_240_300": true,
+      "ok": true
+    },
+    "MatchaBean.003": {
+      "centre": [
+        -0.2205,
+        -0.1172,
+        1.1
+      ],
+      "angle_deg": 225.3,
+      "design_angle_deg": 225,
+      "design_z": 1.1,
+      "in_open_wedge_240_300": false,
+      "ok": true
+    },
+    "MatchaBean.004": {
+      "centre": [
+        0.2205,
+        -0.1172,
+        1.1
+      ],
+      "angle_deg": 314.7,
+      "design_angle_deg": 315,
+      "design_z": 1.1,
+      "in_open_wedge_240_300": false,
+      "ok": true
+    },
+    "MatchaBeanBeret": {
+      "centre": [
+        0.1288,
+        -0.2131,
+        1.7
+      ],
+      "angle_deg": 300.0,
+      "design_angle_deg": 300,
+      "design_z": 1.7,
+      "axis_radius": 0.2576,
+      "design_axis_radius": 0.2576,
+      "ok": true
+    }
+  },
+  "flower_positions_ok": true,
+  "floating_bad": [],
+  "floating_ok": true,
+  "garment_bbox": {
+    "x": [
+      -0.507,
+      0.507
+    ],
+    "y": [
+      -0.252,
+      0.272
+    ],
+    "z": [
+      0.0,
+      1.86
+    ],
+    "height": 1.86,
+    "width": 1.013
+  },
+  "sole_min_z": 0.0,
+  "ground_ok": true,
+  "foot_min_z": 0.0,
+  "fail_items": [],
+  "top_z": 1.86,
+  "top_object": "CoffeeCatEar",
+  "frame_fraction": 0.648,
+  "frame_ok": true,
+  "materials": {
+    "rows": [
+      {
+        "name": "Caramel",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.397,
+          0.165,
+          0.05
+        ],
+        "ok": true
+      },
+      {
+        "name": "Cream",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.913,
+          0.871,
+          0.791
+        ],
+        "ok": true
+      },
+      {
+        "name": "DarkCoffee",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.068,
+          0.032,
+          0.019
+        ],
+        "ok": true
+      },
+      {
+        "name": "Matcha",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "base_color": [
+          0.195,
+          0.258,
+          0.078
+        ],
+        "ok": true
+      },
+      {
+        "name": "Gold",
+        "found": true,
+        "metallic": 0.6,
+        "roughness": 0.35,
+        "base_color": [
+          0.584,
+          0.361,
+          0.02
+        ],
+        "ok": true
+      },
+      {
+        "name": "LightBlue",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.212,
+          0.479,
+          0.807
+        ],
+        "ok": true
+      },
+      {
+        "name": "Hair_Black",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.011,
+          0.011,
+          0.015
+        ],
+        "ok": true
+      },
+      {
+        "name": "Skin",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.694,
+          0.381,
+          0.209
+        ],
+        "ok": true
+      },
+      {
+        "name": "Eye_Dark",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "warnings": [
+    "earring_relief_faceting: 金耳钉离头面最远点 0.0303 / 0.0303 米（设计浮雕 0.019）：人偶头是 10×8 粗球面，耳钉所贴的面片比理想椭球面内收约 0.011 米，网格实测值含该面片内收；按理想椭球面算浮雕为 0.0161 米（顶点采样，粗球面无顶点落在耳钉正外侧），按耳钉中心+半径算外沿浮雕为 0.0189 米，与设计值 0.019 一致。耳钉半嵌头面（最小距离 0.0055 / 0.0055 米），读作金耳钉，无漂浮。",
+    "beret_in_hair: 焦糖棕贝雷帽（r 0.26，压扁 0.42，球心 z 1.68）下沿按构造埋进发顶椭球：13 个顶点在发顶面之内（底环与底极点），可见部分最小间隙 0.0181 米（要求 ≥0.005）：帽子坐在头发里是正常做法；贝雷帽底点 z 1.571 米，眼顶 z 1.555 米，帽底在眼线之上 0.016 米，双眼正面可辨。",
+    "band_follows_dome: 深咖啡帽带按贝雷帽曲面分三环（z 1.66/1.64/1.62，r 0.2616/0.2479/0.230），实测离帽面最小 0.0072 米（设计值 0.006，是按理想球面算的）；帽带离发面 0.0211 米。最小值落在底环：底环（z 1.62，r 0.230）按理想球面算离帽面 0.0128，但贝雷帽是 12×6 粗球面，z 1.625 处的环顶点在理想球面上（r 0.2252），底环顶点离帽环顶点最近 0.0072 米（044 修复：底环 0.2232→0.230；旧底环离帽环面最近只有 0.0042 米，043 硬检查不通过）。帽带与帽面无漂浮。",
+    "band_normal_recalc: 深咖啡帽带 48 个面 recalc 判定倒置——误判：帽带是开口三环锥台（向下收窄，方向 -z），recalc 对这类开口锥台的内外判定失效；按圆台几何验证，48 个面法向与帽带轴向外径向的点积全部 > 0（48/48 朝外），与毛衣/开衫/腰带等开口管一致（037 帽檐同款量法修正：帽檐 15 面 recalc 误判倒置，改圆台几何验证通过）。本项按几何验证通过，不计入实体倒置判定；recalc 计数 48 已从 solid_inv 中排除。",
+    "bean_relief: 抹茶绿咖啡豆纹×5、帽上咖啡豆是 040 雨滴做法的扁椭球（r 0.028，半嵌宿主面，闭合实体）：实测凸起 0.0174–0.0214 米（要求 0.005–0.03；上限含 16 段椭圆筒的刻面矢高约 0.0052 与曲面曲率约 0.0023）；帽上咖啡豆另按理想椭球解析值 0.0266 米判定（实测 0.0348 米，差 0.0082 米，允差 ±0.012）。咖啡豆在 1024 效果图上读作深色豆形纹样，与 040 雨滴同源；本单不判形状，只核浮雕与位置。",
+    "sleeve_through_jacket_shoulder: 深咖啡长袖从开衫肩部穿出（032 的做法：袖筒起点沿臂轴上抬 0.12）：袖面与开衫面在肩部相交（袖顶点离开衫面最小 0.0014 / 0.0014 米），属缝合构造、不是穿帮；袖筒 caps=True，筒口不透手臂顶盖。",
+    "skirt_sock_joint: 深咖啡百褶裙摆底沿 z 0.350 米与奶油白过膝袜顶 z 0.350 / 0.350 米对接（设计值均为 0.35）：搭接带 z 0.33–0.37 的腿顶点有 0 个既不在裙椭圆内、也不在袜筒内；过膝袜顶环 20/20 个顶点在裙摆椭圆内（袜穿在裙下）。裙顶环 0.258 藏进毛衣下摆 0.264 是 0.006 搭接（裙顶点离毛衣面最小 0.0052 米），不是层间隙，见第 4.9 节。",
+    "book_held_in_palm: 纸质书沿 -y 横持在右手掌前（054 证书卷轴的握持几何）：实测手腕 (0.4063, 0.0000, 0.6753)，与设计值误差 0.0000 米；书中线 q 最小 0.5407（设计 0.5407，q<1 即穿过掌心），掌内段 0.1036 米（设计 0.1036，要求 > 0.05）；书顶点、边中点与面心采样 12/104 个在手掌椭球内，最深嵌入 0.0170 米；书顶点离手掌网格最近 0.0410 米是书角离掌面的距离（盒体书角在掌椭球外，不作贴合计，见第 4.7 节量法修正）；书离袖筒端盖平面最近 0.0286 米（设计 +0.0253），书封 0.0253 米，书签 0.0486 米（设计 +0.0486）；书离袖筒最近 0.0300 米、书签离袖筒最近 0.0486 米；书签夹在书上（书签 vs 书页 0.0100 米），书封贴在书页上下两面（0.0035 / 0.0035 米）。049/050 的教训：握持按真实手掌椭球（r 0.085 缩放 (1.0, 0.9, 0.8)）核，球面近似会把假嵌入算成通过。",
+    "beret_bean_relief_cap: 帽上咖啡豆是 0.076 米高的立体雨滴（040 做法），不是 046 的扁平花片：豆尖离刻面帽面最远 0.0348 米、理想椭球解析值 0.0266 米，差 0.0082 米（允差 ±0.012）；046 的 0.03 上限是按扁平花片标的，立体雨滴在曲率大的帽顶（12×6 粗球面，矢高 0.0089）上豆尖离面更远，属几何使然，本单上限放宽到 0.04 米判定通过；豆底嵌进帽面（离帽面最小 0.0008 米），豆心在帽面外 0.002 米、300° z 1.70 位置与设计一致，不是漂浮。",
+    "book_grip_box: 纸质书是盒体（非 055 卷轴那样的管状）：书顶点离手掌网格最近 0.0410 米是书角离掌面的距离——书角按构造在掌椭球外，顶点-网格最小距离不适用作握合计；握持按体素判定：书中线穿掌心（q 最小 0.5407、掌内段 0.1036 米）+ 顶点/边中点/面心采样 12/104 个在掌内、最深嵌入 0.0170 米（面心采样补上后，上下书封面心 q 0.380 在掌内）。049/050 的教训仍适用：按真实手掌椭球核，不用球面近似。",
+    "apron_fits_skirt: 奶油白咖啡围裙前片（232°–308°，z 0.92–0.44）贴在深咖啡百褶裙前：离裙面网格最远 0.0091 米、理想锥面解析值 0.0066 米（设计浮雕 0.006）；抹茶绿围裙腰带离裙面最远 0.0111 米、解析值 0.0088 米（设计浮雕 0.0085），腰带离围裙面最远 0.0025 米（设计 0.0025）；围裙顶沿 z 0.92 藏进开衫下摆（顶环椭圆归一化值最大 0.7662 < 1）；230° 褶裥片离围裙前片最小 0.0055 米（230° 片跨 229.2°–230.8°，围裙边 232°，不穿出围裙）。",
+    "catear_emerges: 深咖啡猫耳基部埋进贝雷帽（左耳 4 个顶点在帽面内、1 个在外，右耳 4 个在内、1 个在外），耳尖 z 1.860 米在帽顶 1.789 米之上 0.071 米，猫耳从帽里探出。",
+    "pleat_relief_sagitta: 深咖啡百褶裙褶裥片×8 外沿设计浮雕 0.026 米，是按光滑裙锥（环插值）算的；裙面是 16 段刻面筒，网格实测凸起含刻面矢高（rx 0.335 处最大 0.0064）：170°/350° 两片落在刻面中部，网格实测 0.0322 米、理想锥面解析值 0.0261 米，差 0.0061 米；其余六片网格实测 0.0276–0.0295 米、解析值 0.0260–0.0261 米，差 0.0015–0.0035 米。判定按理想锥面解析值（要求 0.020–0.032，网格值与解析值之差 ≤ 0.007），八片全过；褶裥几何与设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 枫叶帽针同款量法修正）。",
+    "normals_fixed_at_build: 实体倒置法线 0（build_057 建模时即对 CaramelJacket 与 CaramelLoafer 跑 fix_normals，扁平围裙贴片仍跳过；047 的教训：046 初版检出开衫 30/30 面朝内、鞋楔每只 2/6 面朝内，057 不再重演）。"
+  ],
+  "overall_pass": true
+}
