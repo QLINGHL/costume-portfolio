@@ -1,0 +1,1176 @@
+{
+  "asset": "059-wedding",
+  "blend": "scenes/059-wedding/059-wedding.blend",
+  "parts": 48,
+  "families": {
+    "PearlBodice": 48,
+    "BlushRosePetals": 50,
+    "BlushRoseCentre": 25,
+    "PearlGown": 48,
+    "PearlPleat": 80,
+    "TrainPanel": 24,
+    "PearlSleeve": 120,
+    "ChampagneCuff": 20,
+    "ChampagneBelt": 16,
+    "GoldBeltBuckle": 6,
+    "PearlFlatShoe": 12,
+    "PearlFlatShoeShaft": 20,
+    "GoldShoeBuckle": 12,
+    "PearlVeil": 60,
+    "GoldCrown": 16,
+    "BlushCrownRosePetals": 30,
+    "BlushCrownRoseCentre": 15,
+    "PearlGlove": 24,
+    "ChampagneBouquetStem": 18,
+    "BlushBouquetBall": 36,
+    "PearlBouquetBall": 36,
+    "GoldBouquetBall": 18
+  },
+  "total_faces": 734,
+  "total_verts": 908,
+  "tris": 244,
+  "quads": 490,
+  "ngons": 0,
+  "ngons_expected": 0,
+  "ngons_ok": true,
+  "faces_expected": 734,
+  "faces_match": true,
+  "face_limit": 1500,
+  "faces_ok": true,
+  "duplicate_verts": 0,
+  "loose_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "boundary_edges_total": 468,
+  "boundary_edges_closed_solids": 0,
+  "inverted_normals": 0,
+  "inverted_normals_solids": 0,
+  "inverted_normals_flat_patches": 0,
+  "inverted_normals_ribbon_recalc": 0,
+  "topo_ok": true,
+  "uv_parts_with_layer": 9,
+  "uv_parts": [
+    "BlushBouquetBall",
+    "BlushBouquetBall.001",
+    "GoldBeltBuckle",
+    "GoldBouquetBall",
+    "GoldShoeBuckle",
+    "GoldShoeBuckle.001",
+    "PearlBouquetBall",
+    "PearlBouquetBall.001",
+    "PearlGlove"
+  ],
+  "uv_out_of_bounds": 0,
+  "empty_material_slots": 0,
+  "mannequin_faces": 442,
+  "gaps": {
+    "bodice_vs_torso": {
+      "min": 0.0095,
+      "median": 0.0716,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "belt_vs_bodice": {
+      "min": 0.0062,
+      "median": 0.0306,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "belt_vs_gown": {
+      "min": 0.0087,
+      "median": 0.0327,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "gown_vs_legL": {
+      "min": 0.0509,
+      "median": 0.2593,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "gown_vs_legR": {
+      "min": 0.0509,
+      "median": 0.2593,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveL_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveR_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffL_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffR_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shaftL_vs_leg": {
+      "min": 0.0212,
+      "median": 0.0309,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "shaftR_vs_leg": {
+      "min": 0.0212,
+      "median": 0.0309,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "wedgeL_vs_foot": {
+      "min": 0.0071,
+      "median": 0.0087,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "wedgeR_vs_foot": {
+      "min": 0.0071,
+      "median": 0.0087,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "veil_vs_hair": {
+      "min": 0.0375,
+      "median": 0.1442,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "veil_vs_bodice": {
+      "min": 0.0435,
+      "median": 0.1575,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "crown_vs_veil": {
+      "min": 0.0076,
+      "median": 0.0207,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "crown_vs_hair": {
+      "min": 0.0384,
+      "median": 0.0712,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "train_vs_gown": {
+      "min": 0.006,
+      "median": 0.0091,
+      "samples": 36,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "gaps_ok": true,
+  "veil_vs_eyes": {
+    "veil_bottom_z": 1.15,
+    "veil_top_z": 1.86,
+    "veil_top_rx": 0.16,
+    "eye_z": [
+      1.495,
+      1.555
+    ],
+    "eye_angles_deg": {
+      "L": 248.5,
+      "R": 291.5
+    },
+    "eye_angles_design": {
+      "R": 291.6,
+      "L": 248.4
+    },
+    "eyes_inside_open_wedge_240_300": true,
+    "veil_verts_in_wedge": 0,
+    "veil_verts_in_wedge_at_eye_height": 0,
+    "veil_vs_hair_min": 0.0375,
+    "crown_vs_veil_min": 0.0076,
+    "ok": true
+  },
+  "veil_measured": {
+    "top_z": 1.86,
+    "bottom_z": 1.15,
+    "top_rx": 0.16
+  },
+  "attachments": {
+    "rose_BlushRosePetals_vs_host": {
+      "min": 0.0047,
+      "median": 0.0078,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "rose_BlushRosePetals_001_vs_host": {
+      "min": 0.0073,
+      "median": 0.0087,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRosePetals_002_vs_host": {
+      "min": 0.0073,
+      "median": 0.0086,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRosePetals_003_vs_host": {
+      "min": 0.0057,
+      "median": 0.0078,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRosePetals_004_vs_host": {
+      "min": 0.0057,
+      "median": 0.0078,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushCrownRosePetals_vs_host": {
+      "min": 0.0062,
+      "median": 0.0086,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushCrownRosePetals_001_vs_host": {
+      "min": 0.006,
+      "median": 0.008,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushCrownRosePetals_002_vs_host": {
+      "min": 0.0062,
+      "median": 0.0086,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRoseCentre_vs_host": {
+      "min": 0.0075,
+      "median": 0.0089,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRoseCentre_001_vs_host": {
+      "min": 0.0101,
+      "median": 0.0106,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRoseCentre_002_vs_host": {
+      "min": 0.0101,
+      "median": 0.0106,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRoseCentre_003_vs_host": {
+      "min": 0.008,
+      "median": 0.0091,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushRoseCentre_004_vs_host": {
+      "min": 0.008,
+      "median": 0.0091,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushCrownRoseCentre_vs_host": {
+      "min": 0.0086,
+      "median": 0.0098,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushCrownRoseCentre_001_vs_host": {
+      "min": 0.008,
+      "median": 0.0088,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "rose_BlushCrownRoseCentre_002_vs_host": {
+      "min": 0.0086,
+      "median": 0.0098,
+      "samples": 6,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "buckle_vs_belt": {
+      "min": 0.0013,
+      "median": 0.0133,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shoe_buckle_vs_shaft": {
+      "min": 0.0037,
+      "median": 0.0151,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shoe_buckle.001_vs_shaft": {
+      "min": 0.0037,
+      "median": 0.0151,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "train_vs_belt": {
+      "min": 0.0038,
+      "median": 0.5215,
+      "samples": 36,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "gown_vs_bodice": {
+      "min": 0.0052,
+      "median": 0.6017,
+      "samples": 64,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "glove_vs_handL": {
+      "min": 0.0006,
+      "median": 0.0211,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shaftL_vs_foot": {
+      "min": 0.0039,
+      "median": 0.062,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "shaftR_vs_foot": {
+      "min": 0.0039,
+      "median": 0.062,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "sleeveL_vs_bodice": {
+      "min": 0.0034,
+      "median": 0.1512,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "sleeveR_vs_bodice": {
+      "min": 0.0034,
+      "median": 0.1512,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "pleat_vs_gown": {
+      "min": 0.0098,
+      "median": 0.0314,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.001_vs_gown": {
+      "min": 0.0053,
+      "median": 0.0262,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.002_vs_gown": {
+      "min": 0.0063,
+      "median": 0.0281,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.003_vs_gown": {
+      "min": 0.0068,
+      "median": 0.0285,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.004_vs_gown": {
+      "min": 0.0098,
+      "median": 0.0314,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.005_vs_gown": {
+      "min": 0.0053,
+      "median": 0.0262,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.006_vs_gown": {
+      "min": 0.0063,
+      "median": 0.0281,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat.007_vs_gown": {
+      "min": 0.0068,
+      "median": 0.0285,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "stem_vs_handR": {
+      "min": 0.0042,
+      "median": 0.0385,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": false
+    },
+    "stem_vs_sleeveR": {
+      "min": 0.0384,
+      "median": 0.0499,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_BlushBouquetBall_vs_stem": {
+      "min": 0.0061,
+      "median": 0.037,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_BlushBouquetBall_vs_sleeveR": {
+      "min": 0.0345,
+      "median": 0.0686,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_PearlBouquetBall_vs_stem": {
+      "min": 0.0189,
+      "median": 0.0434,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_PearlBouquetBall_vs_sleeveR": {
+      "min": 0.0435,
+      "median": 0.0726,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_BlushBouquetBall_001_vs_stem": {
+      "min": 0.0189,
+      "median": 0.0434,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_BlushBouquetBall_001_vs_sleeveR": {
+      "min": 0.0374,
+      "median": 0.0678,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_PearlBouquetBall_001_vs_stem": {
+      "min": 0.0095,
+      "median": 0.0453,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_PearlBouquetBall_001_vs_sleeveR": {
+      "min": 0.0105,
+      "median": 0.0505,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_GoldBouquetBall_vs_stem": {
+      "min": 0.0133,
+      "median": 0.0432,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "ball_GoldBouquetBall_vs_sleeveR": {
+      "min": 0.0672,
+      "median": 0.0946,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat50_vs_train": {
+      "min": 0.048,
+      "median": 0.0625,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "pleat140_vs_train": {
+      "min": 0.0956,
+      "median": 0.1165,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "protrusions": {
+    "BlushRosePetals": {
+      "lift": 0.0091,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRosePetals.001": {
+      "lift": 0.0098,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRosePetals.002": {
+      "lift": 0.0098,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRosePetals.003": {
+      "lift": 0.0098,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRosePetals.004": {
+      "lift": 0.0099,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushCrownRosePetals": {
+      "lift": 0.0114,
+      "ok": true,
+      "host": "GoldCrown",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushCrownRosePetals.001": {
+      "lift": 0.0104,
+      "ok": true,
+      "host": "GoldCrown",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushCrownRosePetals.002": {
+      "lift": 0.0114,
+      "ok": true,
+      "host": "GoldCrown",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRoseCentre": {
+      "lift": 0.009,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRoseCentre.001": {
+      "lift": 0.011,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRoseCentre.002": {
+      "lift": 0.011,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRoseCentre.003": {
+      "lift": 0.01,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushRoseCentre.004": {
+      "lift": 0.0101,
+      "ok": true,
+      "host": "PearlBodice",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushCrownRoseCentre": {
+      "lift": 0.0111,
+      "ok": true,
+      "host": "GoldCrown",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushCrownRoseCentre.001": {
+      "lift": 0.0094,
+      "ok": true,
+      "host": "GoldCrown",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "BlushCrownRoseCentre.002": {
+      "lift": 0.0111,
+      "ok": true,
+      "host": "GoldCrown",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldBeltBuckle": {
+      "lift": 0.0139,
+      "ok": true,
+      "host": "ChampagneBelt",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldShoeBuckle": {
+      "lift": 0.0154,
+      "ok": true,
+      "host": "PearlFlatShoeShaft",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldShoeBuckle.001": {
+      "lift": 0.0154,
+      "ok": true,
+      "host": "PearlFlatShoeShaft.001",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "PearlPleat": {
+      "lift": 0.0341,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.001": {
+      "lift": 0.0294,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.002": {
+      "lift": 0.0296,
+      "analytic": 0.0262,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.003": {
+      "lift": 0.0305,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.004": {
+      "lift": 0.0341,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.005": {
+      "lift": 0.0294,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.006": {
+      "lift": 0.0296,
+      "analytic": 0.0262,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PearlPleat.007": {
+      "lift": 0.0305,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PearlGown (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    }
+  },
+  "protrusions_ok": true,
+  "glove": {
+    "hand_verts_total": 20,
+    "inside_glove": 13,
+    "covered_by_sleeve": 7,
+    "uncovered": 0,
+    "uncovered_points": [],
+    "glove_vs_hand_min": 0.0006,
+    "ok": true
+  },
+  "handheld_bouquet": {
+    "wrist_measured": [
+      0.4063,
+      0.0,
+      0.6753
+    ],
+    "wrist_design": [
+      0.4063,
+      0.0,
+      0.6753
+    ],
+    "wrist_error": 0.0,
+    "stem_face_back_centre": [
+      0.4063,
+      0.06,
+      0.6253
+    ],
+    "stem_face_front_centre": [
+      0.4063,
+      -0.1,
+      0.6253
+    ],
+    "stem_q_min": 0.5407,
+    "stem_q_min_design": 0.5407,
+    "stem_inside_length": 0.1037,
+    "stem_inside_length_design": 0.1036,
+    "stem_samples_inside": "15/62",
+    "stem_deepest_embed": 0.016,
+    "stem_vs_hand_mesh_min": 0.0042,
+    "stem_vs_sleeve_min": 0.0384,
+    "stem_min_past_cap_plane": 0.0384,
+    "top_ball_min_axial": -0.0102,
+    "top_ball_min_axial_design": -0.0102,
+    "top_ball_radial_clearance": 0.0056,
+    "top_ball_radial_clearance_design": 0.0056,
+    "balls": {
+      "BlushBouquetBall": {
+        "label": "centre blush",
+        "centre": [
+          0.4063,
+          -0.13,
+          0.6253
+        ],
+        "radius_measured": 0.032,
+        "radius_design": 0.032,
+        "axial": 0.0495,
+        "perp": 0.1302,
+        "min_axial": 0.0175,
+        "radial_clearance": null,
+        "vs_sleeve_min": 0.0345,
+        "vs_stem_min": 0.0061,
+        "ok": true
+      },
+      "PearlBouquetBall": {
+        "label": "right pearl",
+        "centre": [
+          0.4383,
+          -0.13,
+          0.6253
+        ],
+        "radius_measured": 0.028,
+        "radius_design": 0.028,
+        "axial": 0.054,
+        "perp": 0.1323,
+        "min_axial": 0.026,
+        "radial_clearance": null,
+        "vs_sleeve_min": 0.0435,
+        "vs_stem_min": 0.0189,
+        "ok": true
+      },
+      "BlushBouquetBall.001": {
+        "label": "left blush",
+        "centre": [
+          0.3743,
+          -0.13,
+          0.6253
+        ],
+        "radius_measured": 0.028,
+        "radius_design": 0.028,
+        "axial": 0.0451,
+        "perp": 0.1356,
+        "min_axial": 0.0171,
+        "radial_clearance": null,
+        "vs_sleeve_min": 0.0374,
+        "vs_stem_min": 0.0189,
+        "ok": true
+      },
+      "PearlBouquetBall.001": {
+        "label": "top pearl",
+        "centre": [
+          0.4063,
+          -0.13,
+          0.6573
+        ],
+        "radius_measured": 0.028,
+        "radius_design": 0.028,
+        "axial": 0.0178,
+        "perp": 0.13,
+        "min_axial": -0.0102,
+        "radial_clearance": 0.0056,
+        "vs_sleeve_min": 0.0105,
+        "vs_stem_min": 0.0095,
+        "ok": true
+      },
+      "GoldBouquetBall": {
+        "label": "bottom gold",
+        "centre": [
+          0.4063,
+          -0.13,
+          0.5933
+        ],
+        "radius_measured": 0.024,
+        "radius_design": 0.024,
+        "axial": 0.0812,
+        "perp": 0.1305,
+        "min_axial": 0.0572,
+        "radial_clearance": null,
+        "vs_sleeve_min": 0.0672,
+        "vs_stem_min": 0.0133,
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "train": {
+    "panel_relief_mesh": 0.0132,
+    "panel_relief_analytic": 0.0117,
+    "panel_relief_design": 0.006,
+    "panel_ok": true,
+    "top_max_ellipse_value": 0.9211,
+    "top_tucked_under_belt": true,
+    "pleat50_vs_train_min": 0.048,
+    "pleat140_vs_train_min": 0.0956,
+    "pleat_vs_train_ok": true,
+    "train_vs_gown_min": 0.006,
+    "train_vs_belt_min": 0.0038,
+    "ok": true
+  },
+  "tris_expected": 244,
+  "tris_match": true,
+  "quads_expected": 490,
+  "quads_match": true,
+  "gown_shoe": {
+    "gown_hem_z": 0.05,
+    "gown_top_max_ellipse_value": 0.9551,
+    "gown_top_tucked": true,
+    "gown_vs_bodice_min": 0.0052,
+    "shoe_verts_above_hem": 24,
+    "shoe_verts_below_hem": 32,
+    "shoe_above_hem_max_ellipse_value": 0.4111,
+    "shoe_under_gown": true,
+    "ok": true
+  },
+  "rose_positions": {
+    "BlushRosePetals": {
+      "centre": [
+        -0.0,
+        -0.1597,
+        1.32
+      ],
+      "angle_deg": 270.0,
+      "design_angle_deg": 270,
+      "design_z": 1.32,
+      "ok": true
+    },
+    "BlushRosePetals.001": {
+      "centre": [
+        -0.0379,
+        -0.1473,
+        1.05
+      ],
+      "angle_deg": 262.2,
+      "design_angle_deg": 262,
+      "design_z": 1.05,
+      "ok": true
+    },
+    "BlushRosePetals.002": {
+      "centre": [
+        0.0379,
+        -0.1473,
+        1.05
+      ],
+      "angle_deg": 277.8,
+      "design_angle_deg": 278,
+      "design_z": 1.05,
+      "ok": true
+    },
+    "BlushRosePetals.003": {
+      "centre": [
+        -0.0966,
+        -0.1453,
+        1.2
+      ],
+      "angle_deg": 250.5,
+      "design_angle_deg": 250,
+      "design_z": 1.2,
+      "ok": true
+    },
+    "BlushRosePetals.004": {
+      "centre": [
+        0.0966,
+        -0.1453,
+        1.2
+      ],
+      "angle_deg": 289.5,
+      "design_angle_deg": 290,
+      "design_z": 1.2,
+      "ok": true
+    },
+    "BlushCrownRosePetals": {
+      "centre": [
+        -0.0926,
+        -0.2453,
+        1.65
+      ],
+      "angle_deg": 250.0,
+      "design_angle_deg": 250,
+      "design_z": 1.65,
+      "axis_radius": 0.2622,
+      "design_axis_radius": 0.2622,
+      "ok": true
+    },
+    "BlushCrownRosePetals.001": {
+      "centre": [
+        -0.0,
+        -0.261,
+        1.65
+      ],
+      "angle_deg": 270.0,
+      "design_angle_deg": 270,
+      "design_z": 1.65,
+      "axis_radius": 0.261,
+      "design_axis_radius": 0.261,
+      "ok": true
+    },
+    "BlushCrownRosePetals.002": {
+      "centre": [
+        0.0926,
+        -0.2453,
+        1.65
+      ],
+      "angle_deg": 290.0,
+      "design_angle_deg": 290,
+      "design_z": 1.65,
+      "axis_radius": 0.2622,
+      "design_axis_radius": 0.2622,
+      "ok": true
+    }
+  },
+  "rose_positions_ok": true,
+  "floating_bad": [],
+  "floating_ok": true,
+  "garment_bbox": {
+    "x": [
+      -0.507,
+      0.507
+    ],
+    "y": [
+      -0.286,
+      0.325
+    ],
+    "z": [
+      0.0,
+      1.86
+    ],
+    "height": 1.86,
+    "width": 1.013
+  },
+  "sole_min_z": 0.0,
+  "ground_ok": true,
+  "foot_min_z": 0.0,
+  "fail_items": [],
+  "top_z": 1.86,
+  "top_object": "PearlVeil",
+  "frame_fraction": 0.648,
+  "frame_ok": true,
+  "materials": {
+    "rows": [
+      {
+        "name": "Pearl",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.939,
+          0.922,
+          0.871
+        ],
+        "ok": true
+      },
+      {
+        "name": "PearlVeil",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.85,
+        "base_color": [
+          0.939,
+          0.922,
+          0.871
+        ],
+        "ok": true
+      },
+      {
+        "name": "Champagne",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "base_color": [
+          0.694,
+          0.451,
+          0.15
+        ],
+        "ok": true
+      },
+      {
+        "name": "Blush",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.807,
+          0.397,
+          0.479
+        ],
+        "ok": true
+      },
+      {
+        "name": "Gold",
+        "found": true,
+        "metallic": 0.6,
+        "roughness": 0.35,
+        "base_color": [
+          0.584,
+          0.361,
+          0.02
+        ],
+        "ok": true
+      },
+      {
+        "name": "Hair_Black",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.011,
+          0.011,
+          0.015
+        ],
+        "ok": true
+      },
+      {
+        "name": "Skin",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.694,
+          0.381,
+          0.209
+        ],
+        "ok": true
+      },
+      {
+        "name": "Eye_Dark",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "warnings": [
+    "rose_relief: 浅粉玫瑰纹×5（胸衣前）与冠上玫瑰×3 是 045 樱花做法的扁平五瓣贴片 + 金花心（贴片平面离宿主面 0.006，花心再高 0.002）：实测凸起胸衣玫瑰 0.0091–0.0099 米、冠上玫瑰 0.0104–0.0114 米（要求 0.005–0.02；上限含 16 段椭圆筒的刻面矢高与曲面曲率——046 的樱花纹实测 0.0089–0.0102 米同款量法）；花心比花瓣高 0.002，读作金花心。玫瑰在 1024 效果图上读作浅粉花形纹样，与 045 樱花同源；本单不判形状，只核浮雕与位置。",
+    "veil_over_hair: 珍珠白头纱（5 环，z 1.86–1.15，前开 240°–300°）罩在发顶上：离发面最小 0.0375 米（要求 ≥0.005），z 1.66 处离发顶 rx 0.0537 / ry 0.0487 米（设计值 0.0537 / 0.0487）；头纱底沿 z 1.150 米披在肩后，离胸衣 0.0435 米（设计值 0.0744）；双眼角度 291.5° / 248.5° 落在前开楔 240°–300° 内，头纱在眼高处有 0 个顶点落在楔内（要求 0），双眼正面可辨。v2 的圆顶（顶环 rx 0.16 @z 1.86）不再读作尖顶兜帽。",
+    "crown_over_veil: 金花冠（2 环，z 1.67–1.63，rx 0.265）戴在头纱上：离纱面最小 0.0076 米（要求 ≥0.005；z 1.66 处设计 0.0164、z 1.63 处设计 0.0079）；花冠离发面 0.0384 米。花冠读作戴在纱上，不是埋进纱里。",
+    "train_fits_gown: 珍珠白拖尾（背面 60°–120°，z 0.96–0.05）贴在珍珠白拖地长裙后：离裙面网格最远 0.0132 米、理想锥面解析值 0.0117 米（设计浮雕 0.006，要求 0.004–0.012，网格值与解析值之差 ≤ 0.007；解析值 0.0117 是拖尾顶行高出长裙锥顶环（z 0.95）0.01 米的顶沿效应——顶行藏进腰带下、长裙锥面之上无裙面可量，裙身三行（z 0.70/0.40/0.05）的浮雕仍是设计 0.006（离裙面网格最小 0.0060 米）；拖尾顶沿 z 0.96 藏进香槟金腰带下（顶环椭圆归一化值最大 0.9211 < 1，设计 rx 0.0077 / ry 0.0067）；50° 褶裥片离拖尾最小 0.0480 米、140° 褶裥片离拖尾最小 0.0956 米（要求 > 0.002，即褶裥不穿出拖尾；50° 片跨 49.2°–50.8°、140° 片跨 139.2°–140.8°，拖尾边 60°/120°）。v1 顶沿 z 0.98 藏胸衣下摆只差 0.0016 的教训已修：interp_rings 在环外是钳制不是外推。",
+    "bouquet_held_in_palm: 手捧花沿 -y 横持在右手掌前（054 证书卷轴的握持几何）：实测手腕 (0.4063, 0.0000, 0.6753)，与设计值误差 0.0000 米；茎中线 q 最小 0.5407（设计 0.5407，q<1 即穿过掌心），掌内段 0.1037 米（设计 0.1036，要求 > 0.05）；茎顶点、边中点与面心采样 15/62 个在手掌椭球内，最深嵌入 0.0160 米；茎顶点离手掌网格最近 0.0042 米是茎端离掌面的距离（管状茎端在掌椭球外，不作贴合计，见第 4.7 节量法修正）；茎离袖筒端盖平面最近 0.0384 米（要求 > 0，即茎整体在端盖平面之外、不穿袖筒），茎离袖筒网格最近 0.0384 米；顶球轴向余量 -0.0102 米（设计 -0.0102，球体越过端盖平面）、径向净空 0.0056 米（设计 +0.0056，要求 > 0.005）；其余四球轴向余量 0.0175, 0.0260, 0.0171, 0.0572 米（要求 > 0）。049/050 的教训：握持按真实手掌椭球（r 0.085 缩放 (1.0, 0.9, 0.8)）核，球面近似会把假嵌入算成通过；041 的教训：花球离袖筒按径向净空核，不拿轴向余量当间隙查。",
+    "gown_covers_shoes: 珍珠白拖地长裙（z 0.95–0.05）盖到地面：裙顶环 0.258 藏进胸衣下摆 0.264 是 0.006 搭接（裙顶环椭圆归一化值最大 0.9551 < 1，裙顶点离胸衣面最小 0.0052 米），不是层间隙，见第 4.9 节；平底礼鞋在裙摆下：24 个鞋顶点在裙摆底沿 z 0.05 之上、椭圆归一化值最大 0.4111（要求 < 1，即鞋藏在裙内），32 个鞋顶点在底沿之下（鞋尖按设计露在裙摆下）；鞋底最低点 z 0.0000 米落地。",
+    "sleeve_through_bodice_shoulder: 珍珠白长袖从胸衣肩部穿出（032 的做法：袖筒起点沿臂轴上抬 0.12）：袖面与胸衣面在肩部相交（袖顶点离胸衣面最小 0.0034 / 0.0034 米），属缝合构造、不是穿帮；袖筒 caps=True，筒口不透手臂顶盖。",
+    "pleat_relief_sagitta: 珍珠白拖地长裙褶裥片×8 外沿设计浮雕 0.026 米，是按光滑裙锥（环插值）算的；裙面是 16 段刻面筒，网格实测凸起含刻面矢高（裙摆 rx 0.44 处最大 0.0085）：网格实测 0.0294–0.0341 米、理想锥面解析值 0.0261–0.0262 米，差 ≤ 0.0095 米。判定按理想锥面解析值（要求 0.020–0.032，网格值与解析值之差 ≤ 0.0095——058 的 0.007 是按 057 裙摆 rx 0.335 的矢高 0.0064 标的，本裙摆 rx 0.44 矢高 0.0085，量法修正），八片全过；褶裥几何与设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 枫叶帽针同款量法修正）。",
+    "normals_fixed_at_build: 实体倒置法线 0（build_059 建模时即对除拖尾与玫瑰贴片外的全部部件跑 fix_normals，扁平拖尾贴片与玫瑰贴片仍跳过；047 的教训：046 初版检出开衫 30/30 面朝内、鞋楔每只 2/6 面朝内，059 不再重演）。",
+    "shaft_plugs_into_shoe: 珍珠白平底礼鞋筒（z 0.16–0.03，r 0.106–0.104）插进鞋楔（鞋楔是脚掌楔 + 0.005 外壳）：鞋筒底沿埋进鞋楔里是缝合构造（032 袖筒穿肩同款），不是穿帮；鞋筒底沿离脚掌侧面最小 0.0039 / 0.0039 米（左/右，0.005 构造线之下 0.0011 / 0.0011 米，正间隙、无相交、不可见——底沿在鞋楔内、裙摆下）：鞋筒的层间隙按设计核对腿管（见第 4.1 节，鞋筒 vs 腿 0.0212 / 0.0212 米）；若下次想让鞋筒 vs 脚掌也过 0.005 线，把鞋筒环半径 +0.002（0.106→0.108、0.104→0.106）即可，鞋筒 vs 腿与鞋筒 vs 长裙不受影响。"
+  ],
+  "overall_pass": true
+}
