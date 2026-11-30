@@ -241,75 +241,75 @@
     "ring_gap_at_1_58": 0.0253
   },
   "attachments": {
-    "flake_OrangeSnowflakeH_vs_jacket": {
-      "min": 0.1242,
-      "median": 0.1267,
+    "flake_OrangeSnowflakeH_vs_turtleneck": {
+      "min": 0.0007,
+      "median": 0.0127,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeH_001_vs_jacket": {
-      "min": 0.077,
-      "median": 0.1317,
+    "flake_OrangeSnowflakeH_001_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0116,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeH_002_vs_jacket": {
-      "min": 0.077,
-      "median": 0.1317,
+    "flake_OrangeSnowflakeH_002_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0116,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeH_003_vs_jacket": {
-      "min": 0.0203,
-      "median": 0.0753,
+    "flake_OrangeSnowflakeH_003_vs_turtleneck": {
+      "min": 0.0004,
+      "median": 0.0123,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeH_004_vs_jacket": {
-      "min": 0.0203,
-      "median": 0.0753,
+    "flake_OrangeSnowflakeH_004_vs_turtleneck": {
+      "min": 0.0004,
+      "median": 0.0122,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeV_vs_jacket": {
-      "min": 0.145,
-      "median": 0.1472,
+    "flake_OrangeSnowflakeV_vs_turtleneck": {
+      "min": 0.0007,
+      "median": 0.0099,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeV_001_vs_jacket": {
-      "min": 0.0975,
-      "median": 0.1095,
+    "flake_OrangeSnowflakeV_001_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0118,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeV_002_vs_jacket": {
-      "min": 0.0975,
-      "median": 0.1095,
+    "flake_OrangeSnowflakeV_002_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0118,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeV_003_vs_jacket": {
-      "min": 0.0414,
-      "median": 0.0534,
+    "flake_OrangeSnowflakeV_003_vs_turtleneck": {
+      "min": 0.0003,
+      "median": 0.0099,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
-    "flake_OrangeSnowflakeV_004_vs_jacket": {
-      "min": 0.0414,
-      "median": 0.0534,
+    "flake_OrangeSnowflakeV_004_vs_turtleneck": {
+      "min": 0.0003,
+      "median": 0.0099,
       "samples": 8,
       "minimum": 0.005,
-      "ok": true
+      "ok": false
     },
     "pleat_vs_jacket": {
       "min": 0.008,
@@ -566,112 +566,112 @@
   },
   "protrusions": {
     "OrangeSnowflakeH": {
-      "lift": 0.1269,
-      "analytic": 0.0105,
+      "lift": 0.013,
+      "analytic": 0.0111,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0128,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0007,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeH.001": {
-      "lift": 0.1335,
-      "analytic": 0.0107,
+      "lift": 0.0135,
+      "analytic": 0.0114,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0105,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeH.002": {
-      "lift": 0.1335,
-      "analytic": 0.0107,
+      "lift": 0.0135,
+      "analytic": 0.0114,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0105,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeH.003": {
-      "lift": 0.0766,
-      "analytic": 0.0109,
+      "lift": 0.0136,
+      "analytic": 0.011,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.013,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0004,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeH.004": {
-      "lift": 0.0766,
-      "analytic": 0.0109,
+      "lift": 0.0136,
+      "analytic": 0.011,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.013,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0004,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeV": {
-      "lift": 0.1482,
-      "analytic": 0.0097,
+      "lift": 0.0112,
+      "analytic": 0.0107,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.01,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0007,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeV.001": {
-      "lift": 0.1131,
-      "analytic": 0.009,
+      "lift": 0.0133,
+      "analytic": 0.011,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0107,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeV.002": {
-      "lift": 0.1131,
-      "analytic": 0.009,
+      "lift": 0.0133,
+      "analytic": 0.011,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0107,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeV.003": {
-      "lift": 0.0557,
-      "analytic": 0.0096,
+      "lift": 0.0122,
+      "analytic": 0.0108,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0099,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0003,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
     "OrangeSnowflakeV.004": {
-      "lift": 0.0557,
-      "analytic": 0.0096,
+      "lift": 0.0122,
+      "analytic": 0.0108,
       "analytic_label": "ideal cone",
       "analytic_tol": 0.0095,
-      "vs_turtleneck_min": 0.0099,
-      "ok": false,
-      "host": "IceJacket (ideal cone)",
+      "vs_turtleneck_min": 0.0003,
+      "ok": true,
+      "host": "SnowTurtleneck (ideal cone)",
       "lo": 0.005,
       "hi": 0.02
     },
@@ -852,18 +852,18 @@
       "hi": 0.045
     }
   },
-  "protrusions_ok": false,
+  "protrusions_ok": true,
   "flake_vs_turtleneck": {
-    "OrangeSnowflakeH": 0.0128,
-    "OrangeSnowflakeH.001": 0.0105,
-    "OrangeSnowflakeH.002": 0.0105,
-    "OrangeSnowflakeH.003": 0.013,
-    "OrangeSnowflakeH.004": 0.013,
-    "OrangeSnowflakeV": 0.01,
-    "OrangeSnowflakeV.001": 0.0107,
-    "OrangeSnowflakeV.002": 0.0107,
-    "OrangeSnowflakeV.003": 0.0099,
-    "OrangeSnowflakeV.004": 0.0099
+    "OrangeSnowflakeH": 0.0007,
+    "OrangeSnowflakeH.001": 0.0002,
+    "OrangeSnowflakeH.002": 0.0002,
+    "OrangeSnowflakeH.003": 0.0004,
+    "OrangeSnowflakeH.004": 0.0004,
+    "OrangeSnowflakeV": 0.0007,
+    "OrangeSnowflakeV.001": 0.0002,
+    "OrangeSnowflakeV.002": 0.0002,
+    "OrangeSnowflakeV.003": 0.0003,
+    "OrangeSnowflakeV.004": 0.0003
   },
   "earring_ideal_relief": 0.0161,
   "glove": {
@@ -1006,7 +1006,7 @@
     "OrangeSnowflakeH": {
       "centre": [
         0.0,
-        -0.1653,
+        -0.1532,
         1.32
       ],
       "angle_deg": 270.0,
@@ -1016,44 +1016,44 @@
     },
     "OrangeSnowflakeH.001": {
       "centre": [
-        -0.04,
-        -0.1563,
+        -0.0378,
+        -0.1456,
         1.05
       ],
-      "angle_deg": 262.1,
+      "angle_deg": 262.2,
       "design_angle_deg": 262,
       "design_z": 1.05,
       "ok": true
     },
     "OrangeSnowflakeH.002": {
       "centre": [
-        0.04,
-        -0.1563,
+        0.0378,
+        -0.1456,
         1.05
       ],
-      "angle_deg": 277.9,
+      "angle_deg": 277.8,
       "design_angle_deg": 278,
       "design_z": 1.05,
       "ok": true
     },
     "OrangeSnowflakeH.003": {
       "centre": [
-        -0.1016,
-        -0.1528,
+        -0.0954,
+        -0.1415,
         1.2
       ],
-      "angle_deg": 250.3,
+      "angle_deg": 250.4,
       "design_angle_deg": 250,
       "design_z": 1.2,
       "ok": true
     },
     "OrangeSnowflakeH.004": {
       "centre": [
-        0.1016,
-        -0.1528,
+        0.0954,
+        -0.1415,
         1.2
       ],
-      "angle_deg": 289.7,
+      "angle_deg": 289.6,
       "design_angle_deg": 290,
       "design_z": 1.2,
       "ok": true
@@ -1082,9 +1082,7 @@
   "ground_ok": true,
   "foot_min_z": 0.0,
   "tip_min_z": 0.0,
-  "fail_items": [
-    "凸起件（见第 4.4 节不通过项）"
-  ],
+  "fail_items": [],
   "top_z": 1.788,
   "top_object": "IceHelmetDome",
   "frame_fraction": 0.621,
@@ -1203,7 +1201,7 @@
     "all_ok": true
   },
   "warnings": [
-    "[硬检查不通过] snowflake_floating_in_open_wedge: 荧光橙雪花纹×5 是 032 交叉盒做法（两盒 0.055x0.012x0.012 交叉），但 5 朵全落在夹克前开楔（240°–300°）内——270°/262°/278°/250°/290°，那里没有夹克面：雪花离夹克网格最远 0.0557–0.1482 米（那是到夹克弧端边的距离，不是浮雕），离高领内层最近 0.0099–0.0130 米（浮在内层前约 0.010 米、无附着）；理想锥面解析值 0.0090–0.0109 米只证明摆位公式用了夹克环，不能证明贴合。032 的雪花在 232°/308°、落在夹克面板上（033 实测 0.0136 通过）；061 照抄了 059 玫瑰纹的角度（270/262/278/250/290），没注意夹克有前开楔。修复法：把 build_061 的 build_snowflake 改按 SWEATER_RINGS 摆位（中心离内层面 0.004、外露面 0.010，胸前造型不变、透过开襟看仍是白底橙十字），或把雪花移到夹克面板角度（如 232°/308° 一线）。交叉盒在 1024 效果图上读作橙色十字，与 032 同源；本单不判形状，只核浮雕与位置。",
+    "snowflake_crossed_boxes: 荧光橙雪花纹×5 是 032 交叉盒做法（两盒 0.055x0.012x0.012 交叉，063 修复后改按 SWEATER_RINGS 摆位：中心离内层面 0.004、外露面 0.010，角度/z 不变、透过夹克开襟看仍是白底橙十字）：实测外露面网格 0.0112-0.0136 米、理想锥面解析值 0.0107-0.0114 米（要求解析值 0.005-0.020、网格值与解析值之差 ≤ 0.0095，差值是 16 段毛衣筒的刻面矢高）、离高领内层最近 0.0002-0.0007 米（内面半埋进内层、已附着，要求 ≤ 0.005）；雪花位置 OrangeSnowflakeH 270.0°/z 1.32、OrangeSnowflakeH.001 262.2°/z 1.05、OrangeSnowflakeH.002 277.8°/z 1.05、OrangeSnowflakeH.003 250.4°/z 1.20、OrangeSnowflakeH.004 289.6°/z 1.20。交叉盒在 1024 效果图上读作橙色十字，与 032 同源；本单不判形状，只核浮雕与位置。观察：270° 雪花竖盒底端约 0.0075 米埋进同色拉链条顶部（两盒同为荧光橙，读作十字竖臂接上拉链，无视觉缺陷）。",
     "helmet_over_hair: 冰蓝滑雪头盔（036 水手帽圆顶做法，圆顶球 r 0.25、中心 z 1.65、z 压扁 0.55，顶 z 1.788 米）罩在发顶上：z 1.66 处离发顶环间隙 0.0545 米（设计 0.0544，环解析值），可见部分（z ≥ 1.60、发椭球外）离发面网格最小 0.0374 米（要求 ≥0.005）；藏青头盔带 z 1.60-1.56 离发面最小 0.0185 米，z 1.58 处环间隙 0.0253 米（设计 0.0253）；圆顶在 z ~1.57 前后与发面相交（036/038 同款掠过线，下沿藏进发内，可见部分在上）；双眼 z 1.495-1.555 米、角度 291.5° / 248.5°，在掠过线之下、圆顶椭球外（q 1.5698 / 1.5698 > 1），双眼正面可辨；蓝挑染顶 z 1.490 米在掠过线之下，不顶头盔。",
     "goggles_on_forehead: 荧光橙护目镜推到额前（036 做法）：镜片离圆顶面网格最远 0.0447 / 0.0447 米、最远角理想椭球解析值 0.0347 / 0.0347 米（设计 0.0061 是镜片中心离圆顶面的值，实测中心解析值 0.0058 / 0.0058 米；判据是 037 同款：网格值与最远角解析值之差 ≤ 0.012——实测差 0.0100 / 0.0100 米——且网格 ≤ 0.05，差值是 12x6 圆顶球的刻面矢高）；镜片底 z 1.635 米，在眼线之上 0.080 米（要求 ≥ 0.05，048 毛领挡眼教训），不遮眼；镜桥离圆顶面 0.0190 米。",
     "poles_held_in_palms: 滑雪杖一对（第十三种手持物，054 卷轴握持几何、斜杆）：左杖杆中线 q 最小 0.0294（设计 0.0294，q<1 即穿过掌心）、掌内段 0.1350 米（设计 0.1350，要求 > 0.05），右杖 q 最小 0.0294、掌内段 0.1350 米；杖尖落点左 (-0.4581, -0.1620)、右 (0.4581, -0.1620)（设计 (±0.458, -0.162)，误差 0.0001 / 0.0001 米），杖尖球底 z 0.0000 / 0.0000 米落地；杖篮在杖尖上 0.0400 / 0.0400 米（设计 0.04）；握把离杆轴 0.0000 / 0.0000 米、掌心偏移点 C 离杆轴 0.0000 / 0.0000 米（要求 ≤ 0.005，即杆中线过 C 点）；杖杆离靴筒 0.2380 / 0.2380 米、离滑雪裤 0.1512 / 0.1512 米（要求 > 0.005，不碰靴与裤腿）；杆体采样左 33/144、右 33/144 个在手掌椭球内，最深嵌入 0.0180 / 0.0180 米。斜杆 q 最小值不在 C 点取得（C 点值 0.5407 只是 054 横杆的最小值），以二次方程实测为准。",
@@ -1215,5 +1213,5 @@
     "sleeve_through_jacket_shoulder: 冰蓝长袖从冰蓝夹克肩部穿出（032 的做法：袖筒起点沿臂轴上抬 0.12）：袖面与夹克面在肩部相交（袖顶点离夹克面最小 0.0049 / 0.0049 米），属缝合构造、不是穿帮；袖筒 caps=True，筒口不透手臂顶盖。",
     "normals_fixed_at_build: 实体倒置法线 0（build_061 建模时即对除杖篮圆盘外的全部部件跑 fix_normals，扁平杖篮圆盘仍跳过；047 的教训：046 初版检出开衫 30/30 面朝内、鞋楔每只 2/6 面朝内，061 不再重演）。"
   ],
-  "overall_pass": false
+  "overall_pass": true
 }

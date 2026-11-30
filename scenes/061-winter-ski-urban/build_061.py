@@ -171,10 +171,17 @@ def build_jacket(m):
 
 
 def build_snowflake(m, angle_deg, z):
-    """One fluoro-orange snowflake (crossed boxes) on a jacket front
-    panel: centre 0.004 off the jacket surface, rotZ aligns local +Y
-    with the surface normal (032 hatpin method)."""
-    rx, ry = interp_rings(JACKET_RINGS, z)
+    """One fluoro-orange snowflake (crossed boxes) on the snow
+    turtleneck front, seen through the jacket's open front wedge:
+    centre 0.004 off the sweater surface, rotZ aligns local +Y
+    with the surface normal (032 hatpin method). 063 fix: the v1
+    flakes were anchored on JACKET_RINGS but all five angles sit
+    inside the jacket's 240-300 deg open wedge, where no jacket
+    mesh exists — they floated ~0.010 m in front of the sweater.
+    Re-anchored on SWEATER_RINGS (same angles/z, chest shape
+    unchanged, still a white-background orange cross through the
+    opening); exposed face stays 0.010."""
+    rx, ry = interp_rings(SWEATER_RINGS, z)
     p, n = ellipse_point(rx, ry, angle_deg)
     c = Vector((p.x, p.y, z)) + n * 0.004
     theta = math.atan2(-n.x, n.y)

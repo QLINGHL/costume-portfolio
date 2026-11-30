@@ -612,8 +612,8 @@ def main():
     # contact, not intersection) ----
     attach = {}
     for sname in list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN):
-        attach["flake_%s_vs_jacket" % sname.replace(".", "_")] = \
-            gap_between(obj(sname), obj("IceJacket"))
+        attach["flake_%s_vs_turtleneck" % sname.replace(".", "_")] = \
+            gap_between(obj(sname), obj("SnowTurtleneck"))
     for t in [""] + [".%03d" % i for i in range(1, 8)]:
         attach["pleat%s_vs_jacket" % t] = gap_between(
             obj("IcePleat" + t), obj("IceJacket"))
@@ -699,22 +699,23 @@ def main():
             name, lift, "PASS" if ok else "FAIL"))
         return lift
 
-    # Snowflakes: crossed boxes placed on the jacket cone — BUT the five
-    # flakes sit at 250-290 deg, INSIDE the jacket's open front wedge
-    # (240-300 deg), where the jacket mesh does not exist at all. The
-    # design claim "centre 0.004 off the jacket surface" is therefore
-    # geometrically false: the mesh-based lift below is the distance to
-    # the jacket's arc edge (0.056-0.148 m), not a relief, and the
-    # flakes float ~0.010 m in front of the turtleneck (measured
-    # against the turtleneck mesh in flake_vs_turtleneck). The analytic
-    # value vs the ideal cone (0.009-0.011) only proves the placement
-    # formula used the jacket rings — it does not prove attachment.
-    # 032's flakes sat at 232/308 deg ON the coat panels (033 measured
-    # 0.0136 PASS); 061 copied the 059 rose angles (270/262/278/250/290)
-    # without noticing the jacket's open wedge. The criterion stays the
-    # honest one: the flake must sit 0.005-0.020 off the jacket MESH
-    # (analytic ± 0.0095 sagitta budget) — it fails because there is no
-    # jacket mesh under it.
+    # Snowflakes: crossed boxes anchored on the snow turtleneck
+    # (063 fix — the v1 flakes were placed on the jacket cone, but
+    # all five angles sit INSIDE the jacket's open front wedge
+    # (240-300 deg), where the jacket mesh does not exist at all, so
+    # they floated ~0.010 m in front of the turtleneck; 062 measured
+    # that failure). The flakes now sit on the sweater: centre 0.004
+    # off the sweater surface, inner face 0.002 embedded, outer face
+    # 0.010 proud — still a white-background orange cross through
+    # the opening, same angles/z as the design. The criterion is the
+    # honest one: the flake must sit 0.005-0.020 off the TURTLENECK
+    # mesh (analytic ± 0.0095 sagitta budget, 16-segment sweater
+    # tube rx ~0.28, sagitta 0.0054). flake_vs_turtleneck is the
+    # attachment proof: the closest vertex must be ~0.000-0.005
+    # (inner face embedded in the sweater). 032's flakes sat at
+    # 232/308 deg ON the coat panels (033 measured 0.0136 PASS);
+    # 061's wedge angles are now valid because the host is the
+    # sweater, which has no wedge.
     bvh_jacket = world_bvh(obj("IceJacket"))
     bvh_turtleneck = world_bvh(obj("SnowTurtleneck"))
     flake_vs_turtleneck = {}
@@ -722,15 +723,15 @@ def main():
         far_v, far_d = None, 0.0
         near_t = 9.0
         for w in world_verts(obj(sname)):
-            hit = bvh_jacket.find_nearest(w)
+            hit = bvh_turtleneck.find_nearest(w)
             if hit is not None and hit[3] > far_d:
                 far_d, far_v = hit[3], w
-            hit_t = bvh_turtleneck.find_nearest(w)
-            if hit_t is not None and hit_t[3] < near_t:
-                near_t = hit_t[3]
-        analytic = round(ideal_cone_distance(far_v, JACKET_RINGS), 4)
+            if hit is not None and hit[3] < near_t:
+                near_t = hit[3]
+        analytic = round(ideal_cone_distance(far_v, SWEATER_RINGS), 4)
         ok = bool(0.005 <= analytic <= 0.020
-                  and abs(far_d - analytic) <= 0.0095)
+                  and abs(far_d - analytic) <= 0.0095
+                  and near_t <= 0.005)
         flake_vs_turtleneck[sname] = round(near_t, 4)
         protrusions[sname] = {"lift": round(far_d, 4),
                               "analytic": analytic,
@@ -738,7 +739,7 @@ def main():
                               "analytic_tol": 0.0095,
                               "vs_turtleneck_min": round(near_t, 4),
                               "ok": ok,
-                              "host": "IceJacket (ideal cone)",
+                              "host": "SnowTurtleneck (ideal cone)",
                               "lo": 0.005, "hi": 0.020}
         print("QA_PROTRUDE %s lift=%.4f analytic=%.4f vs_turtleneck=%.4f %s" % (
             sname, far_d, analytic, near_t, "PASS" if ok else "FAIL"))
@@ -1186,7 +1187,9 @@ def main():
 
     # ---- snowflake placement (BACKLOG: 雪花纹位置) ----
     # Each flake is an H+V crossed pair; the pair centroid must sit on
-    # the jacket front at the design angle (ellipse-normalised) and z.
+    # the turtleneck front at the design angle (ellipse-normalised
+    # against SWEATER_RINGS — 063 fix: the host is the sweater, not
+    # the jacket) and z.
     flake_pos = {}
     for name, (ang_d, z_d) in SNOWFLAKE_DESIGN.items():
         vname = name.replace("OrangeSnowflakeH", "OrangeSnowflakeV")
@@ -1194,7 +1197,7 @@ def main():
         cx = sum(w.x for w in vs) / len(vs)
         cy = sum(w.y for w in vs) / len(vs)
         cz = sum(w.z for w in vs) / len(vs)
-        rx_h, ry_h = interp_rings(JACKET_RINGS, cz)
+        rx_h, ry_h = interp_rings(SWEATER_RINGS, cz)
         ang = math.degrees(math.atan2(cy / ry_h, cx / rx_h)) % 360.0
         flake_pos[name] = {"centre": (round(cx, 4), round(cy, 4),
                                       round(cz, 4)),
@@ -1274,7 +1277,7 @@ def main():
     frame_ok = frame_frac is not None and 0.60 <= frame_frac <= 0.80
     warnings = []
     for k, v in attach.items():
-        # Snowflake boxes are half-buried in the jacket (inner face
+        # Snowflake boxes are half-buried in the turtleneck (inner face
         # 0.002 inside the surface); pleat fins stand 0.004 off the
         # jacket; stripes stand 0.004 off the trousers; zipper /
         # buckle / bridge / earring / streak are half-buried by design.
@@ -1321,11 +1324,15 @@ def main():
     if flake_ok_all:
         warnings.append(
             "snowflake_crossed_boxes: 荧光橙雪花纹×5 是 032 交叉盒做法（两盒 "
-            "0.055x0.012x0.012 交叉，中心离夹克面 0.004、外露面 0.010）：实测"
+            "0.055x0.012x0.012 交叉，063 修复后改按 SWEATER_RINGS 摆位：中心离内层"
+            "面 0.004、外露面 0.010，角度/z 不变、透过夹克开襟看仍是白底橙十字）：实测"
             "外露面网格 %.4f-%.4f 米、理想锥面解析值 %.4f-%.4f 米（要求解析值 "
-            "0.005-0.020、网格值与解析值之差 ≤ 0.0095，差值是 16 段夹克筒的"
-            "刻面矢高）；雪花位置 %s。交叉盒在 1024 效果图上读作橙色十字，"
-            "与 032 同源；本单不判形状，只核浮雕与位置。" % (
+            "0.005-0.020、网格值与解析值之差 ≤ 0.0095，差值是 16 段毛衣筒的"
+            "刻面矢高）、离高领内层最近 %.4f-%.4f 米（内面半埋进内层、已附着，"
+            "要求 ≤ 0.005）；雪花位置 %s。交叉盒在 1024 效果图上读作橙色十字，"
+            "与 032 同源；本单不判形状，只核浮雕与位置。观察：270° 雪花竖盒底端"
+            "约 0.0075 米埋进同色拉链条顶部（两盒同为荧光橙，读作十字竖臂接上拉链，"
+            "无视觉缺陷）。" % (
                 min(protrusions[n]["lift"] for n in
                     list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN)),
                 max(protrusions[n]["lift"] for n in
@@ -1334,23 +1341,20 @@ def main():
                     list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN)),
                 max(protrusions[n]["analytic"] for n in
                     list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN)),
+                min(flake_vs_turtleneck.values()),
+                max(flake_vs_turtleneck.values()),
                 "、".join("%s %.1f°/z %.2f" % (
                     n, flake_pos[n]["angle_deg"], flake_pos[n]["centre"][2])
                     for n in SNOWFLAKE_DESIGN)))
     else:
         warnings.append(
-            "[硬检查不通过] snowflake_floating_in_open_wedge: 荧光橙雪花纹×5 是 "
-            "032 交叉盒做法（两盒 0.055x0.012x0.012 交叉），但 5 朵全落在夹克前开楔"
-            "（240°–300°）内——270°/262°/278°/250°/290°，那里没有夹克面：雪花离夹克"
-            "网格最远 %.4f–%.4f 米（那是到夹克弧端边的距离，不是浮雕），离高领内层"
-            "最近 %.4f–%.4f 米（浮在内层前约 0.010 米、无附着）；理想锥面解析值 "
-            "%.4f–%.4f 米只证明摆位公式用了夹克环，不能证明贴合。032 的雪花在 "
-            "232°/308°、落在夹克面板上（033 实测 0.0136 通过）；061 照抄了 059 玫瑰纹"
-            "的角度（270/262/278/250/290），没注意夹克有前开楔。修复法：把 build_061 "
-            "的 build_snowflake 改按 SWEATER_RINGS 摆位（中心离内层面 0.004、外露面 "
-            "0.010，胸前造型不变、透过开襟看仍是白底橙十字），或把雪花移到夹克面板"
-            "角度（如 232°/308° 一线）。交叉盒在 1024 效果图上读作橙色十字，与 032 "
-            "同源；本单不判形状，只核浮雕与位置。" % (
+            "[硬检查不通过] snowflake_not_attached_to_turtleneck: 荧光橙雪花纹×5 是 "
+            "032 交叉盒做法（两盒 0.055x0.012x0.012 交叉），063 修复后改按 "
+            "SWEATER_RINGS 摆位（中心离内层面 0.004、外露面 0.010），但实测未过："
+            "雪花离高领内层网格最远 %.4f–%.4f 米（外露面）、最近 %.4f–%.4f 米"
+            "（内面须半埋、要求最近 ≤ 0.005）；理想锥面解析值 "
+            "%.4f–%.4f 米（要求 0.005–0.020、网格值与解析值之差 ≤ 0.0095）。交叉盒"
+            "在 1024 效果图上读作橙色十字，与 032 同源；本单不判形状，只核浮雕与位置。" % (
                 min(protrusions[n]["lift"] for n in
                     list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN)),
                 max(protrusions[n]["lift"] for n in
@@ -1880,8 +1884,8 @@ def main():
             "soleR_vs_foot": "雪白靴楔右 / 脚掌楔（包覆构造）",
         }
         for sname in list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN):
-            attach_labels["flake_%s_vs_jacket" % sname.replace(".", "_")] = \
-                "荧光橙雪花 %s / 冰蓝夹克（半埋）" % sname
+            attach_labels["flake_%s_vs_turtleneck" % sname.replace(".", "_")] = \
+                "荧光橙雪花 %s / 雪白高领内层（半埋）" % sname
         for t in [""] + [".%03d" % i for i in range(1, 8)]:
             attach_labels["pleat%s_vs_jacket" % t] = \
                 "冰蓝褶裥片 %s / 冰蓝夹克（内沿 0.004）" % (t or "1")
@@ -1916,9 +1920,8 @@ def main():
                     else "贴合")
             f.write("- %s：最小 %.4f / 中位 %.4f（%d 点）：%s\n" % (
                 attach_labels[k], v["min"], v["median"], v["samples"], flag))
-        f.write("  注：雪花盒 vs 夹克最小 %.4f–%.4f 米是雪花到夹克弧端边的距离——"
-                "雪花在夹克前开楔（240°–300°）内，那里没有夹克面（见第 4.4 节与第 7 节）；"
-                "雪花离高领内层最小 %.4f–%.4f 米（浮在内层前约 0.010 米）；"
+        f.write("  注：雪花盒 vs 高领内层最小 %.4f–%.4f 米是雪花内面半埋进内层"
+                "（063 修复后宿主改内层，见第 4.4 节与第 7 节）；"
                 "褶裥片 vs 夹克最小 %.4f–%.4f 米是褶裥内沿离夹克面"
                 " 0.004 米的设计值（含夹克 16 段刻面矢高）；裤侧条 vs 滑雪裤最小"
                 " %.4f / %.4f 米是侧条内沿离裤面 0.004 米的设计值；拉链条 vs 高领内层"
@@ -1934,12 +1937,10 @@ def main():
                 "杖杆 vs 靴筒/靴楔/滑雪裤最小 %s / %s、%s / %s、%s / %s 米是杖杆在靴"
                 "与裤腿之外（见第 4.7 节）；靴楔 vs 脚掌楔最小 %.4f / %.4f 米是靴楔包住"
                 "脚掌楔的包覆余量（见第 4.8 节）。\n\n" % (
-                    min(attach["flake_%s_vs_jacket" % n.replace(".", "_")]["min"]
+                    min(attach["flake_%s_vs_turtleneck" % n.replace(".", "_")]["min"]
                         for n in list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN)),
-                    max(attach["flake_%s_vs_jacket" % n.replace(".", "_")]["min"]
+                    max(attach["flake_%s_vs_turtleneck" % n.replace(".", "_")]["min"]
                         for n in list(SNOWFLAKE_DESIGN) + list(SNOWFLAKE_V_DESIGN)),
-                    min(flake_vs_turtleneck.values()),
-                    max(flake_vs_turtleneck.values()),
                     min(attach["pleat%s_vs_jacket" % t]["min"]
                         for t in [""] + [".%03d" % i for i in range(1, 8)]),
                     max(attach["pleat%s_vs_jacket" % t]["min"]
@@ -1974,9 +1975,9 @@ def main():
                     attach["soleR_vs_foot"]["min"]))
         f.write("### 4.4 凸起件（离宿主表面的最远点：要看得见立体感，又不能明显漂浮）\n\n")
         f.write("注：凸起值是贴片顶点离宿主表面的最远点。荧光橙雪花是 032 交叉盒做法"
-                "（两盒 0.055x0.012x0.012 交叉）：5 朵全落在夹克前开楔（240°–300°）内，"
-                "那里没有夹克面，网格实测值是到夹克弧端边的距离（见第 7 节 "
-                "snowflake_floating_in_open_wedge），解析值只证明摆位公式用了夹克环；"
+                "（两盒 0.055x0.012x0.012 交叉）：063 修复后改按毛衣环摆位、宿主是"
+                "雪白高领内层（5 朵全在夹克前开楔 240°–300° 内，透过开襟看是白底橙"
+                "十字），网格实测值与解析值均按内层锥面算（见第 7 节）；"
                 "褶裥片与裤侧条外沿按理想锥面解析值判定（设计 0.026 / 0.010，要求"
                 " 0.020–0.032 / 0.005–0.015，网格值与解析值之差 ≤ 0.0095，差值是"
                 " 16 段筒面的刻面矢高，见第 7 节）；护目镜片按理想圆顶椭球解析值判定"
@@ -2033,7 +2034,7 @@ def main():
             f.write("  - %s：最近 %.4f 米\n" % (n, floating[n]["nearest_other"]))
         f.write("  注：滑雪杖杆最近的网格是手掌（杆穿掌心，属握持嵌入，见第 4.7 节）；"
                 "杖篮最近的网格是杖杆（杆穿盘心）；头盔圆顶最近的网格是发顶（圆顶罩发，"
-                "见第 4.2 节）；雪花盒最近的网格是夹克（盒体半埋，见第 4.3 节）。\n\n")
+                "见第 4.2 节）；雪花盒最近的网格是高领内层（盒体半埋，见第 4.3 节）。\n\n")
         f.write("### 4.6 手套包覆（专项，BACKLOG 要求）\n\n")
         f.write("- 左手掌顶点共 %d 个：%d 个在手套椭球内（手套球 r 0.095，"
                 "球心在腕上 0.03 米处），%d 个在袖筒内（手腕侧帽沿，袖筒末端"
