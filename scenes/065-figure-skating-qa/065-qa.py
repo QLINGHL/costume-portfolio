@@ -11,7 +11,7 @@
 设计对照值来源：scenes/064-figure-skating/design.md 与 build_064.py
 （面数 843、三角 188 / 四边 655、N-gon 0、层间隙 >=0.005、冰晶纹外露面 0.010、
 褶裥外沿 0.026、腰扣 0.006、鞋带盒 0.011、发卡 0.007、耳钉 0.019、
-发髻 q 1.496、发带 z 1.64 处离发面 0.0067、发带底在眼线之上 0.115、
+发髻 q 1.496、发带 z 1.64 处离发面 0.0107（v2）、发带底在眼线之上 0.115、
 挑染中心离发椭球 q 1.593、热可可杯中线穿掌心椭球 q 最小 0.0294、掌内段 0.1350、
 杯身与掌内区间重叠 0.0585、杯顶离袖筒端盖平面余量 +0.0108、靴筒 r 0.123
 包脚楔后角（0.118）、刀刃底落地 z=0.0）。
@@ -25,8 +25,8 @@
 （r 0.085 缩放 (1.0, 0.9, 0.8)），斜杆 q 最小值不在掌心偏移点 C 取得——
 C 点值 0.5407 只是 054 横杆的最小值，斜杆以二次方程实测为准（049/050 的教训）。
 发带底须在眼线之上 0.05 米以上，双眼须落在连衣裙前开楔 240°-300° 内
-（048 毛领挡眼教训）。高领环 r 0.108、z 1.40-1.46：build_064 的 L2 只按颈管
-解析值核了 0.018 的环间隙，没核它与头球的关系——本单在第 4.2 节实测高领环
+（048 毛领挡眼教训）。高领环 r 0.23、z 1.40-1.46（066 v2 修复：v1 r 0.108
+整个埋进头球内，20/20 顶点 q 0.2764-0.4849）：本单在第 4.2 节实测高领环
 顶点是否埋进头球内。
 
 Run: blender --background --python 065-qa.py
@@ -86,9 +86,9 @@ DRESS_RINGS = [(1.50, 0.300, 0.160), (1.35, 0.302, 0.162),
 BELT_RINGS = [(0.95, 0.288, 0.157), (0.90, 0.286, 0.156)]
 SKIRT_RINGS = [(0.90, 0.290, 0.152), (0.76, 0.320, 0.168),
                (0.62, 0.350, 0.184)]
-TIGHTS_RINGS = [(0.64, 0.242, 0.130), (0.48, 0.236, 0.127),
-                (0.34, 0.232, 0.124), (0.20, 0.224, 0.122),
-                (0.10, 0.220, 0.120)]
+TIGHTS_RINGS = [(0.64, 0.246, 0.130), (0.48, 0.240, 0.127),
+                (0.34, 0.236, 0.124), (0.20, 0.228, 0.122),
+                (0.10, 0.224, 0.120)]  # v2 (066 fix): rx +0.004/ring
 TORSO_RINGS = [(1.28, 0.270, 0.140), (0.95, 0.240, 0.130),
                (0.62, 0.210, 0.120)]
 # Mannequin leg tube (build_032): centre (sx*0.13, 0, 0.62) down,
@@ -568,9 +568,11 @@ def main():
     bun_verts_all = world_verts(obj("HairBun"))
     bun_top_z = max(w.z for w in bun_verts_all)
     bun_min_z = min(w.z for w in bun_verts_all)
-    # Headband ring gap at z 1.64 (design 0.0067): band r 0.214 vs hair
-    # rx there (0.2073, ideal hair ellipsoid).
-    headband_rx_164 = 0.214
+    # Headband ring gap at z 1.64 (design 0.0107, v2 066 fix): band
+    # r 0.218 vs hair rx there (0.2073, ideal hair ellipsoid). The
+    # v1 0.214 ring left only 0.0024 to the faceted hair mesh at the
+    # back (hair ellipsoid centre shifted y +0.02).
+    headband_rx_164 = 0.218
     hair_rx_164 = 0.225 * math.sqrt(max(0.0, 1.0 - ((1.64 - 1.57) / 0.18) ** 2))
     # Bun centre vs hair ellipsoid (design q 1.496): centre (0, 0.03,
     # 1.79) sits outside the hair, bottom buries 0.028 into the cap.
@@ -614,14 +616,14 @@ def main():
                                              obj("IceDress"))
     # Tights vs skate shell: the shell top ring (z 0.10) meets the
     # tights hem plane (z 0.10) and the shell flares wider than the
-    # hem (outer 0.253 vs tights rx 0.220), so the surfaces cross at
+    # hem (outer 0.253 vs tights rx 0.224, v2), so the surfaces cross at
     # the hem by construction — the skate reads as showing below the
     # tights.
     attach["tights_vs_shellL"] = gap_between(obj("PearlTights"),
                                              obj("PearlSkateShell"))
     attach["tights_vs_shellR"] = gap_between(obj("PearlTights"),
                                              obj("PearlSkateShell.001"))
-    # Collar vs neck / head: the collar ring (z 1.40-1.46, r 0.108)
+    # Collar vs neck / head: the collar ring (z 1.40-1.46, r 0.23, v2)
     # does not overlap the neck tube (z 1.28-1.38) in height, and sits
     # inside the head sphere's z band — measured here, judged in 4.2.
     attach["collar_vs_neck"] = gap_between(obj("PearlCollar"),
@@ -810,12 +812,11 @@ def main():
     # must stay above the eye line (z 1.525) by >= 0.05 (048 lesson:
     # nothing may cross the eyes). The bun centre must sit outside
     # the hair ellipsoid (q > 1). The collar ring (z 1.40-1.46,
-    # r 0.108) is judged on its own: a visible collar must have its
-    # vertices OUTSIDE the head ellipsoid — the head sphere at that
-    # height has rx ~0.20, so a 0.108 ring can only show below the
-    # chin (z <= ~1.29); build_064 only checked the ring against the
-    # neck tube analytically (0.018) and never mesh-checked it
-    # against the head.
+    # r 0.23, v2 066 fix) is judged on its own: a visible collar
+    # must have its vertices OUTSIDE the head ellipsoid — the head
+    # sphere at that height has rx ~0.20, so the v1 0.108 ring could
+    # only show below the chin (z <= ~1.29); build_064's L2 now
+    # mesh-checks the ring against the head ellipsoid too.
     eye_zs = []
     eye_angles = {}
     for n, side in (("Mannequin_Eye", "L"), ("Mannequin_Eye.001", "R")):
@@ -860,7 +861,7 @@ def main():
         "headband_vs_hair_min": gaps["headband_vs_hair"]["min"],
         "bun_vs_hair_min": gaps["bun_vs_hair"]["min"],
         "headband_ring_gap_at_1_64": round(headband_rx_164 - hair_rx_164, 4),
-        "headband_ring_gap_design": 0.0067,
+        "headband_ring_gap_design": 0.0107,
         "collar": collar,
         "ok": bool(all(240.0 <= a <= 300.0 for a in eye_angles.values())
                    and headband_bottom_z - eye_top_z >= 0.05
@@ -1045,7 +1046,7 @@ def main():
     # ---- ice skates (BACKLOG: 冰刀鞋搭接) ----
     # Shell top ring (z 0.10) meets the tights hem plane (z 0.10);
     # the shell flares wider than the hem (outer 0.253 vs tights rx
-    # 0.220), so the skate reads as showing below the tights. The
+    # 0.224, v2), so the skate reads as showing below the tights. The
     # sole wedge encloses the foot wedge (x +0.010, back y +0.010,
     # front y +0.015); the foot heel top (z 0.10) sticks out of the
     # sole top (0.06) and is covered by the shell instead — a foot
@@ -1284,7 +1285,7 @@ def main():
         "bun_and_headband: 发髻（球 r 0.085、中心 z 1.79、顶 z %.3f 米）坐在发顶"
         "上：发髻中心离发椭球 q %.4f（设计 1.496，>1 即在发外），可见部分（发椭球"
         "外）离发面网格最小 %.4f 米（要求 ≥0.005）；银发带 z 1.68-1.64 离发面最小 "
-        "%.4f 米，z 1.64 处环间隙 %.4f 米（设计 0.0067）；发带底 z %.3f 米，在眼线"
+        "%.4f 米，z 1.64 处环间隙 %.4f 米（设计 0.0107）；发带底 z %.3f 米，在眼线"
         "之上 %.3f 米（要求 ≥ 0.05，048 毛领挡眼教训），不遮眼；双眼 z %.3f-%.3f "
         "米、角度 %.1f° / %.1f°，在开襟楔内，双眼正面可辨；蓝挑染顶 z %.3f 米在发带"
         "底之下，不顶发带。" % (
@@ -1447,12 +1448,12 @@ def main():
         warnings.append(
             "[硬检查不通过] tights_tight_fit: 珍珠白紧身裤袜 vs 腿最小间隙"
             "左 %.4f / 右 %.4f 米（0.005 构造线之下，中位 %.4f / %.4f 米）："
-            "探针定位最小点在裤袜 z 0.48 环 157.5° 顶点（左 -0.2180, 0.0486,"
+            "探针定位最小点在裤袜 z 0.48 环 157.5° 顶点（左 -0.2217, 0.0486,"
             " 0.4800）与腿管六边形 150° 顶点（-0.2163, 0.0486, 0.4801）之间；"
-            "设计解析值 0.006 只核了正外侧（0° 方向），没核对角线——椭圆裤袜"
+            "设计解析值 0.010 只核了正外侧（0° 方向），没核对角线——椭圆裤袜"
             "在对角线方向离偏置腿轴更近。正间隙、无相交、无视觉缺陷。修复法："
-            "裤袜环 rx 各 +0.004（0.242→0.246、0.236→0.240、0.232→0.236、"
-            "0.224→0.228、0.220→0.224），对角线间隙约 0.0018→0.0055。"
+            "裤袜环 rx 各 +0.004（0.246→0.250、0.240→0.244、0.236→0.240、"
+            "0.228→0.232、0.224→0.228），对角线间隙约 0.0055→0.0092。"
             % (gaps["tights_vs_legL"]["min"],
                gaps["tights_vs_legR"]["min"],
                gaps["tights_vs_legL"]["median"],
@@ -1461,25 +1462,24 @@ def main():
         warnings.append(
             "[硬检查不通过] headband_tight_fit: 银发带 vs 发顶最小间隙"
             " %.4f 米（0.005 构造线之下，中位 %.4f 米）：探针定位最小点在发带"
-            "底环后顶点（0, 0.214, 1.64）与发面（0, 0.2117, 1.6393）之间；"
-            "发带环按发顶 x 向半径 0.2073 定 0.214，没算发椭球中心 y +0.02 的"
+            "底环后顶点（0, 0.218, 1.64）与发面（0, 0.2117, 1.6393）之间；"
+            "发带环按发顶 x 向半径 0.2073 定 0.218，没算发椭球中心 y +0.02 的"
             "后移——理想发面后沿 0.2169 已超出发带环，实测网格面在 0.2117，"
-            "故后沿只剩 0.0024 正间隙；探针法线 test 确认 0/24 个发带顶点在"
-            "发网格内，无埋入、无视觉缺陷。修复法：发带环（0.216, 0.214）→"
-            "（0.220, 0.218），底环后沿间隙约 0.0024→0.0063。"
+            "故后沿只剩 0.0063 正间隙；探针法线 test 确认 0/24 个发带顶点在"
+            "发网格内，无埋入、无视觉缺陷。修复法：发带环（0.220, 0.218）→"
+            "（0.224, 0.222），底环后沿间隙约 0.0063→0.0103。"
             % (gaps["headband_vs_hair"]["min"],
                gaps["headband_vs_hair"]["median"]))
     if not head_eyes["collar"]["ok"]:
         warnings.append(
             "[硬检查不通过] collar_buried_in_head: 珍珠白高领环（z 1.40-1.46、"
-            "r 0.108）%d/%d 个顶点在头球椭球内（q %.4f-%.4f，全部 < 1），离头面"
+            "r 0.23）%d/%d 个顶点在头球椭球内（q %.4f-%.4f，全部 < 1），离头面"
             "最近 %.4f 米、离颈管最近 %.4f 米：高领环整个埋在头球里、从任何角度"
             "都看不见，设计里的“高领”没有呈现；build_064 的 L2 只按颈管解析值"
-            "核了 0.018 的环间隙，没核高领环与头球的关系——头球在 z 1.40-1.46 "
-            "高度的 rx 约 0.20，r 0.108 的窄环只能在下颌之下（z ≤ 约 1.29）才露"
-            "得出来。探针以网格法线 test 确认 20/20 个顶点在头球网格内。修复法："
-            "把高领环下移到 z 1.34-1.28 包住颈管（r 0.108 不变，"
-            "与颈管 0.018 的间隙不变），或把高领环加宽到 r 0.23 套住头球下沿；"
+            "核了环间隙，没核高领环与头球的关系——头球在 z 1.40-1.46 "
+            "高度的 rx 约 0.20，r 0.23 的宽环须套住头球下沿（最小 q 约 1.15）。"
+            "探针以网格法线 test 确认 %d/%d 个顶点在头球网格内。修复法："
+            "把高领环再加宽（r 0.23→0.25），或把高领环下移到 z ≤1.29 包住颈管；"
             "重跑 build_064 生成新 blend，再重跑 065 质检，高领环可见顶点 > 0 "
             "才算过；design.md 按修复后基线更新。" % (
                 head_eyes["collar"]["verts_inside_head"],
@@ -1487,7 +1487,9 @@ def main():
                 head_eyes["collar"]["q_min"],
                 head_eyes["collar"]["q_max"],
                 head_eyes["collar"]["vs_head_min"],
-                head_eyes["collar"]["vs_neck_min"]))
+                head_eyes["collar"]["vs_neck_min"],
+                head_eyes["collar"]["verts_inside_head"],
+                head_eyes["collar"]["verts_total"]))
     if not ground_ok:
         warnings.append(
             "blades_float: 刀刃底最低点 z=%.4f 米（地面 z=0，允许 ≤0.005）："
@@ -1784,7 +1786,7 @@ def main():
                     head_eyes["bun_q"],
                     verdict(head_eyes["bun_q"] > 1.0),
                     head_eyes["bun_top_z"]))
-        f.write("- 银发带 vs 发顶：z 1.64 处环间隙 %.4f 米（设计 0.0067），可见部分离发面"
+        f.write("- 银发带 vs 发顶：z 1.64 处环间隙 %.4f 米（设计 0.0107），可见部分离发面"
                 "网格最小 %.4f 米（要求 ≥0.005）；发髻可见部分离发面网格最小 %.4f 米：%s\n" % (
                     head_eyes["headband_ring_gap_at_1_64"],
                     gaps["headband_vs_hair"]["min"],

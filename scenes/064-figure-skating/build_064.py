@@ -78,9 +78,13 @@ SKIRT_RINGS = [(0.90, 0.290, 0.152), (0.76, 0.320, 0.168),
                (0.62, 0.350, 0.184)]
 # Pearl tights: top ring tucks 0.02 above the skirt hem (z 0.62) inside
 # the skirt; bottom ring meets the skate shell top (z 0.10).
-TIGHTS_RINGS = [(0.64, 0.242, 0.130), (0.48, 0.236, 0.127),
-                (0.34, 0.232, 0.124), (0.20, 0.224, 0.122),
-                (0.10, 0.220, 0.120)]
+# v2 (066 fix): rx +0.004 per ring — 065 QA measured the diagonal
+# (157.5 deg) tights vertex only 0.0018 from the leg hex 150 deg
+# vertex; the v1 design value 0.006 only checked the outer 0 deg
+# direction. +0.004 lifts the diagonal gap to ~0.0055.
+TIGHTS_RINGS = [(0.64, 0.246, 0.130), (0.48, 0.240, 0.127),
+                (0.34, 0.236, 0.124), (0.20, 0.228, 0.122),
+                (0.10, 0.224, 0.120)]
 PLEAT_ANGLES = [170, 200, 230, 320, 350, 20, 50, 110]
 PLEAT_ROWS = [0.86, 0.74, 0.62]
 ARM_DIR = (0.14, 0, -1)  # mannequin arm direction (unit x flips per side)
@@ -151,11 +155,17 @@ def build_leotard(m):
 
 
 def build_collar(m):
-    """Pearl turtleneck collar ring (z 1.46-1.40, r 0.108):
-    0.018 proud of the neck tube (0.09); shows through the dress
-    bodice's open front (032 pattern)."""
+    """Pearl turtleneck collar ring (z 1.46-1.40, r 0.23): v2 (066
+    fix) — the v1 r 0.108 ring sat entirely inside the head
+    ellipsoid (065 QA: 20/20 verts inside, q 0.2764-0.4849,
+    invisible from every angle). Widened to r 0.23 so the ring
+    clears the head (min q ~1.15 at z 1.46) and reads as a wide
+    pearl neck ring; it stays inside the pearl leotard (rx 0.272+
+    at this height), so the visible neckline is still the leotard
+    and dress — the collar is a structural layer, checked against
+    the head ellipsoid in L2 (see assemble_torso)."""
     return [make_tube("PearlCollar", (0, 0, 1.46), (0, 0, -1),
-                      [0.0, 0.06], [0.108, 0.108], 10,
+                      [0.0, 0.06], [0.23, 0.23], 10,
                       m["pearl"], caps=False)]
 
 
@@ -267,7 +277,7 @@ def build_tights(m):
     """Pearl tights: tube around both legs, z 0.64-0.10. Top ring
     (z 0.64) sits 0.02 above the skirt hem plane (z 0.62) inside the
     skirt; bottom ring meets the skate shell top (z 0.10), the shell
-    flares wider (outer 0.253 vs tights rx 0.220) and reads as the
+    flares wider (outer 0.253 vs tights rx 0.224) and reads as the
     skate showing below the tights."""
     return [make_elliptical_tube("PearlTights", TIGHTS_RINGS, 16,
                                  m["pearl"], caps=False)]
@@ -281,7 +291,7 @@ def build_skate(m, sx):
     blade box (0.014 x 0.25 x 0.02) landing z=0.0 + silver lace box
     on the shell front. Shell top (z 0.10) meets the tights hem
     plane; the shell flares wider than the tights (outer 0.253 vs
-    tights rx 0.220), so the skate reads as showing below the
+    tights rx 0.224), so the skate reads as showing below the
     tights."""
     shell = make_tube("PearlSkateShell", (sx * 0.13, 0, 0.10), (0, 0, -1),
                       [0.0, 0.06], [0.123, 0.123], 10,
@@ -305,11 +315,15 @@ def build_bun(m):
 
 
 def build_headband(m):
-    """Silver headband ring (z 1.68-1.64, r 0.216/0.214): 0.0066 proud
-    of the hair at z 1.64, bottom stays 0.115 above the eye line
-    (z 1.525) — 048 lesson, nothing may cross the eyes."""
+    """Silver headband ring (z 1.68-1.64, r 0.220/0.218): v2 (066
+    fix) — 0.0107 proud of the hair at z 1.64 (ideal ring gap);
+    the v1 0.216/0.214 ring left only 0.0024 to the faceted hair
+    mesh at the back — the hair ellipsoid centre is shifted
+    y +0.02, so its ideal back edge (0.2169) exceeded the ring.
+    Bottom stays 0.115 above the eye line (z 1.525) — 048 lesson,
+    nothing may cross the eyes."""
     return [make_tube("SilverHeadband", (0, 0, 1.68), (0, 0, -1),
-                      [0.0, 0.04], [0.216, 0.214], 24,
+                      [0.0, 0.04], [0.220, 0.218], 24,
                       m["silver"], caps=False)]
 
 
@@ -427,7 +441,22 @@ def assemble_torso(parts):
     ok &= check_relief("torso: silver belt buckle relief", 0.006,
                        lo=0.005, hi=0.030)
     ok &= check_gap("torso: pearl collar vs mannequin neck",
-                    0.108, 0.090)
+                    0.23, 0.090)
+    # Collar vs head ellipsoid (066 lesson — the v1 r 0.108 ring was
+    # entirely inside the head while L2 only checked the neck): the
+    # ring must sit outside the head (centre (0,0,1.50), radii
+    # (0.22, 0.198, 0.231)). Worst vertex is at z 1.46, 72/108 deg:
+    # q ~1.15 > 1. Vertex positions follow make_tube's frame for
+    # direction (0,0,-1): (-r sin a, -r cos a, z).
+    q_collar = min(
+        (0.23 * math.sin(a) / 0.22) ** 2
+        + (0.23 * math.cos(a) / 0.198) ** 2
+        + ((z - 1.50) / 0.231) ** 2
+        for z in (1.46, 1.40)
+        for a in (2.0 * math.pi * i / 10 for i in range(10)))
+    print("L2_CHECK torso: pearl collar vs head ellipsoid q_min=%.3f "
+          "(>1 = outside head)" % q_collar)
+    ok &= q_collar > 1.0
     print("L2_CHECK torso: pearl leotard under the ice dress bodice, "
           "5 ice crystals on the chest front, 8 pleat fins on the "
           "skirt, silver belt over the waist seam PASS")
@@ -478,7 +507,7 @@ def assemble_skates(parts):
     ok &= check_gap("skates: pearl skate shell vs foot wedge back corners",
                     0.123, 0.118)
     ok &= check_gap("skates: pearl skate shell vs pearl tights @z=0.10",
-                    0.253, 0.220)
+                    0.253, 0.224)
     ok &= check_gap("skates: pearl skate sole half-width vs foot wedge",
                     0.105, 0.095)
     ok &= check_gap("skates: pearl skate sole front vs foot wedge toe",
@@ -495,9 +524,12 @@ def assemble_head(parts):
             + parts["streak"] + parts["earrings"])
     ok = True
     # Headband vs hair cap (hair ellipsoid centre (0, 0.02, 1.57),
-    # radii (0.225, 0.21375, 0.18)): @z=1.64 hair rx 0.2073.
+    # radii (0.225, 0.21375, 0.18)): @z=1.64 hair rx 0.2073; the
+    # centre's y +0.02 shift pushes the ideal back edge to 0.2169,
+    # so the v1 0.214 ring left only 0.0024 to the faceted mesh
+    # (066 fix: ring 0.218, back edge ~0.0063 clear).
     ok &= check_gap("head: silver headband vs black hair cap @z=1.64",
-                    0.214, 0.2073)
+                    0.218, 0.2073)
     # Headband bottom (z 1.64) vs eye line (z 1.525): 0.115 clear.
     ok &= check_gap("head: silver headband bottom vs eye line",
                     1.64, 1.525, minimum=0.05)
@@ -580,7 +612,7 @@ def assemble_outfit(parts, mannequin):
                     interp_rings(TIGHTS_RINGS, 0.10)[0], 0.212)
     ok &= check_gap("L3 layer: silver headband vs black hair cap "
                     "@z=1.64",
-                    0.214, 0.2073)
+                    0.218, 0.2073)
     ok &= check_gap("L3 joint: ice sleeve vs mannequin arm",
                     0.125, 0.085)
     ok &= check_gap("L3 joint: pearl skate shell vs mannequin leg",

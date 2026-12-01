@@ -57,6 +57,35 @@ def draw_findings(s, out_img):
     crys_ok = all(pr[n]["ok"] for n in crys)
     crys_title = ("Ice crystals (s.4.4) - PASS 10/10" if crys_ok else
                   "Ice crystals FAIL (s.4.4)")
+    collar = s["head_eyes"]["collar"]
+    collar_ok = collar["ok"]
+    head_title = ("Head, eyes, collar — PASS (s.4.2)" if collar_ok else
+                  "Head, eyes, collar — COLLAR FAIL (s.4.2)")
+    head_lines = [
+        "Headband bottom z 1.64, %.3f m above eye top (req >= 0.05);"
+        % s["head_eyes"]["headband_bottom_vs_eye_top"],
+        "eyes at %.1f / %.1f deg, inside open wedge 240-300 deg."
+        % (s["head_eyes"]["eye_angles_deg"]["R"],
+           s["head_eyes"]["eye_angles_deg"]["L"]),
+        "Streak top z %.2f below headband bottom; bun q %.3f,"
+        % (s["head_eyes"]["streak_top_z"], s["head_eyes"]["bun_q"]),
+        "top z %.3f. Collar: %d/%d verts inside head (q %.4f-%.4f),"
+        % (s["head_eyes"]["bun_top_z"],
+           collar["verts_inside_head"],
+           collar["verts_total"],
+           collar["q_min"],
+           collar["q_max"]),
+    ]
+    if collar_ok:
+        head_lines += [
+            "all outside the head — wide r 0.23 ring clears it",
+            "(fix round 066).",
+        ]
+    else:
+        head_lines += [
+            "invisible from every angle — move down to z 1.34-1.28",
+            "or widen to r 0.23 (fix round 066).",
+        ]
     rows = [
         ("Topology", [
             "Faces: %d (limit 1500, design record 843)" % s["total_faces"],
@@ -124,26 +153,10 @@ def draw_findings(s, out_img):
             "ideal %.4f (design 0.019); streak 22/26, lift 0.0397."
             % s["earring_ideal_relief"],
         ]),
-        ("Head, eyes, collar — COLLAR FAIL (s.4.2)", [
-            "Headband bottom z 1.64, %.3f m above eye top (req >= 0.05);"
-            % s["head_eyes"]["headband_bottom_vs_eye_top"],
-            "eyes at %.1f / %.1f deg, inside open wedge 240-300 deg."
-            % (s["head_eyes"]["eye_angles_deg"]["R"],
-               s["head_eyes"]["eye_angles_deg"]["L"]),
-            "Streak top z %.2f below headband bottom; bun q %.3f,"
-            % (s["head_eyes"]["streak_top_z"], s["head_eyes"]["bun_q"]),
-            "top z %.3f. Collar: %d/%d verts inside head (q %.4f-%.4f),"
-            % (s["head_eyes"]["bun_top_z"],
-               s["head_eyes"]["collar"]["verts_inside_head"],
-               s["head_eyes"]["collar"]["verts_total"],
-               s["head_eyes"]["collar"]["q_min"],
-               s["head_eyes"]["collar"]["q_max"]),
-            "invisible from every angle — move down to z 1.34-1.28",
-            "or widen to r 0.23 (fix round 066).",
-        ]),
+        (head_title, head_lines),
         ("Skates & materials", [
             "Shell top z 0.10 flush with tights hem; shell outer",
-            "x %.4f > tights rx 0.220; foot 8/8 enclosed; blade"
+            "x %.4f > tights rx 0.224; foot 8/8 enclosed; blade"
             % s["skates"]["L"]["shell_outer_x"],
             "bottom z 0.0; blade back y 0.09, overhang 0.01 past heel.",
             "Materials 8/8 match: IceCrystal / Pearl / Silver / Gold /",
