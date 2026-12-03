@@ -1,0 +1,1389 @@
+{
+  "asset": "077-winter-flower-market",
+  "blend": "scenes/077-winter-flower-market/077-winter-flower-market.blend",
+  "parts": 49,
+  "families": {
+    "CreamTurtleneck": 64,
+    "CreamCollar": 10,
+    "PlumRedCoat": 75,
+    "GoldPlumBlossomH": 30,
+    "GoldPlumBlossomV": 30,
+    "PlumRedPleat": 80,
+    "NavyBelt": 16,
+    "GoldBeltBuckle": 6,
+    "PlumRedSleeve": 120,
+    "CreamCuff": 20,
+    "NavyThermalTrousers": 64,
+    "GoldSideStripe": 20,
+    "PlumRedBootShell": 60,
+    "PlumRedBootSole": 12,
+    "GoldBootBuckle": 12,
+    "PlumRedBeanieDome": 72,
+    "CreamBeanieBrim": 24,
+    "GoldBeaniePompom": 32,
+    "HairStreak": 32,
+    "GoldEarring": 36,
+    "NavyGlove": 24,
+    "GoldWintersweetStem": 24,
+    "GoldWintersweetBlossom1": 32,
+    "GoldWintersweetBlossom2": 32,
+    "GoldWintersweetBlossom3": 32,
+    "ForestWintersweetLeaf": 12
+  },
+  "total_faces": 971,
+  "total_verts": 1058,
+  "tris": 236,
+  "quads": 735,
+  "ngons": 0,
+  "ngons_expected": 0,
+  "ngons_ok": true,
+  "faces_expected": 971,
+  "faces_match": true,
+  "face_limit": 1500,
+  "faces_ok": true,
+  "duplicate_verts": 0,
+  "loose_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "boundary_edges_total": 244,
+  "boundary_edges_closed_solids": 0,
+  "inverted_normals": 0,
+  "inverted_normals_solids": 0,
+  "inverted_normals_flat_patches": 0,
+  "inverted_normals_ribbon_recalc": 0,
+  "topo_ok": true,
+  "uv_parts_with_layer": 24,
+  "uv_parts": [
+    "ForestWintersweetLeaf",
+    "ForestWintersweetLeaf.001",
+    "GoldBeaniePompom",
+    "GoldBeltBuckle",
+    "GoldBootBuckle",
+    "GoldBootBuckle.001",
+    "GoldEarring",
+    "GoldEarring.001",
+    "GoldPlumBlossomH",
+    "GoldPlumBlossomH.001",
+    "GoldPlumBlossomH.002",
+    "GoldPlumBlossomH.003",
+    "GoldPlumBlossomH.004",
+    "GoldPlumBlossomV",
+    "GoldPlumBlossomV.001",
+    "GoldPlumBlossomV.002",
+    "GoldPlumBlossomV.003",
+    "GoldPlumBlossomV.004",
+    "GoldWintersweetBlossom1",
+    "GoldWintersweetBlossom2",
+    "GoldWintersweetBlossom3",
+    "HairStreak",
+    "NavyGlove",
+    "PlumRedBeanieDome"
+  ],
+  "uv_out_of_bounds": 0,
+  "empty_material_slots": 0,
+  "mannequin_faces": 442,
+  "gaps": {
+    "turtleneck_vs_torso": {
+      "min": 0.0095,
+      "median": 0.0315,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "coat_vs_turtleneck": {
+      "min": 0.0151,
+      "median": 0.03,
+      "samples": 96,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "belt_vs_coat": {
+      "min": 0.0071,
+      "median": 0.0082,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "coat_vs_trousers": {
+      "min": 0.0199,
+      "median": 0.4805,
+      "samples": 96,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "trousers_vs_turtleneck": {
+      "min": 0.0057,
+      "median": 0.0072,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "trousers_vs_legL": {
+      "min": 0.0054,
+      "median": 0.0936,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "trousers_vs_legR": {
+      "min": 0.0054,
+      "median": 0.0936,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveL_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveR_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffL_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffR_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellL_vs_leg": {
+      "min": 0.041,
+      "median": 0.0494,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellR_vs_leg": {
+      "min": 0.041,
+      "median": 0.0494,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellL_vs_foot": {
+      "min": 0.015,
+      "median": 0.0295,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellR_vs_foot": {
+      "min": 0.015,
+      "median": 0.0295,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "brim_vs_hair": {
+      "min": 0.0204,
+      "median": 0.0511,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "dome_vs_hair": {
+      "min": 0.0388,
+      "median": 0.0495,
+      "samples": 25,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "gaps_ok": true,
+  "head_eyes": {
+    "eye_z": [
+      1.495,
+      1.555
+    ],
+    "eye_angles_deg": {
+      "L": 248.5,
+      "R": 291.5
+    },
+    "eye_angles_design": {
+      "R": 291.6,
+      "L": 248.4
+    },
+    "eyes_inside_open_wedge_240_300": true,
+    "brim_bottom_z": 1.58,
+    "brim_bottom_vs_eye_line": 0.055,
+    "brim_bottom_vs_eye_top": 0.025,
+    "brim_bottom_design": 1.58,
+    "eye_line_design": 1.525,
+    "eye_top_z": 1.555,
+    "streak_top_z": 1.49,
+    "streak_top_below_brim_bottom": true,
+    "dome_top_z": 1.788,
+    "dome_top_design": 1.7875,
+    "hair_top_z": 1.75,
+    "dome_covers_hair_top": true,
+    "pompom_bury": 0.0175,
+    "pompom_bury_design": 0.0175,
+    "pompom_top_z": 1.83,
+    "dome_vs_hair_min": 0.0388,
+    "brim_vs_hair_min": 0.0204,
+    "dome_ring_gap_at_1_66": 0.0545,
+    "dome_ring_gap_design": 0.0544,
+    "brim_ring_gap_at_1_58": 0.0273,
+    "brim_ring_gap_design": 0.0273,
+    "streak_q": 1.5929,
+    "streak_q_design": 1.593,
+    "earring_q": [
+      1.0351,
+      1.0351
+    ],
+    "earring_q_design": 1.035,
+    "collar": {
+      "verts_total": 20,
+      "verts_inside_head": 0,
+      "verts_outside_head": 20,
+      "q_min": 1.1474,
+      "q_max": 1.5368,
+      "vs_head_min": 0.0203,
+      "vs_neck_min": 0.1464,
+      "ok": true
+    },
+    "ok": true
+  },
+  "head_measured": {
+    "dome_top_z": 1.788,
+    "dome_bottom_z": 1.512,
+    "brim_top_z": 1.64,
+    "brim_bottom_z": 1.58,
+    "pompom_top_z": 1.83,
+    "pompom_bottom_z": 1.77,
+    "pompom_bury": 0.0175,
+    "dome_rx_at_1_66": 0.2493,
+    "hair_rx_at_1_66": 0.1949,
+    "ring_gap_at_1_66": 0.0545,
+    "brim_rx_at_1_58": 0.252,
+    "hair_rx_at_1_58": 0.2247,
+    "ring_gap_at_1_58": 0.0273,
+    "streak_q": 1.5929,
+    "earring_q": [
+      1.0351,
+      1.0351
+    ]
+  },
+  "attachments": {
+    "plum_GoldPlumBlossomH_vs_turtleneck": {
+      "min": 0.0007,
+      "median": 0.0127,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomV_vs_turtleneck": {
+      "min": 0.0007,
+      "median": 0.0099,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomH_001_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0116,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomV_001_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0118,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomH_002_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0116,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomV_002_vs_turtleneck": {
+      "min": 0.0002,
+      "median": 0.0118,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomH_003_vs_turtleneck": {
+      "min": 0.0004,
+      "median": 0.0123,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomV_003_vs_turtleneck": {
+      "min": 0.0003,
+      "median": 0.0099,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomH_004_vs_turtleneck": {
+      "min": 0.0004,
+      "median": 0.0122,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "plum_GoldPlumBlossomV_004_vs_turtleneck": {
+      "min": 0.0003,
+      "median": 0.0099,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "pleat_vs_coat": {
+      "min": 0.0082,
+      "median": 0.0302,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.001_vs_coat": {
+      "min": 0.0048,
+      "median": 0.0263,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.002_vs_coat": {
+      "min": 0.0068,
+      "median": 0.0288,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.003_vs_coat": {
+      "min": 0.0045,
+      "median": 0.0263,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.004_vs_coat": {
+      "min": 0.0082,
+      "median": 0.0302,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.005_vs_coat": {
+      "min": 0.0048,
+      "median": 0.0263,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.006_vs_coat": {
+      "min": 0.0068,
+      "median": 0.0288,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.007_vs_coat": {
+      "min": 0.0065,
+      "median": 0.0284,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "stripe_vs_trousers": {
+      "min": 0.0078,
+      "median": 0.0135,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "stripe.001_vs_trousers": {
+      "min": 0.0078,
+      "median": 0.0135,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "buckle_vs_belt": {
+      "min": 0.0027,
+      "median": 0.009,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "bootbuckle_vs_shell": {
+      "min": 0.0068,
+      "median": 0.0182,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "earring_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "bootbuckle.001_vs_shell": {
+      "min": 0.0068,
+      "median": 0.0182,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "earring.001_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "streak_vs_hair": {
+      "min": 0.0269,
+      "median": 0.0646,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.05
+    },
+    "glove_vs_handL": {
+      "min": 0.0006,
+      "median": 0.0211,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "sleeveL_vs_coat": {
+      "min": 0.0047,
+      "median": 0.1041,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "sleeveR_vs_coat": {
+      "min": 0.0047,
+      "median": 0.1041,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "trousers_vs_shellL": {
+      "min": 0.0,
+      "median": 0.2609,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "trousers_vs_shellR": {
+      "min": 0.0,
+      "median": 0.2609,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "collar_vs_neck": {
+      "min": 0.1464,
+      "median": 0.1656,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "collar_vs_head": {
+      "min": 0.0203,
+      "median": 0.0326,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "blossom_GoldWintersweetBlossom1_vs_stem": {
+      "min": 0.0005,
+      "median": 0.0052,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom2_vs_stem": {
+      "min": 0.0005,
+      "median": 0.0052,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom3_vs_stem": {
+      "min": 0.0005,
+      "median": 0.0052,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "leaf_ForestWintersweetLeaf_vs_stem": {
+      "min": 0.0011,
+      "median": 0.0164,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "leaf_ForestWintersweetLeaf_001_vs_stem": {
+      "min": 0.0011,
+      "median": 0.0164,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "stem_vs_sleeveR": {
+      "min": 0.0089,
+      "median": 0.3375,
+      "samples": 18,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "stem_vs_cuffR": {
+      "min": 0.0815,
+      "median": 0.3278,
+      "samples": 18,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "blossom_GoldWintersweetBlossom1_vs_sleeveR": {
+      "min": 0.111,
+      "median": 0.1269,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom1_vs_cuffR": {
+      "min": 0.1246,
+      "median": 0.1384,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom2_vs_sleeveR": {
+      "min": 0.1787,
+      "median": 0.1945,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom2_vs_cuffR": {
+      "min": 0.1791,
+      "median": 0.1936,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom3_vs_sleeveR": {
+      "min": 0.2463,
+      "median": 0.2622,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "blossom_GoldWintersweetBlossom3_vs_cuffR": {
+      "min": 0.2401,
+      "median": 0.2561,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "leaf_ForestWintersweetLeaf_vs_sleeveR": {
+      "min": 0.1541,
+      "median": 0.1659,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "leaf_ForestWintersweetLeaf_001_vs_sleeveR": {
+      "min": 0.219,
+      "median": 0.2308,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": false,
+      "attached": false,
+      "attach_limit": 0.01
+    },
+    "soleL_vs_foot": {
+      "min": 0.0141,
+      "median": 0.018,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.05
+    },
+    "soleR_vs_foot": {
+      "min": 0.0141,
+      "median": 0.018,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.05
+    },
+    "pompom_vs_dome": {
+      "min": 0.0053,
+      "median": 0.017,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "brim_vs_dome": {
+      "min": 0.0068,
+      "median": 0.0322,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    }
+  },
+  "protrusions": {
+    "GoldPlumBlossomH": {
+      "lift": 0.013,
+      "analytic": 0.0111,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0007,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomV": {
+      "lift": 0.0112,
+      "analytic": 0.0107,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0007,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomH.001": {
+      "lift": 0.0135,
+      "analytic": 0.0114,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomV.001": {
+      "lift": 0.0133,
+      "analytic": 0.011,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomH.002": {
+      "lift": 0.0135,
+      "analytic": 0.0114,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomV.002": {
+      "lift": 0.0133,
+      "analytic": 0.011,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0002,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomH.003": {
+      "lift": 0.0136,
+      "analytic": 0.011,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0004,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomV.003": {
+      "lift": 0.0122,
+      "analytic": 0.0108,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomH.004": {
+      "lift": 0.0136,
+      "analytic": 0.011,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0004,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "GoldPlumBlossomV.004": {
+      "lift": 0.0122,
+      "analytic": 0.0108,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_turtleneck_min": 0.0003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.02
+    },
+    "PlumRedPleat": {
+      "lift": 0.0304,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.001": {
+      "lift": 0.0263,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.002": {
+      "lift": 0.0289,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.003": {
+      "lift": 0.0263,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.004": {
+      "lift": 0.0304,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.005": {
+      "lift": 0.0263,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.006": {
+      "lift": 0.0289,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "PlumRedPleat.007": {
+      "lift": 0.0286,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "PlumRedCoat (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "GoldSideStripe": {
+      "lift": 0.0135,
+      "analytic": 0.0109,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "NavyThermalTrousers (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.015
+    },
+    "GoldSideStripe.001": {
+      "lift": 0.0135,
+      "analytic": 0.0109,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "NavyThermalTrousers (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.015
+    },
+    "GoldBeltBuckle": {
+      "lift": 0.0093,
+      "ok": true,
+      "host": "NavyBelt",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldBootBuckle": {
+      "lift": 0.0182,
+      "ok": true,
+      "host": "PlumRedBootShell",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldBootBuckle.001": {
+      "lift": 0.0182,
+      "ok": true,
+      "host": "PlumRedBootShell.001",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldEarring": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "GoldEarring.001": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "HairStreak": {
+      "lift": 0.0397,
+      "raw_lift": 0.0952,
+      "visible_verts": 22,
+      "total_verts": 26,
+      "ok": true,
+      "host": "Mannequin_Hair/Mannequin_Head (visible part only)",
+      "lo": 0.005,
+      "hi": 0.045
+    }
+  },
+  "protrusions_ok": true,
+  "plum_vs_turtleneck": {
+    "GoldPlumBlossomH": 0.0007,
+    "GoldPlumBlossomV": 0.0007,
+    "GoldPlumBlossomH.001": 0.0002,
+    "GoldPlumBlossomV.001": 0.0002,
+    "GoldPlumBlossomH.002": 0.0002,
+    "GoldPlumBlossomV.002": 0.0002,
+    "GoldPlumBlossomH.003": 0.0004,
+    "GoldPlumBlossomV.003": 0.0003,
+    "GoldPlumBlossomH.004": 0.0004,
+    "GoldPlumBlossomV.004": 0.0003
+  },
+  "earring_ideal_relief": 0.0161,
+  "glove": {
+    "hand_verts_total": 20,
+    "inside_glove": 13,
+    "covered_by_sleeve": 7,
+    "uncovered": 0,
+    "uncovered_points": [],
+    "glove_vs_hand_min": 0.0006,
+    "ok": true
+  },
+  "handheld_branch": {
+    "branch": {
+      "wrist_measured": [
+        0.4063,
+        0.0,
+        0.6753
+      ],
+      "wrist_design": [
+        0.4063,
+        0.0,
+        0.6753
+      ],
+      "wrist_error": 0.0,
+      "pass_point": [
+        0.4063,
+        0.0,
+        0.6253
+      ],
+      "axis_measured": [
+        0.08,
+        -0.25,
+        -0.9649
+      ],
+      "axis_design": [
+        0.08,
+        -0.25,
+        -0.9649
+      ],
+      "axis_angle_deg": 0.0,
+      "body_t_range": [
+        -0.04,
+        0.3
+      ],
+      "body_t_design": [
+        -0.04,
+        0.3
+      ],
+      "top_radius_measured": 0.008,
+      "top_radius_design": 0.008,
+      "bottom_radius_measured": 0.008,
+      "bottom_radius_design": 0.008,
+      "q_min": 0.0294,
+      "q_min_design": 0.0294,
+      "palm_interval": [
+        -0.1165,
+        0.0185
+      ],
+      "palm_length": 0.135,
+      "palm_length_design": 0.135,
+      "overlap": 0.0585,
+      "overlap_design": 0.0585,
+      "top_margin": 0.0108,
+      "top_margin_design": 0.0108,
+      "top_radial": 0.0191,
+      "bottom_radial": 0.0865,
+      "cuff_bore_limit": 0.105,
+      "tip_point": [
+        0.4031,
+        0.01,
+        0.6639
+      ],
+      "tip_q_vs_coat": 1.9424,
+      "tip_q_design": 1.942,
+      "far_end_point": [
+        0.4303,
+        -0.075,
+        0.3358
+      ],
+      "far_end_q_vs_coat": 2.2467,
+      "stem_plane_radial": 0.0135,
+      "stem_plane_radial_design": 0.0135,
+      "stem_plane_radial_limit": 0.09,
+      "first_ball_centre": [
+        0.4127,
+        -0.02,
+        0.5481
+      ],
+      "first_ball_hand_clear": 0.0279,
+      "first_ball_hand_design": 0.0279,
+      "first_ball_plane_clear": 0.1109,
+      "first_ball_plane_design": 0.1109,
+      "ball_plane_clears": [
+        0.1109,
+        0.1785,
+        0.2462
+      ],
+      "leaf_plane_clears": [
+        0.1457,
+        0.2134
+      ],
+      "leaf_plane_design": [
+        0.1457,
+        0.2134
+      ],
+      "leaf_plane_clears_mesh": [
+        0.1471,
+        0.212
+      ],
+      "body_samples_inside": "33/82",
+      "body_deepest_embed": 0.0156,
+      "body_vs_sleeve_min": 0.0089,
+      "body_vs_cuff_min": 0.0815,
+      "blossom_vs_sleeve_min": [
+        0.111,
+        0.1787,
+        0.2463
+      ],
+      "blossom_vs_cuff_min": [
+        0.1246,
+        0.1791,
+        0.2401
+      ],
+      "ok": true
+    },
+    "ok": true
+  },
+  "boots": {
+    "L": {
+      "shell_top_z": 0.1,
+      "trousers_hem_z": 0.1,
+      "hem_flush": true,
+      "shell_outer_x": 0.247,
+      "trousers_rx_at_0_10": 0.22,
+      "shell_wider_than_trousers": true,
+      "shell_vs_foot_min": 0.015,
+      "shell_vs_foot_analytic": 0.005,
+      "foot_verts_enclosed": "8/8",
+      "foot_unenclosed_points": [],
+      "sole_vs_foot_min": 0.0141,
+      "sole_bottom_z": 0.0,
+      "sole_top_z": 0.06,
+      "buckle_lift": 0.0182,
+      "ok": true
+    },
+    "R": {
+      "shell_top_z": 0.1,
+      "trousers_hem_z": 0.1,
+      "hem_flush": true,
+      "shell_outer_x": 0.247,
+      "trousers_rx_at_0_10": 0.22,
+      "shell_wider_than_trousers": true,
+      "shell_vs_foot_min": 0.015,
+      "shell_vs_foot_analytic": 0.005,
+      "foot_verts_enclosed": "8/8",
+      "foot_unenclosed_points": [],
+      "sole_vs_foot_min": 0.0141,
+      "sole_bottom_z": 0.0,
+      "sole_top_z": 0.06,
+      "buckle_lift": 0.0182,
+      "ok": true
+    }
+  },
+  "tris_expected": 236,
+  "tris_match": true,
+  "quads_expected": 735,
+  "quads_match": true,
+  "plum_positions": {
+    "GoldPlumBlossomH": {
+      "centre": [
+        0.0,
+        -0.1532,
+        1.32
+      ],
+      "angle_deg": 270.0,
+      "design_angle_deg": 270,
+      "design_z": 1.32,
+      "anchor_z": 1.32,
+      "ok": true
+    },
+    "GoldPlumBlossomH.001": {
+      "centre": [
+        -0.0378,
+        -0.1456,
+        1.05
+      ],
+      "angle_deg": 262.2,
+      "design_angle_deg": 262,
+      "design_z": 1.05,
+      "anchor_z": 1.05,
+      "ok": true
+    },
+    "GoldPlumBlossomH.002": {
+      "centre": [
+        0.0378,
+        -0.1456,
+        1.05
+      ],
+      "angle_deg": 277.8,
+      "design_angle_deg": 278,
+      "design_z": 1.05,
+      "anchor_z": 1.05,
+      "ok": true
+    },
+    "GoldPlumBlossomH.003": {
+      "centre": [
+        -0.0954,
+        -0.1415,
+        1.2
+      ],
+      "angle_deg": 250.4,
+      "design_angle_deg": 250,
+      "design_z": 1.2,
+      "anchor_z": 1.2,
+      "ok": true
+    },
+    "GoldPlumBlossomH.004": {
+      "centre": [
+        0.0954,
+        -0.1415,
+        1.2
+      ],
+      "angle_deg": 289.6,
+      "design_angle_deg": 290,
+      "design_z": 1.2,
+      "anchor_z": 1.2,
+      "ok": true
+    }
+  },
+  "plum_positions_ok": true,
+  "floating_bad": [],
+  "floating_ok": true,
+  "garment_bbox": {
+    "x": [
+      -0.507,
+      0.507
+    ],
+    "y": [
+      -0.254,
+      0.254
+    ],
+    "z": [
+      0.0,
+      1.83
+    ],
+    "height": 1.83,
+    "width": 1.013
+  },
+  "sole_min_z": 0.0,
+  "ground_ok": true,
+  "foot_min_z": 0.0,
+  "fail_items": [],
+  "top_z": 1.83,
+  "top_object": "GoldBeaniePompom",
+  "frame_fraction": 0.637,
+  "frame_ok": true,
+  "frame_fraction_design": 0.7,
+  "materials": {
+    "rows": [
+      {
+        "name": "PlumRed",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.381,
+          0.024,
+          0.024
+        ],
+        "ok": true
+      },
+      {
+        "name": "CreamWhite",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.913,
+          0.847,
+          0.687
+        ],
+        "ok": true
+      },
+      {
+        "name": "Navy",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.014,
+          0.023,
+          0.058
+        ],
+        "ok": true
+      },
+      {
+        "name": "Gold",
+        "found": true,
+        "metallic": 0.6,
+        "roughness": 0.35,
+        "base_color": [
+          0.584,
+          0.361,
+          0.02
+        ],
+        "ok": true
+      },
+      {
+        "name": "ForestGreen",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.013,
+          0.074,
+          0.027
+        ],
+        "ok": true
+      },
+      {
+        "name": "BlueStreak",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.212,
+          0.479,
+          0.807
+        ],
+        "ok": true
+      },
+      {
+        "name": "Hair_Black",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.011,
+          0.011,
+          0.015
+        ],
+        "ok": true
+      },
+      {
+        "name": "Skin",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.694,
+          0.381,
+          0.209
+        ],
+        "ok": true
+      },
+      {
+        "name": "Eye_Dark",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "warnings": [
+    "collar_vs_neck: 附件离宿主 0.1464 米（> 0.05），可能漂浮；检查该附件是否靠挂绳/绑带连接，否则下次贴近宿主。",
+    "gold_plum_blossoms: 金梅花纹×5 是 032 交叉盒做法（每朵横盒 + 竖盒，金，按 SWEATER_RINGS 摆位：盒心离内层面 0.004、内面埋进内层 0.002、外露面 0.010，透过长款大衣开襟看是奶油白底金十字）：实测外露面网格 0.0112-0.0136 米、理想锥面解析值 0.0107-0.0114 米（要求解析值 0.005-0.020、网格值与解析值之差 ≤ 0.0095，差值是 16 段高领毛衣筒的刻面矢高）、离奶油白内层最近 0.0002-0.0007 米（盒底半埋进内层、已附着，要求 ≤ 0.005）；金梅花纹位置 GoldPlumBlossomH 270.0°/z 1.32、GoldPlumBlossomH.001 262.2°/z 1.05、GoldPlumBlossomH.002 277.8°/z 1.05、GoldPlumBlossomH.003 250.4°/z 1.20、GoldPlumBlossomH.004 289.6°/z 1.20。梅花纹在 1024 效果图上读作金色十字，与 077 设计一致；本单不判形状，只核浮雕与位置。",
+    "beanie_brim_pompom: 梅红毛线帽（圆顶球 r 0.25、中心 z 1.65、顶 z 1.788 米）盖住发顶（发顶 1.75 米）：圆顶顶 z 1.788 米盖住发顶：通过；圆顶 z 1.66 处环间隙 0.0545 米（设计 0.0544），z ≥ 1.66 可见部分离发面网格最小 0.0388 米（要求 ≥0.005）；奶油白帽边 z 1.64-1.58 离发面最小 0.0204 米，z 1.58 处环间隙 0.0273 米（设计 0.0273）；帽边底 z 1.580 米，在眼线之上 0.055 米（要求 ≥ 0.05，048 毛领挡眼教训）、在眼顶之上 0.025 米，不遮眼；双眼 z 1.495-1.555 米、角度 291.5° / 248.5°，在开襟楔内，双眼正面可辨；金绒球底 z 1.770 米埋进圆顶 0.0175 米（设计 0.0175，要求 > 0）；蓝挑染顶 z 1.490 米在帽边底之下，不顶帽边；挑染中心离发椭球 q 1.5929（设计 1.593，>1 即在发外）；金耳钉中心离头球 q 1.0351 / 1.0351（设计 1.035，>1 即在头外）。",
+    "branch_held_in_palm: 腊梅枝（第二十二种手持物，054 卷轴握持几何、金枝管 r 0.008、t -0.04–+0.30，中心线穿掌心椭球）：枝中线穿掌心椭球 q 最小 0.0294（设计 0.0294，q<1 即穿掌心）、掌内段 0.1350 米（设计 0.1350）、枝身与掌内区间重叠 0.0585 米（设计 0.0585，要求 > 0.05，051 规则）；枝顶端离袖筒端盖平面余量 0.0108 米（设计 0.0108，要求 > 0，051 规则）；枝顶沿径向 0.0191 米、枝底沿径向 0.0865 米（均须 < 0.105 袖筒壁）；枝底端 (0.4031, 0.0100, 0.6639) 离大衣面椭圆归一化值 1.9424（设计 1.942，>1 即在大衣面外）、枝远端离大衣面 q 2.2467（>1，在大衣面外）；枝穿袖筒端盖平面径向 0.0135 米（设计 0.0135，要求 < 0.09）；首球离手球面 0.0279 米（设计 0.0279，要求 > 0）、离袖筒端盖平面 0.1109 米（设计 0.1109，要求 > 0）；三球离袖筒端盖平面 0.1109 / 0.1785 / 0.2462 米；叶离袖筒端盖平面 0.1457 / 0.2134 米（设计 0.1457 / 0.2134，要求 > 0，网格值 0.1471 / 0.2120 米）；枝身实测轴与设计方向夹角 0.000°（要求 ≤ 3°）；枝身体采样 33/82 个在手掌椭球内，最深嵌入 0.0156 米（要求 ≥ 0.005）；枝身离长袖 0.0089 米、离袖口 0.0815 米（要求离长袖 > 0、无穿透；腊梅枝挂在袖口之下、由手掌握住，不靠袖口承托）；梅花球离长袖 0.1110 / 0.1787 / 0.2463 米、离袖口 0.1246 / 0.1791 / 0.2401 米（要求 > 0）；右手腕实测 (0.4063, 0.0000, 0.6753)，与设计值误差 0.0000 米（要求 ≤ 0.002）；枝身实测 t 范围 (-0.0400, 0.3000) 米（设计 -0.04–+0.30）、顶半径 0.0080 米（设计 0.008）、底半径 0.0080 米（设计 0.008）。细枝没有盒体顶角可判——握持按实测枝身轴线二次方程法，与 061-070 斜杆同源。",
+    "branch_measure_notes: 腊梅枝量法说明（2 项）：① 枝管沿半径按枝管环顶点量，不含枝顶/枝底盖中心顶点——带盖管的盖中心顶点落在轴线上（径向 0），把它算进环半径均值会把半径 0.008 量成 0.0071（073 靴筒盖中心顶点同款教训）；修正后顶半径 0.0080 米、底半径 0.0080 米，与设计 0.008 一致。② 枝身离长袖最近 0.0089 米（枝顶端贴近袖筒壁，枝顶端只比袖筒端盖平面高 0.0108 米）：正间隙、无穿透、无视觉缺陷，不作不通过项。③ 枝底端 q 按 build_077 L2 的定义核（枝顶端 t=-0.04 端中心 vs 大衣面，设计 1.942）；枝远端 t=+0.30 垂到大衣下摆之下，q 2.2467 同样 >1，在大衣面外。",
+    "boots_fit: 梅红雪地靴（靴筒 r 0.123 + 靴底楔 + 金靴扣）：靴筒顶 z 0.100 米与保暖裤底沿 z 0.100 米齐平（要求 |Δ| ≤ 0.002），靴筒外沿 x 0.2470 米比保暖裤 rx 0.2200 米宽，读作靴筒从保暖裤下翻出；靴筒 vs 脚楔后角网格最小 0.0150 / 0.0150 米（设计 0.005，解析值 0.0050 米——后角离靴轴 0.118、靴筒 r 0.123）；脚掌顶点左 8/8、右 8/8 个包进靴底楔/靴筒内；靴扣外露 0.0182 / 0.0182 米（设计 0.011）；靴底 z 0.0000 / 0.0000 米落地（要求 |z| ≤ 0.005）。",
+    "bootshell_wall_gap: 梅红雪地靴靴筒 vs 腿的层间隙按筒壁顶点量 0.0410 / 0.0410 米（见第 4.1 节）：靴筒底盖中心顶点落在腿管内（z 0.04，在腿管底盖盘面之上 0.02 米，make_tube 默认带盖；底盖藏进靴底楔内、不可见），不计入层间隙——全顶点量会把底盖误判为 0.02 间隙。",
+    "pleat_relief_sagitta: 梅红长款大衣下摆褶裥片×8 外沿设计浮雕 0.026 米，是按光滑大衣锥（环插值）算的；大衣面是 16 段刻面筒，网格实测凸起含刻面矢高（大衣下摆 rx 0.31 处最大 0.0060）：网格实测 0.0263-0.0304 米、理想锥面解析值 0.0260-0.0261 米，差 ≤ 0.0095 米。判定按理想锥面解析值（要求 0.020-0.032，网格值与解析值之差 ≤ 0.0095），八片全过；褶裥几何与设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 枫叶帽针同款量法修正）。",
+    "stripe_relief: 金裤侧条×2 外沿设计浮雕 0.010 米（内沿 0.004）：网格实测 0.0135 / 0.0135 米、理想锥面解析值 0.0109 / 0.0109 米（要求解析值 0.005-0.015，网格值与解析值之差 ≤ 0.0095，差值是保暖裤 16 段刻面筒的刻面矢高）；侧条几何与设计一致，不是漂浮（062 同款量法）。",
+    "buckle_bootbuckle_earring_streak: 金腰扣半埋在藏青腰带前中线：外露 0.0093 米（设计 0.0065，网格值含 16 段腰带筒的刻面矢高）；金靴扣外露 0.0182 / 0.0182 米（设计 0.011）；蓝挑染在 042 验证位置 (0.11, -0.175, 1.44)：可见顶点 22/26 个、凸起 0.0397 米（要求可见 > 0、凸起 0.005-0.045，设计可见 22/26、凸起 0.0397）；金耳钉外露理想椭球值 0.0161 米（设计 0.019，网格值 0.0303 / 0.0303 米含粗球面片内收）。036/040 挑染埋进头球的教训不再重演。",
+    "sleeve_through_coat_shoulder: 梅红长袖从梅红长款大衣肩部穿出（032 的做法：袖筒起点沿臂轴上抬 0.12）：袖面与大衣面在肩部相交（袖顶点离大衣面最小 0.0047 / 0.0047 米），属缝合构造、不是穿帮；袖筒 caps=True，筒口不透手臂顶盖。",
+    "normals_fixed_at_build: 实体倒置法线 0（build_077 建模时即对全部部件跑 fix_normals；047 的教训：046 初版检出开衫 30/30 面朝内、鞋楔每只 2/6 面朝内，077 不再重演）。"
+  ],
+  "overall_pass": true
+}
