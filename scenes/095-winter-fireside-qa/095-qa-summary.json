@@ -1,0 +1,1518 @@
+{
+  "asset": "094-winter-fireside",
+  "blend": "scenes/094-winter-fireside/094-winter-fireside.blend",
+  "parts": 57,
+  "families": {
+    "CreamTurtleneck": 64,
+    "CreamCollar": 10,
+    "TerracottaJacket": 75,
+    "GoldFlameCone": 25,
+    "GoldFlameBall": 90,
+    "GoldFlameTongue": 60,
+    "TerracottaPleat": 80,
+    "NavyBelt": 16,
+    "GoldBeltBuckle": 6,
+    "TerracottaSleeve": 120,
+    "CreamCuff": 20,
+    "NavyThermalTrousers": 64,
+    "GoldSideStripe": 20,
+    "TerracottaBootShell": 60,
+    "TerracottaBootSole": 12,
+    "GoldBootBuckle": 12,
+    "TerracottaBeanieDome": 72,
+    "CreamBeanieBrim": 24,
+    "GoldBeaniePompom": 32,
+    "HairStreak": 32,
+    "GoldEarring": 36,
+    "NavyGlove": 24,
+    "SteelForkRod": 30,
+    "MarshmallowBallBig": 32,
+    "MarshmallowBallSmall": 18,
+    "GoldForkTip": 5
+  },
+  "total_faces": 1039,
+  "total_verts": 1108,
+  "tris": 304,
+  "quads": 735,
+  "ngons": 0,
+  "ngons_expected": 0,
+  "ngons_ok": true,
+  "faces_expected": 1039,
+  "faces_match": true,
+  "face_limit": 1500,
+  "faces_ok": true,
+  "duplicate_verts": 0,
+  "loose_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "boundary_edges_total": 244,
+  "boundary_edges_closed_solids": 0,
+  "inverted_normals": 0,
+  "inverted_normals_solids": 0,
+  "inverted_normals_flat_patches": 0,
+  "inverted_normals_ribbon_recalc": 0,
+  "topo_ok": true,
+  "uv_parts_with_layer": 16,
+  "uv_parts": [
+    "GoldBeaniePompom",
+    "GoldBeltBuckle",
+    "GoldBootBuckle",
+    "GoldBootBuckle.001",
+    "GoldEarring",
+    "GoldEarring.001",
+    "GoldFlameBall",
+    "GoldFlameBall.001",
+    "GoldFlameBall.002",
+    "GoldFlameBall.003",
+    "GoldFlameBall.004",
+    "HairStreak",
+    "MarshmallowBallBig",
+    "MarshmallowBallSmall",
+    "NavyGlove",
+    "TerracottaBeanieDome"
+  ],
+  "uv_out_of_bounds": 0,
+  "empty_material_slots": 0,
+  "mannequin_faces": 442,
+  "gaps": {
+    "fleece_vs_torso": {
+      "min": 0.0095,
+      "median": 0.0315,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "coat_vs_fleece": {
+      "min": 0.0151,
+      "median": 0.03,
+      "samples": 96,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "belt_vs_coat": {
+      "min": 0.0071,
+      "median": 0.0082,
+      "samples": 32,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "coat_vs_trousers": {
+      "min": 0.0199,
+      "median": 0.4805,
+      "samples": 96,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "trousers_vs_fleece": {
+      "min": 0.0057,
+      "median": 0.0072,
+      "samples": 16,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "trousers_vs_legL": {
+      "min": 0.0054,
+      "median": 0.0936,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "trousers_vs_legR": {
+      "min": 0.0054,
+      "median": 0.0936,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveL_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "sleeveR_vs_arm": {
+      "min": 0.027,
+      "median": 0.0396,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffL_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "cuffR_vs_sleeve": {
+      "min": 0.0064,
+      "median": 0.0135,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellL_vs_leg": {
+      "min": 0.041,
+      "median": 0.0494,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellR_vs_leg": {
+      "min": 0.041,
+      "median": 0.0494,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellL_vs_foot": {
+      "min": 0.015,
+      "median": 0.0295,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "bootshellR_vs_foot": {
+      "min": 0.015,
+      "median": 0.0295,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "brim_vs_hair": {
+      "min": 0.0204,
+      "median": 0.0511,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true
+    },
+    "dome_vs_hair": {
+      "min": 0.0388,
+      "median": 0.0495,
+      "samples": 25,
+      "minimum": 0.005,
+      "ok": true
+    }
+  },
+  "gaps_ok": true,
+  "head_eyes": {
+    "eye_z": [
+      1.495,
+      1.555
+    ],
+    "eye_angles_deg": {
+      "L": 248.5,
+      "R": 291.5
+    },
+    "eye_angles_design": {
+      "R": 291.6,
+      "L": 248.4
+    },
+    "eyes_inside_open_wedge_240_300": true,
+    "brim_bottom_z": 1.58,
+    "brim_bottom_vs_eye_line": 0.055,
+    "brim_bottom_vs_eye_top": 0.025,
+    "brim_bottom_design": 1.58,
+    "eye_line_design": 1.525,
+    "eye_top_z": 1.555,
+    "streak_top_z": 1.49,
+    "streak_top_below_brim_bottom": true,
+    "dome_top_z": 1.788,
+    "dome_top_design": 1.7875,
+    "hair_top_z": 1.75,
+    "dome_covers_hair_top": true,
+    "pompom_bury": 0.0175,
+    "pompom_bury_design": 0.0175,
+    "pompom_top_z": 1.83,
+    "dome_vs_hair_min": 0.0388,
+    "brim_vs_hair_min": 0.0204,
+    "dome_ring_gap_at_1_66": 0.0545,
+    "dome_ring_gap_design": 0.0544,
+    "brim_ring_gap_at_1_58": 0.0273,
+    "brim_ring_gap_design": 0.0273,
+    "streak_q": 1.5929,
+    "streak_q_design": 1.593,
+    "earring_q": [
+      1.0351,
+      1.0351
+    ],
+    "earring_q_design": 1.035,
+    "collar": {
+      "verts_total": 20,
+      "verts_inside_head": 0,
+      "verts_outside_head": 20,
+      "q_min": 1.1474,
+      "q_max": 1.5368,
+      "vs_head_min": 0.0203,
+      "vs_neck_min": 0.1464,
+      "ok": true
+    },
+    "ok": true
+  },
+  "head_measured": {
+    "dome_top_z": 1.788,
+    "dome_bottom_z": 1.512,
+    "brim_top_z": 1.64,
+    "brim_bottom_z": 1.58,
+    "pompom_top_z": 1.83,
+    "pompom_bottom_z": 1.77,
+    "pompom_bury": 0.0175,
+    "dome_rx_at_1_66": 0.2493,
+    "hair_rx_at_1_66": 0.1949,
+    "ring_gap_at_1_66": 0.0545,
+    "brim_rx_at_1_58": 0.252,
+    "hair_rx_at_1_58": 0.2247,
+    "ring_gap_at_1_58": 0.0273,
+    "streak_q": 1.5929,
+    "earring_q": [
+      1.0351,
+      1.0351
+    ]
+  },
+  "attachments": {
+    "flame_GoldFlameCone_vs_fleece": {
+      "min": 0.0026,
+      "median": 0.003,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameBall_vs_fleece": {
+      "min": 0.001,
+      "median": 0.0082,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_vs_fleece": {
+      "min": 0.0046,
+      "median": 0.0106,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_001_vs_fleece": {
+      "min": 0.0046,
+      "median": 0.0106,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameCone_001_vs_fleece": {
+      "min": 0.0042,
+      "median": 0.0046,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameBall_001_vs_fleece": {
+      "min": 0.0036,
+      "median": 0.0107,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_002_vs_fleece": {
+      "min": 0.0067,
+      "median": 0.0127,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_003_vs_fleece": {
+      "min": 0.006,
+      "median": 0.012,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameCone_002_vs_fleece": {
+      "min": 0.0042,
+      "median": 0.0046,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameBall_002_vs_fleece": {
+      "min": 0.0036,
+      "median": 0.0107,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_004_vs_fleece": {
+      "min": 0.0059,
+      "median": 0.0119,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_005_vs_fleece": {
+      "min": 0.0067,
+      "median": 0.0127,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameCone_003_vs_fleece": {
+      "min": 0.0023,
+      "median": 0.0036,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameBall_003_vs_fleece": {
+      "min": 0.0021,
+      "median": 0.0093,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_006_vs_fleece": {
+      "min": 0.0042,
+      "median": 0.0101,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_007_vs_fleece": {
+      "min": 0.0056,
+      "median": 0.0116,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameCone_004_vs_fleece": {
+      "min": 0.0023,
+      "median": 0.0036,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameBall_004_vs_fleece": {
+      "min": 0.0021,
+      "median": 0.0093,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_008_vs_fleece": {
+      "min": 0.0056,
+      "median": 0.0116,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "flame_GoldFlameTongue_009_vs_fleece": {
+      "min": 0.0042,
+      "median": 0.0101,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "pleat_vs_coat": {
+      "min": 0.0082,
+      "median": 0.0302,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.001_vs_coat": {
+      "min": 0.0048,
+      "median": 0.0263,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.002_vs_coat": {
+      "min": 0.0068,
+      "median": 0.0288,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.003_vs_coat": {
+      "min": 0.0045,
+      "median": 0.0263,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.004_vs_coat": {
+      "min": 0.0082,
+      "median": 0.0302,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.005_vs_coat": {
+      "min": 0.0048,
+      "median": 0.0263,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.006_vs_coat": {
+      "min": 0.0068,
+      "median": 0.0288,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "pleat.007_vs_coat": {
+      "min": 0.0065,
+      "median": 0.0284,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "stripe_vs_trousers": {
+      "min": 0.0078,
+      "median": 0.0135,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "stripe.001_vs_trousers": {
+      "min": 0.0078,
+      "median": 0.0135,
+      "samples": 12,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "buckle_vs_belt": {
+      "min": 0.0027,
+      "median": 0.009,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "bootbuckle_vs_shell": {
+      "min": 0.0068,
+      "median": 0.0182,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "earring_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "bootbuckle.001_vs_shell": {
+      "min": 0.0068,
+      "median": 0.0182,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "earring.001_vs_head": {
+      "min": 0.0055,
+      "median": 0.0192,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "streak_vs_hair": {
+      "min": 0.0269,
+      "median": 0.0646,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.05
+    },
+    "glove_vs_handL": {
+      "min": 0.0006,
+      "median": 0.0211,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.005
+    },
+    "sleeveL_vs_coat": {
+      "min": 0.0047,
+      "median": 0.1041,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "sleeveR_vs_coat": {
+      "min": 0.0047,
+      "median": 0.1041,
+      "samples": 52,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "trousers_vs_shellL": {
+      "min": 0.0,
+      "median": 0.2609,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "trousers_vs_shellR": {
+      "min": 0.0,
+      "median": 0.2609,
+      "samples": 80,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "collar_vs_neck": {
+      "min": 0.1464,
+      "median": 0.1656,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "collar_vs_head": {
+      "min": 0.0203,
+      "median": 0.0326,
+      "samples": 20,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "SteelForkRod_vs_sleeveR": {
+      "min": 0.0079,
+      "median": 0.2592,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "SteelForkRod_vs_cuffR": {
+      "min": 0.0778,
+      "median": 0.2511,
+      "samples": 22,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "MarshmallowBallBig_vs_sleeveR": {
+      "min": 0.283,
+      "median": 0.3009,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "MarshmallowBallBig_vs_cuffR": {
+      "min": 0.2749,
+      "median": 0.2936,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "MarshmallowBallSmall_vs_sleeveR": {
+      "min": 0.3315,
+      "median": 0.3494,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "MarshmallowBallSmall_vs_cuffR": {
+      "min": 0.3222,
+      "median": 0.3396,
+      "samples": 14,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "GoldForkTip_vs_sleeveR": {
+      "min": 0.3552,
+      "median": 0.358,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "GoldForkTip_vs_cuffR": {
+      "min": 0.3453,
+      "median": 0.3486,
+      "samples": 5,
+      "minimum": 0.005,
+      "ok": null
+    },
+    "soleL_vs_foot": {
+      "min": 0.0141,
+      "median": 0.018,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.05
+    },
+    "soleR_vs_foot": {
+      "min": 0.0141,
+      "median": 0.018,
+      "samples": 8,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.05
+    },
+    "pompom_vs_dome": {
+      "min": 0.0053,
+      "median": 0.017,
+      "samples": 26,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    },
+    "brim_vs_dome": {
+      "min": 0.0068,
+      "median": 0.0322,
+      "samples": 48,
+      "minimum": 0.005,
+      "ok": true,
+      "attached": true,
+      "attach_limit": 0.01
+    }
+  },
+  "protrusions": {
+    "GoldFlameCone": {
+      "lift": 0.028,
+      "analytic": 0.028,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0026,
+      "vs_fleece_analytic": 0.0028,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.034
+    },
+    "GoldFlameBall": {
+      "lift": 0.015,
+      "analytic": 0.0152,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.001,
+      "vs_fleece_analytic": 0.0,
+      "near_lim": 0.003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.024
+    },
+    "GoldFlameTongue": {
+      "lift": 0.0122,
+      "analytic": 0.0105,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0046,
+      "vs_fleece_analytic": 0.0044,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameTongue.001": {
+      "lift": 0.0122,
+      "analytic": 0.0105,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0046,
+      "vs_fleece_analytic": 0.0044,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameCone.001": {
+      "lift": 0.0305,
+      "analytic": 0.0281,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0042,
+      "vs_fleece_analytic": 0.003,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.034
+    },
+    "GoldFlameBall.001": {
+      "lift": 0.0175,
+      "analytic": 0.0151,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0036,
+      "vs_fleece_analytic": 0.0003,
+      "near_lim": 0.003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.024
+    },
+    "GoldFlameTongue.002": {
+      "lift": 0.0133,
+      "analytic": 0.0112,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0067,
+      "vs_fleece_analytic": 0.0047,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameTongue.003": {
+      "lift": 0.0123,
+      "analytic": 0.0104,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.006,
+      "vs_fleece_analytic": 0.0047,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameCone.002": {
+      "lift": 0.0305,
+      "analytic": 0.0281,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0042,
+      "vs_fleece_analytic": 0.003,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.034
+    },
+    "GoldFlameBall.002": {
+      "lift": 0.0175,
+      "analytic": 0.0151,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0036,
+      "vs_fleece_analytic": 0.0003,
+      "near_lim": 0.003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.024
+    },
+    "GoldFlameTongue.004": {
+      "lift": 0.0123,
+      "analytic": 0.0104,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0059,
+      "vs_fleece_analytic": 0.0047,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameTongue.005": {
+      "lift": 0.0133,
+      "analytic": 0.0112,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0067,
+      "vs_fleece_analytic": 0.0047,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameCone.003": {
+      "lift": 0.029,
+      "analytic": 0.028,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0023,
+      "vs_fleece_analytic": 0.0026,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.034
+    },
+    "GoldFlameBall.003": {
+      "lift": 0.0161,
+      "analytic": 0.015,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0021,
+      "vs_fleece_analytic": 0.0002,
+      "near_lim": 0.003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.024
+    },
+    "GoldFlameTongue.006": {
+      "lift": 0.0115,
+      "analytic": 0.0108,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0042,
+      "vs_fleece_analytic": 0.0046,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameTongue.007": {
+      "lift": 0.013,
+      "analytic": 0.0107,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0056,
+      "vs_fleece_analytic": 0.0046,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameCone.004": {
+      "lift": 0.029,
+      "analytic": 0.028,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0023,
+      "vs_fleece_analytic": 0.0026,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.034
+    },
+    "GoldFlameBall.004": {
+      "lift": 0.0161,
+      "analytic": 0.015,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0021,
+      "vs_fleece_analytic": 0.0002,
+      "near_lim": 0.003,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.024
+    },
+    "GoldFlameTongue.008": {
+      "lift": 0.013,
+      "analytic": 0.0107,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0056,
+      "vs_fleece_analytic": 0.0046,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "GoldFlameTongue.009": {
+      "lift": 0.0115,
+      "analytic": 0.0108,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "vs_fleece_min": 0.0042,
+      "vs_fleece_analytic": 0.0046,
+      "near_lim": 0.005,
+      "ok": true,
+      "host": "CreamTurtleneck (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.014
+    },
+    "TerracottaPleat": {
+      "lift": 0.0304,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.001": {
+      "lift": 0.0263,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.002": {
+      "lift": 0.0289,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.003": {
+      "lift": 0.0263,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.004": {
+      "lift": 0.0304,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.005": {
+      "lift": 0.0263,
+      "analytic": 0.0261,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.006": {
+      "lift": 0.0289,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "TerracottaPleat.007": {
+      "lift": 0.0286,
+      "analytic": 0.026,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "TerracottaJacket (ideal cone)",
+      "lo": 0.02,
+      "hi": 0.032
+    },
+    "GoldSideStripe": {
+      "lift": 0.0135,
+      "analytic": 0.0109,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "NavyThermalTrousers (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.015
+    },
+    "GoldSideStripe.001": {
+      "lift": 0.0135,
+      "analytic": 0.0109,
+      "analytic_label": "ideal cone",
+      "analytic_tol": 0.0095,
+      "ok": true,
+      "host": "NavyThermalTrousers (ideal cone)",
+      "lo": 0.005,
+      "hi": 0.015
+    },
+    "GoldBeltBuckle": {
+      "lift": 0.0093,
+      "ok": true,
+      "host": "NavyBelt",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldBootBuckle": {
+      "lift": 0.0182,
+      "ok": true,
+      "host": "TerracottaBootShell",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldBootBuckle.001": {
+      "lift": 0.0182,
+      "ok": true,
+      "host": "TerracottaBootShell.001",
+      "lo": 0.005,
+      "hi": 0.03
+    },
+    "GoldEarring": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "GoldEarring.001": {
+      "lift": 0.0303,
+      "ok": true,
+      "host": "Mannequin_Head",
+      "lo": 0.005,
+      "hi": 0.035
+    },
+    "HairStreak": {
+      "lift": 0.0397,
+      "raw_lift": 0.0952,
+      "visible_verts": 22,
+      "total_verts": 26,
+      "ok": true,
+      "host": "Mannequin_Hair/Mannequin_Head (visible part only)",
+      "lo": 0.005,
+      "hi": 0.045
+    }
+  },
+  "protrusions_ok": true,
+  "flame_vs_turtleneck": {
+    "GoldFlameCone": 0.0028,
+    "GoldFlameBall": 0.0,
+    "GoldFlameTongue": 0.0044,
+    "GoldFlameTongue.001": 0.0044,
+    "GoldFlameCone.001": 0.003,
+    "GoldFlameBall.001": 0.0003,
+    "GoldFlameTongue.002": 0.0047,
+    "GoldFlameTongue.003": 0.0047,
+    "GoldFlameCone.002": 0.003,
+    "GoldFlameBall.002": 0.0003,
+    "GoldFlameTongue.004": 0.0047,
+    "GoldFlameTongue.005": 0.0047,
+    "GoldFlameCone.003": 0.0026,
+    "GoldFlameBall.003": 0.0002,
+    "GoldFlameTongue.006": 0.0046,
+    "GoldFlameTongue.007": 0.0046,
+    "GoldFlameCone.004": 0.0026,
+    "GoldFlameBall.004": 0.0002,
+    "GoldFlameTongue.008": 0.0046,
+    "GoldFlameTongue.009": 0.0046
+  },
+  "earring_ideal_relief": 0.0161,
+  "glove": {
+    "hand_verts_total": 20,
+    "inside_glove": 13,
+    "covered_by_sleeve": 7,
+    "uncovered": 0,
+    "uncovered_points": [],
+    "glove_vs_hand_min": 0.0006,
+    "ok": true
+  },
+  "handheld_fork": {
+    "scope": {
+      "wrist_measured": [
+        0.4063,
+        0.0,
+        0.6753
+      ],
+      "wrist_design": [
+        0.4063,
+        0.0,
+        0.6753
+      ],
+      "wrist_error": 0.0,
+      "scope_centre": [
+        0.4135,
+        -0.0225,
+        0.5385
+      ],
+      "scope_dir_deg_from_design": 0.0,
+      "pass_point_c_off_axis": 0.0,
+      "q_min": 0.0294,
+      "q_min_design": 0.0294,
+      "inside_length": 0.135,
+      "inside_length_design": 0.135,
+      "palm_interval_t": [
+        -0.1165,
+        0.0185
+      ],
+      "palm_interval_design": [
+        -0.1165,
+        0.0185
+      ],
+      "q_min_t_from_scope_centre": -0.139,
+      "scope_overlap_with_palm": 0.0585,
+      "scope_overlap_design": 0.0585,
+      "scope_top_vs_sleeve_plane": 0.0108,
+      "scope_top_margin_design": 0.0108,
+      "scope_samples_inside": "41/296",
+      "scope_deepest_embed": 0.017,
+      "scope_vs_sleeve_min": [
+        0.0079,
+        0.283,
+        0.3315,
+        0.3552
+      ],
+      "scope_vs_cuff_min": [
+        0.0778,
+        0.2749,
+        0.3222,
+        0.3453
+      ],
+      "scope_top_rim_radial": 0.0228,
+      "scope_top_rim_radial_design": 0.0231,
+      "ball_top_plane": 0.2835,
+      "ball_top_plane_design": 0.2835,
+      "tip_end_plane": 0.3763,
+      "tip_end_plane_design": 0.3763,
+      "tip_end_trousers_q": 3.8873,
+      "tip_end_trousers_q_design": 3.887,
+      "tip_end_z": 0.2992,
+      "tip_end_z_design": 0.2992,
+      "tip_end_rim_radial": 0.0882,
+      "ok": true
+    },
+    "ok": true
+  },
+  "boots": {
+    "L": {
+      "shell_top_z": 0.1,
+      "trousers_hem_z": 0.1,
+      "hem_flush": true,
+      "shell_outer_x": 0.247,
+      "trousers_rx_at_0_10": 0.22,
+      "shell_wider_than_trousers": true,
+      "shell_vs_foot_min": 0.015,
+      "shell_vs_foot_analytic": 0.005,
+      "foot_verts_enclosed": "8/8",
+      "foot_unenclosed_points": [],
+      "sole_vs_foot_min": 0.0141,
+      "sole_bottom_z": 0.0,
+      "sole_top_z": 0.06,
+      "buckle_lift": 0.0182,
+      "ok": true
+    },
+    "R": {
+      "shell_top_z": 0.1,
+      "trousers_hem_z": 0.1,
+      "hem_flush": true,
+      "shell_outer_x": 0.247,
+      "trousers_rx_at_0_10": 0.22,
+      "shell_wider_than_trousers": true,
+      "shell_vs_foot_min": 0.015,
+      "shell_vs_foot_analytic": 0.005,
+      "foot_verts_enclosed": "8/8",
+      "foot_unenclosed_points": [],
+      "sole_vs_foot_min": 0.0141,
+      "sole_bottom_z": 0.0,
+      "sole_top_z": 0.06,
+      "buckle_lift": 0.0182,
+      "ok": true
+    }
+  },
+  "tris_expected": 304,
+  "tris_match": true,
+  "quads_expected": 735,
+  "quads_match": true,
+  "flame_positions": {
+    "GoldFlameBall": {
+      "centre": [
+        -0.0,
+        -0.1572,
+        1.32
+      ],
+      "angle_deg": 270.0,
+      "design_angle_deg": 270,
+      "design_z": 1.32,
+      "anchor_z": 1.32,
+      "ok": true
+    },
+    "GoldFlameBall.001": {
+      "centre": [
+        -0.0381,
+        -0.1496,
+        1.05
+      ],
+      "angle_deg": 262.3,
+      "design_angle_deg": 262,
+      "design_z": 1.05,
+      "anchor_z": 1.05,
+      "ok": true
+    },
+    "GoldFlameBall.002": {
+      "centre": [
+        0.0381,
+        -0.1496,
+        1.05
+      ],
+      "angle_deg": 277.7,
+      "design_angle_deg": 278,
+      "design_z": 1.05,
+      "anchor_z": 1.05,
+      "ok": true
+    },
+    "GoldFlameBall.003": {
+      "centre": [
+        -0.0962,
+        -0.1454,
+        1.2
+      ],
+      "angle_deg": 250.7,
+      "design_angle_deg": 250,
+      "design_z": 1.2,
+      "anchor_z": 1.2,
+      "ok": true
+    },
+    "GoldFlameBall.004": {
+      "centre": [
+        0.0962,
+        -0.1454,
+        1.2
+      ],
+      "angle_deg": 289.3,
+      "design_angle_deg": 290,
+      "design_z": 1.2,
+      "anchor_z": 1.2,
+      "ok": true
+    }
+  },
+  "flame_positions_ok": true,
+  "floating_bad": [],
+  "floating_ok": true,
+  "garment_bbox": {
+    "x": [
+      -0.507,
+      0.507
+    ],
+    "y": [
+      -0.254,
+      0.254
+    ],
+    "z": [
+      0.0,
+      1.83
+    ],
+    "height": 1.83,
+    "width": 1.013
+  },
+  "sole_min_z": 0.0,
+  "ground_ok": true,
+  "foot_min_z": 0.0,
+  "fail_items": [],
+  "top_z": 1.83,
+  "top_object": "GoldBeaniePompom",
+  "frame_fraction": 0.637,
+  "frame_ok": true,
+  "frame_fraction_design": 0.7,
+  "materials": {
+    "rows": [
+      {
+        "name": "Terracotta",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.479,
+          0.107,
+          0.04
+        ],
+        "ok": true
+      },
+      {
+        "name": "Cream",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.913,
+          0.863,
+          0.768
+        ],
+        "ok": true
+      },
+      {
+        "name": "Navy",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.014,
+          0.023,
+          0.058
+        ],
+        "ok": true
+      },
+      {
+        "name": "Gold",
+        "found": true,
+        "metallic": 0.6,
+        "roughness": 0.35,
+        "base_color": [
+          0.584,
+          0.361,
+          0.02
+        ],
+        "ok": true
+      },
+      {
+        "name": "BlueStreak",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.212,
+          0.479,
+          0.807
+        ],
+        "ok": true
+      },
+      {
+        "name": "Marshmallow",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.55,
+        "base_color": [
+          0.93,
+          0.896,
+          0.823
+        ],
+        "ok": true
+      },
+      {
+        "name": "SteelGray",
+        "found": true,
+        "metallic": 0.5,
+        "roughness": 0.45,
+        "base_color": [
+          0.254,
+          0.275,
+          0.314
+        ],
+        "ok": true
+      },
+      {
+        "name": "Hair_Black",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.011,
+          0.011,
+          0.015
+        ],
+        "ok": true
+      },
+      {
+        "name": "Skin",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "base_color": [
+          0.694,
+          0.381,
+          0.209
+        ],
+        "ok": true
+      },
+      {
+        "name": "Eye_Dark",
+        "found": true,
+        "metallic": 0.0,
+        "roughness": 0.6,
+        "base_color": [
+          0.003,
+          0.003,
+          0.003
+        ],
+        "ok": true
+      }
+    ],
+    "all_ok": true
+  },
+  "warnings": [
+    "collar_vs_neck: 附件离宿主 0.1464 米（> 0.05），可能漂浮；检查该附件是否靠挂绳/绑带连接，否则下次贴近宿主。",
+    "flame: 金火焰纹×5 是金锥+金球+双斜舌做法（每朵 1 个金锥底 r 0.011、高 0.026、前沿浮雕 0.028 + 1 个锥底金球 r 0.008、球心离毛衣面 0.008、前沿浮雕 0.016 + 2 根 ±25° 斜舌金条 0.016×0.007×0.006、中心离焰心横向 0.014、前沿浮雕 0.008，全线首次，按 SWEATER_RINGS 摆位：金锥底 0.002 贴毛衣面、金球后沿贴毛衣面、斜舌金条后沿 0.002 贴毛衣面，透过陶土红长款大衣开襟看是米白底金色小火焰）：实测金锥外露面网格 0.0280-0.0305 米、理想锥面解析值 0.0280-0.0281 米（要求解析值 0.020-0.034、网格值与解析值之差 ≤ 0.0095，差值是 16 段毛衣筒的刻面矢高）；金球外露面网格 0.0150-0.0175 米、理想锥面解析值 0.0150-0.0152 米（要求解析值 0.005-0.024、网格值与解析值之差 ≤ 0.0095）；斜舌金条外露面网格 0.0115-0.0133 米、理想锥面解析值 0.0104-0.0112 米（要求解析值 0.005-0.014、网格值与解析值之差 ≤ 0.0095）；金锥离米白内层最近（理想锥面解析值）0.0026-0.0030 米（锥底贴内层、已附着，要求 ≤ 0.005），金球离米白内层最近（理想锥面解析值）0.0000-0.0003 米（金球后沿贴内层、已附着，要求 ≤ 0.003），斜舌金条离米白内层最近（理想锥面解析值）0.0044-0.0047 米（后沿 0.002 贴内层、已附着，要求 ≤ 0.005，即设计 0.002 + 0.003 裕量；网格值金锥 0.0023-0.0042、金球 0.0010-0.0036、斜舌金条 0.0042-0.0067 米，含 16 段毛衣筒刻面矢高——刻面矢高，不是漂浮，见第 4.4 节）；金火焰纹位置 GoldFlameBall 270.0°/z 1.32、GoldFlameBall.001 262.3°/z 1.05、GoldFlameBall.002 277.7°/z 1.05、GoldFlameBall.003 250.7°/z 1.20、GoldFlameBall.004 289.3°/z 1.20。金球是 6 段球面，球面无顶点正对法向，网格外露面读作低于设计前沿 0.016；金锥顶是单顶点，解析值即设计前沿 0.028；本单不判形状，只核浮雕与位置。",
+    "beanie_brim_pompom: 陶土红毛线帽（圆顶球 r 0.25、中心 z 1.65、顶 z 1.788 米）盖住发顶（发顶 1.75 米）：圆顶顶 z 1.788 米盖住发顶：通过；圆顶 z 1.66 处环间隙 0.0545 米（设计 0.0544），z ≥ 1.66 可见部分离发面网格最小 0.0388 米（要求 ≥0.005）；米白帽边 z 1.64-1.58 离发面最小 0.0204 米，z 1.58 处环间隙 0.0273 米（设计 0.0273）；帽边底 z 1.580 米，在眼线之上 0.055 米（要求 ≥ 0.05，048 毛领挡眼教训）、在眼顶之上 0.025 米，不遮眼；双眼 z 1.495-1.555 米、角度 291.5° / 248.5°，在开襟楔内，双眼正面可辨；金绒球底 z 1.770 米埋进圆顶 0.0175 米（设计 0.0175，要求 > 0）；蓝挑染顶 z 1.490 米在帽边底之下，不顶帽边；挑染中心离发椭球 q 1.5929（设计 1.593，>1 即在发外）；金耳钉中心离头球 q 1.0351 / 1.0351（设计 1.035，>1 即在头外）。",
+    "fork_held_in_palm: 烤棉花糖叉（第三十一种手持物，054 卷轴握持几何改 086 冰壶刷头下伸做法、钢灰叉杆 r 0.012，t -0.04..+0.22，雪白棉花糖大球 r 0.018，中心 t +0.26、雪白棉花糖小球 r 0.013，中心 t +0.305、金叉尖锥底 r 0.008、高 0.020 在远端 t +0.318..+0.338）：叉杆中线穿掌心椭球 q 最小 0.0294（设计 0.0294，q<1 即穿掌）、掌内段 0.1350 米（设计 0.1350，要求 ≥ 0.05）；叉杆与掌内区间重叠 0.0585 米（设计 0.0585，要求 > 0.05，051 规则）；叉杆顶端离袖筒端盖平面 0.0108 米（设计 +0.0108，要求 > 0.01，051 规则）；叉杆件采样 41/296 个在手掌椭球内，最深嵌入 0.0170 米（要求 ≥ 0.005）；叉杆顶沿最大径向 0.0228 米（设计 0.0231，要求 < 0.105 袖筒壁）、棉花糖大球顶离袖筒端盖平面 0.2835 米（设计 +0.2835，要求 > 0）、叉尖远端离袖筒端盖平面 0.3763 米（设计 +0.3763，要求 > 0）、叉尖远端离保暖裤面椭圆归一化值 3.8873（设计 3.887，>1 即在保暖裤面外）、叉尖远端 z 0.2992 米（设计 0.2992）；叉杆轴向与设计方向偏差 0.000°（要求 ≤ 1.0°）；过掌点 C 离叉杆轴线 0.0000 米（要求 ≤ 0.005）；右手腕实测 (0.4063, 0.0000, 0.6753)，与设计值误差 0.0000 米（要求 ≤ 0.002）；叉杆件离长袖 0.0079 / 0.2830 / 0.3315 / 0.3552 米、离袖口 0.0778 / 0.2749 / 0.3222 / 0.3453 米（要求 > 0，无穿透；叉杆挂在袖口之下、由手掌握住，不靠袖口承托）。斜杆 q 最小值不在掌心偏移点 C 取得，以二次方程实测为准（049/050 教训）。",
+    "fork_measure_notes: 烤棉花糖叉量法说明（1 项）：① 叉杆轴线由实测叉杆网格 PCA 恢复（叉杆是 0.26 米长、r 0.012 的带盖管，主轴即中线），过掌点 C = 腕 + (0, 0, -0.05)须落在轴线上（实测离轴 0.0000 米，要求 ≤ 0.005）；q(t) 沿轴线对掌椭球解二次方程，掌内段是 q<1 的区间长（设计 0.1350 米），重叠是叉杆 t 区间与掌内区间的交集长（设计 0.0585 米）。② 叉杆顶端中心离袖筒端盖平面余量 0.0108 米（设计 +0.0108），叉杆离长袖最近 0.0079 米（叉杆顶端盖沿贴近袖筒端盖平面）：正间隙、无穿透、无视觉缺陷，不作不通过项（065 同款量法修正）。③ 叉尖远端是实测金叉尖锥网格最远端（锥顶）沿轴线的轴点（设计 +0.3763 / q 3.887 / z 0.2992），叉尖远端沿最大径向 0.0882 米（观察值：叉尖挂在袖口之下、离袖筒壁较远，不按 0.105 袖筒壁考核）。",
+    "boots_fit: 陶土红雪地靴（靴筒 r 0.123 + 靴底楔 + 金靴扣）：靴筒顶 z 0.100 米与保暖裤底沿 z 0.100 米齐平（要求 |Δ| ≤ 0.002），靴筒外沿 x 0.2470 米比保暖裤 rx 0.2200 米宽，读作靴筒从保暖裤下翻出；靴筒 vs 脚楔后角网格最小 0.0150 / 0.0150 米（设计 0.005，解析值 0.0050 米——后角离靴轴 0.118、靴筒 r 0.123）；脚掌顶点左 8/8、右 8/8 个包进靴底楔/靴筒内；靴扣外露 0.0182 / 0.0182 米（设计 0.011）；靴底 z 0.0000 / 0.0000 米落地（要求 |z| ≤ 0.005）。",
+    "bootshell_wall_gap: 陶土红雪地靴靴筒 vs 腿的层间隙按筒壁顶点量 0.0410 / 0.0410 米（见第 4.1 节）：靴筒底盖中心顶点落在腿管内（z 0.04，在腿管底盖盘面之上 0.02 米，make_tube 默认带盖；底盖藏进靴底楔内、不可见），不计入层间隙——全顶点量会把底盖误判为 0.02 间隙。",
+    "pleat_relief_sagitta: 陶土红长款大衣下摆褶裥片×8 外沿设计浮雕 0.026 米，是按光滑大衣锥（环插值）算的；大衣面是 16 段刻面筒，网格实测凸起含刻面矢高（大衣下摆 rx 0.302 处最大 0.0058）：网格实测 0.0263-0.0304 米、理想锥面解析值 0.0260-0.0261 米，差 ≤ 0.0095 米。判定按理想锥面解析值（要求 0.020-0.032，网格值与解析值之差 ≤ 0.0095），八片全过；褶裥几何与设计一致，不是漂浮（041 帽上雨滴、037 护目镜片、034 墨镜片、043 枫叶帽针同款量法修正）。",
+    "stripe_relief: 金裤侧条×2 外沿设计浮雕 0.010 米（内沿 0.004）：网格实测 0.0135 / 0.0135 米、理想锥面解析值 0.0109 / 0.0109 米（要求解析值 0.005-0.015，网格值与解析值之差 ≤ 0.0095，差值是保暖裤 16 段刻面筒的刻面矢高）；侧条几何与设计一致，不是漂浮（062 同款量法）。",
+    "buckle_bootbuckle_earring_streak: 金腰扣半埋在藏青腰带前中线：外露 0.0093 米（设计 0.0065，网格值含 16 段腰带筒的刻面矢高）；金靴扣外露 0.0182 / 0.0182 米（设计 0.011）；蓝挑染在 042 验证位置 (0.11, -0.175, 1.44)：可见顶点 22/26 个、凸起 0.0397 米（要求可见 > 0、凸起 0.005-0.045，设计可见 22/26、凸起 0.0397）；金耳钉外露理想椭球值 0.0161 米（设计 0.019，网格值 0.0303 / 0.0303 米含粗球面片内收）。036/040 挑染埋进头球的教训不再重演。",
+    "sleeve_through_coat_shoulder: 陶土红长袖从陶土红长款大衣肩部穿出（032 的做法：袖筒起点沿臂轴上抬 0.12）：袖面与大衣面在肩部相交（袖顶点离大衣面最小 0.0047 / 0.0047 米），属缝合构造、不是穿帮；袖筒 caps=True，筒口不透手臂顶盖。",
+    "normals_fixed_at_build: 实体倒置法线 0（build_094 建模时即对全部部件跑 fix_normals；047 的教训：046 初版检出开衫 30/30 面朝内、鞋楔每只 2/6 面朝内，094 不再重演）。"
+  ],
+  "overall_pass": true
+}
